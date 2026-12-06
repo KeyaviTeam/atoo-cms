@@ -1,0 +1,11 @@
+uuid: 123e273c-adc0-49b4-a8a7-3edb6eb5671e
+langcode: fr
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: STOF6pXaD0WNuzIO01Ua6VIqbm9eKzUgjZqi-4smB6A
+name: 'Aires culturelles'
+vid: aire_culturelle
+description: 'Grandes aires culturelles : les onglets de la salle Culture (Ouest, Centre, Nord, Est, Sud).'
+weight: 0
+new_revision: false

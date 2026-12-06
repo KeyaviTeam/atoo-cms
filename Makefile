@@ -6,7 +6,7 @@ DRUSH := $(EXEC) vendor/bin/drush
 -include .env
 export
 
-.PHONY: up down deps install reinstall export import drush shell logs uli
+.PHONY: up down deps install reinstall export import contenu drush shell logs uli
 
 up: ## Démarre les conteneurs
 	$(DC) up -d
@@ -39,6 +39,9 @@ export: ## Exporte la config vers config/sync (à committer)
 
 import: ## Applique config/sync à la base
 	$(DRUSH) config:import -y && $(DRUSH) cache:rebuild
+
+contenu: ## Importe content/seed.json (photos, œuvres, galeries, musées, lieux, itinéraires) sans toucher à l'existant
+	$(DRUSH) atoo:import
 
 uli: ## Lien de connexion admin à usage unique
 	$(DRUSH) user:login --uri=http://localhost:$(CMS_PORT)

@@ -1,0 +1,25 @@
+uuid: f170c8c4-03f0-4da4-bd00-457fb0ab06a1
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_site_web
+    - node.type.galerie
+  module:
+    - link
+_core:
+  default_config_hash: us3_i8rdoIYsd7dcVWZoeLxh5--ppLjUcrQKVu3WuJo
+id: node.galerie.field_site_web
+field_name: field_site_web
+entity_type: node
+bundle: galerie
+label: 'Site officiel'
+description: 'En https.'
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  title: 0
+  link_type: 16
+field_type: link

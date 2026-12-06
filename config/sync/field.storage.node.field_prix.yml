@@ -1,0 +1,23 @@
+uuid: 1aef7627-10d2-4899-b180-7528867f0361
+langcode: fr
+status: true
+dependencies:
+  module:
+    - node
+_core:
+  default_config_hash: _GAlua1NWyUeu13o_wzKAmNeVMW0F2XY37j3fJUqtY8
+id: node.field_prix
+field_name: field_prix
+entity_type: node
+type: string
+settings:
+  max_length: 255
+  case_sensitive: false
+  is_ascii: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

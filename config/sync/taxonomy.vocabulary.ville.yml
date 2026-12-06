@@ -1,0 +1,11 @@
+uuid: 00c766e5-409b-472b-b5ff-8bd7bb3e0e7d
+langcode: fr
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: 0pjIu8acaq4Wv16k0Dt7JczWJ6RIPSjFo8ywMZ5vK8k
+name: Villes
+vid: ville
+description: "Villes de Côte d'Ivoire. Partagées par tous les contenus : servent à proposer les hébergements proches."
+weight: 0
+new_revision: false

@@ -31,6 +31,7 @@ alors les mêmes UUID et les mêmes réglages.
 | `make export` | Exporte vers `config/sync` ce qui a changé dans l'admin (à committer) |
 | `make import` | Applique `config/sync` à la base |
 | `make reinstall` | Repart de zéro depuis `config/sync` (**efface la base**) |
+| `make contenu` | Importe les contenus de l'appli (`content/seed.json`), voir plus bas |
 | `make uli` | Lien de connexion admin à usage unique |
 | `make drush c="status"` | Toute commande Drush |
 
@@ -79,6 +80,29 @@ chaque photo, comme aujourd'hui avec `creditLine()`.
 - JSON:API reste **en lecture seule**, le réglage par défaut du cœur.
 - L'admin utilise le thème Claro.
 
+## Contenus de départ
+
+`content/seed.json` et `content/photos/` reprennent ce que l'appli affiche
+aujourd'hui : 13 œuvres, 3 galeries, 1 musée, 6 lieux, 3 itinéraires et
+14 photos avec leur auteur et leur licence. `make contenu` les importe.
+
+- On peut relancer sans risque : chaque contenu est retrouvé par son
+  identifiant, rien n'est créé deux fois.
+- Ce qui existe déjà n'est **pas** modifié, pour ne jamais écraser une
+  correction faite dans l'admin. `make drush c="atoo:import --mettre-a-jour"`
+  force la reprise.
+- Chaque contenu est validé par Drupal avant d'être enregistré. Une valeur
+  absente d'une liste fermée, une étape inconnue ou un lien non https arrête
+  l'import.
+- **Photos des lieux non reprises** : celles de l'appli sont des images
+  Unsplash génériques, qui ne montrent pas le vrai lieu, et sans auteur connu.
+  Le crédit est obligatoire : il faut les ajouter dans l'admin.
+- Aucun événement : l'appli n'en a pas encore.
+
+Ces fichiers ont été produits une fois depuis l'appli par
+`node scripts/extraire-contenu-appli.mjs ../Atoo_Client` (Node 23.2 ou plus).
+Ensuite, le CMS devient la source : on saisit dans l'admin, plus dans l'appli.
+
 ## Lire l'API depuis l'appli
 
 ```text
@@ -122,9 +146,7 @@ l'adresse du CMS.
 
 ## Pas encore fait (prochaines passes)
 
-1. **Import du contenu actuel** de l'appli (œuvres, galeries, musée, lieux,
-   itinéraires, avec photos et crédits). Il se fera par une commande Drush
-   qui lit les fichiers `.ts`.
+1. **Import du contenu actuel** : fait (`make contenu`, voir « Contenus de départ »).
 2. **Branchement de l'appli** : remplacer les tableaux en dur par des appels
    JSON:API, avec repli sur les données embarquées si le CMS ne répond pas.
 3. **Tailles d'images** adaptées au mobile. JSON:API ne donne que l'original.
@@ -149,11 +171,14 @@ atoo-cms/
 ├── Makefile
 ├── .env.example
 ├── config/sync/                   config exportée (remplie par make install)
+├── content/                       seed.json et photos : contenus de départ
+├── scripts/                       extraction des contenus depuis l'appli
 └── web/
     ├── sites/default/settings.php réglages lus dans l'environnement, aucun secret
     └── modules/custom/atoo_contenu/
         ├── atoo_contenu.info.yml
         ├── atoo_contenu.module    contraintes de l'identifiant
         ├── atoo_contenu.install   formulaires, listes fermées, permissions, Claro
+        ├── src/Drush/Commands/    atoo:import (contenus de départ)
         └── config/install/        5 vocabulaires, 1 média, 6 types, 30 stockages, 46 champs, 1 rôle
 ```

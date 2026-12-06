@@ -1,0 +1,23 @@
+uuid: 212c4162-6980-4396-9754-56444d2aa115
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_longueur
+    - node.type.itineraire
+  module:
+    - options
+_core:
+  default_config_hash: cHtYeyacgs4XBs4l_5F00Cykb7PbvwPpJNBwRrVhpCQ
+id: node.itineraire.field_longueur
+field_name: field_longueur
+entity_type: node
+bundle: itineraire
+label: Longueur
+description: 'Pour le filtre.'
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

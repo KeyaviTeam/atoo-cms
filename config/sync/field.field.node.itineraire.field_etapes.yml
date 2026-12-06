@@ -1,0 +1,31 @@
+uuid: 6e786612-12bd-479a-b035-4175fb693428
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_etapes
+    - node.type.itineraire
+    - node.type.lieu
+_core:
+  default_config_hash: iNIqCKaxsSRQRDkOWo2ggDKP7K_6fCClTl9Vs65cpSw
+id: node.itineraire.field_etapes
+field_name: field_etapes
+entity_type: node
+bundle: itineraire
+label: Étapes
+description: "Lieux à découvrir, dans l'ordre du parcours."
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:node'
+  handler_settings:
+    target_bundles:
+      lieu: lieu
+    sort:
+      field: title
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

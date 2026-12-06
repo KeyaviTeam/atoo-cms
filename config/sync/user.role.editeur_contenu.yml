@@ -1,0 +1,75 @@
+uuid: 542de7ab-ed2d-485b-a28a-790ae2af7f1e
+langcode: fr
+status: true
+dependencies:
+  config:
+    - media.type.photo
+    - node.type.evenement
+    - node.type.galerie
+    - node.type.itineraire
+    - node.type.lieu
+    - node.type.musee
+    - node.type.oeuvre
+    - taxonomy.vocabulary.peuple
+    - taxonomy.vocabulary.ville
+  module:
+    - media
+    - node
+    - system
+    - taxonomy
+    - toolbar
+_core:
+  default_config_hash: OCWeiN1REaoesC0wIl_0EN2nHxi61nwCl3A85NvPfvY
+id: editeur_contenu
+label: 'Éditeur de contenu'
+weight: 3
+is_admin: false
+permissions:
+  - 'access administration pages'
+  - 'access content overview'
+  - 'access media overview'
+  - 'access taxonomy overview'
+  - 'access toolbar'
+  - 'create evenement content'
+  - 'create galerie content'
+  - 'create itineraire content'
+  - 'create lieu content'
+  - 'create musee content'
+  - 'create oeuvre content'
+  - 'create photo media'
+  - 'create terms in peuple'
+  - 'create terms in ville'
+  - 'delete any evenement content'
+  - 'delete any galerie content'
+  - 'delete any itineraire content'
+  - 'delete any lieu content'
+  - 'delete any musee content'
+  - 'delete any oeuvre content'
+  - 'delete any photo media'
+  - 'edit any evenement content'
+  - 'edit any galerie content'
+  - 'edit any itineraire content'
+  - 'edit any lieu content'
+  - 'edit any musee content'
+  - 'edit any oeuvre content'
+  - 'edit any photo media'
+  - 'edit terms in peuple'
+  - 'edit terms in ville'
+  - 'revert all revisions'
+  - 'revert evenement revisions'
+  - 'revert galerie revisions'
+  - 'revert itineraire revisions'
+  - 'revert lieu revisions'
+  - 'revert musee revisions'
+  - 'revert oeuvre revisions'
+  - 'view all revisions'
+  - 'view evenement revisions'
+  - 'view galerie revisions'
+  - 'view itineraire revisions'
+  - 'view lieu revisions'
+  - 'view media'
+  - 'view musee revisions'
+  - 'view oeuvre revisions'
+  - 'view own unpublished content'
+  - 'view own unpublished media'
+  - 'view the administration theme'

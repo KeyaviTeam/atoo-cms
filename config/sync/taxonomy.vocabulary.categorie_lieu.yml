@@ -1,0 +1,11 @@
+uuid: ee383fd3-1907-4615-8242-b173d3da1a87
+langcode: fr
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: 1R2vHtyrxvAAX1CkwtxcVjm7IjqeTeXbtCqsdvhZDXE
+name: 'Catégories de lieux'
+vid: categorie_lieu
+description: 'Puces de Découvrir : Plages, Monuments, Nature, Activités.'
+weight: 0
+new_revision: false

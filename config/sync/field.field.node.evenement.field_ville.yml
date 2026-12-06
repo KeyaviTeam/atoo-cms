@@ -1,0 +1,31 @@
+uuid: 19c8d824-cb78-4864-89cc-c6c7e4aca863
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_ville
+    - node.type.evenement
+    - taxonomy.vocabulary.ville
+_core:
+  default_config_hash: Wt_D-QEAL2OhRjRMf7P29PN2BLLkFm3Bvnvv5dh2ffU
+id: node.evenement.field_ville
+field_name: field_ville
+entity_type: node
+bundle: evenement
+label: Ville
+description: 'Sert à proposer les hébergements proches.'
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      ville: ville
+    sort:
+      field: name
+      direction: asc
+    auto_create: true
+    auto_create_bundle: ''
+field_type: entity_reference

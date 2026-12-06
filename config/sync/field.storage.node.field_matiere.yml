@@ -1,0 +1,23 @@
+uuid: c778357b-9d4b-4330-add8-2a0fff6fbe11
+langcode: fr
+status: true
+dependencies:
+  module:
+    - node
+_core:
+  default_config_hash: 9yCRnniScl-5cyrC4S5kujNP6YBczFSiG0YB7h16qzM
+id: node.field_matiere
+field_name: field_matiere
+entity_type: node
+type: string
+settings:
+  max_length: 255
+  case_sensitive: false
+  is_ascii: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

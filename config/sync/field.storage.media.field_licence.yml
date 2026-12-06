@@ -1,0 +1,47 @@
+uuid: c9fdb6df-6508-45e8-967b-4e8f48d073d6
+langcode: fr
+status: true
+dependencies:
+  module:
+    - media
+    - options
+_core:
+  default_config_hash: R6x0lRbIq8rHX4ZpGNpx4fbGBIufaIDCVgijkz-Kmx8
+id: media.field_licence
+field_name: field_licence
+entity_type: media
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: cc0
+      label: CC0
+    -
+      value: domaine_public
+      label: 'Domaine public'
+    -
+      value: cc_by_2_0
+      label: 'CC BY 2.0'
+    -
+      value: cc_by_sa_3_0
+      label: 'CC BY-SA 3.0'
+    -
+      value: cc_by_sa_4_0
+      label: 'CC BY-SA 4.0'
+    -
+      value: unsplash
+      label: 'Licence Unsplash'
+    -
+      value: autorisation_ecrite
+      label: 'Autorisation écrite'
+    -
+      value: atoo
+      label: 'Photo Atoo'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

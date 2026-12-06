@@ -1,0 +1,13 @@
+uuid: 0544dd21-dedd-4f7d-8ca5-2dcb22236725
+langcode: fr
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: 3T5XmcScz56D1S0dsrxErMpKUVM9bY_C-YjeZIWER9o
+name: Œuvre
+type: oeuvre
+description: "Œuvre d'Atoo Culture (masque, statue…). Seuls des faits vérifiables : peuple, région, matière si elle est sûre."
+help: ''
+new_revision: true
+preview_mode: 0
+display_submitted: false

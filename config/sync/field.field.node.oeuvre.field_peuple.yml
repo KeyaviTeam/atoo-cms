@@ -1,0 +1,31 @@
+uuid: f32ef32f-8baa-46d0-90c6-8c7e2a38effb
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_peuple
+    - node.type.oeuvre
+    - taxonomy.vocabulary.peuple
+_core:
+  default_config_hash: EyQy0uDwPdgjhyV6d7m6Jjqz6DRVPuhHutWcdGmHJhk
+id: node.oeuvre.field_peuple
+field_name: field_peuple
+entity_type: node
+bundle: oeuvre
+label: Peuple
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      peuple: peuple
+    sort:
+      field: name
+      direction: asc
+    auto_create: true
+    auto_create_bundle: ''
+field_type: entity_reference

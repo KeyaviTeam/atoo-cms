@@ -1,0 +1,131 @@
+uuid: a5b282f1-8b74-4ae6-9ff1-45ee23464ca3
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.field.node.oeuvre.field_aire_culturelle
+    - field.field.node.oeuvre.field_cartel_relu
+    - field.field.node.oeuvre.field_code
+    - field.field.node.oeuvre.field_matiere
+    - field.field.node.oeuvre.field_nom_avec_article
+    - field.field.node.oeuvre.field_peuple
+    - field.field.node.oeuvre.field_photo
+    - field.field.node.oeuvre.field_photographie_a
+    - field.field.node.oeuvre.field_region
+    - field.field.node.oeuvre.field_ville
+    - node.type.oeuvre
+  module:
+    - media_library
+id: node.oeuvre.default
+targetEntityType: node
+bundle: oeuvre
+mode: default
+content:
+  field_aire_culturelle:
+    type: options_select
+    weight: 4
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_cartel_relu:
+    type: boolean_checkbox
+    weight: 9
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  field_code:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_matiere:
+    type: string_textfield
+    weight: 6
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_nom_avec_article:
+    type: string_textfield
+    weight: 1
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_peuple:
+    type: entity_reference_autocomplete
+    weight: 2
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_photo:
+    type: media_library_widget
+    weight: 8
+    region: content
+    settings:
+      media_types: {  }
+    third_party_settings: {  }
+  field_photographie_a:
+    type: string_textfield
+    weight: 7
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_region:
+    type: string_textfield
+    weight: 3
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_ville:
+    type: entity_reference_autocomplete
+    weight: 5
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  langcode:
+    type: language_select
+    weight: 2
+    region: content
+    settings:
+      include_locked: true
+    third_party_settings: {  }
+  status:
+    type: boolean_checkbox
+    weight: 100
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  title:
+    type: string_textfield
+    weight: -10
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  path: true
+  promote: true
+  sticky: true
+  uid: true

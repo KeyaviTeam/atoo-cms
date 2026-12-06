@@ -1,0 +1,22 @@
+uuid: 050dc25a-8191-46d6-b59b-3008b7b76457
+langcode: fr
+status: true
+dependencies:
+  module:
+    - node
+    - taxonomy
+_core:
+  default_config_hash: skBO3wCTAsfspxzKGAspAlKqS2g7b5_7synCJVQfRlM
+id: node.field_categorie_evenement
+field_name: field_categorie_evenement
+entity_type: node
+type: entity_reference
+settings:
+  target_type: taxonomy_term
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

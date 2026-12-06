@@ -1,0 +1,16 @@
+uuid: 84b98cfa-b123-47d0-bbc2-f51835438978
+langcode: fr
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: l-KNx2nfodct2GCx9Mhckh4sF_YLOTr_5drvLLbr37A
+id: photo
+label: Photo
+description: "Photo avec son crédit et sa licence. Le crédit est affiché sous chaque photo dans l'appli."
+source: image
+queue_thumbnail_downloads: false
+new_revision: true
+source_configuration:
+  source_field: field_media_image
+field_map:
+  name: name

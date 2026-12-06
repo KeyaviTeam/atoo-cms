@@ -1,0 +1,14 @@
+uuid: 197fd1b2-d5b4-4c30-a3ed-89bd9e0283ea
+langcode: fr
+status: true
+dependencies:
+  config:
+    - user.role.editeur_contenu
+  module:
+    - user
+id: user_remove_role_action.editeur_contenu
+label: 'Enlever le rôle Éditeur de contenu des utilisateurs sélectionnés'
+type: user
+plugin: user_remove_role_action
+configuration:
+  rid: editeur_contenu

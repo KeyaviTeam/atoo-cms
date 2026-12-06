@@ -1,0 +1,31 @@
+uuid: a10e0c30-48f9-48d5-96ea-dc927a9e810b
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_ville
+    - node.type.musee
+    - taxonomy.vocabulary.ville
+_core:
+  default_config_hash: gB_dERMqNaqOIl6MoKf-P03apjgjH9Y62bWY9n4-B1k
+id: node.musee.field_ville
+field_name: field_ville
+entity_type: node
+bundle: musee
+label: Ville
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      ville: ville
+    sort:
+      field: name
+      direction: asc
+    auto_create: true
+    auto_create_bundle: ''
+field_type: entity_reference

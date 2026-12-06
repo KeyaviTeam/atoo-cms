@@ -1,0 +1,21 @@
+uuid: dc8c8158-c88f-444b-89a1-b45ee4e5b7b1
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_presentation
+    - node.type.galerie
+_core:
+  default_config_hash: gEh9nOgOMpMKjLMB0vLYQwFfxxS-y26XuXohLnry06I
+id: node.galerie.field_presentation
+field_name: field_presentation
+entity_type: node
+bundle: galerie
+label: Présentation
+description: 'Une phrase neutre et vérifiable.'
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

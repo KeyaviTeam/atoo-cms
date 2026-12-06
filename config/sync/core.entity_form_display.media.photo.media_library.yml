@@ -1,0 +1,34 @@
+uuid: 2f5c5d6c-0b19-4837-840b-30d8cc5048ef
+langcode: fr
+status: true
+dependencies:
+  config:
+    - core.entity_form_mode.media.media_library
+    - field.field.media.photo.field_credit_auteur
+    - field.field.media.photo.field_licence
+    - field.field.media.photo.field_media_image
+    - image.style.thumbnail
+    - media.type.photo
+  module:
+    - image
+id: media.photo.media_library
+targetEntityType: media
+bundle: photo
+mode: media_library
+content:
+  field_media_image:
+    type: image_image
+    weight: -50
+    region: content
+    settings:
+      progress_indicator: throbber
+      preview_image_style: thumbnail
+    third_party_settings: {  }
+hidden:
+  created: true
+  field_credit_auteur: true
+  field_licence: true
+  langcode: true
+  name: true
+  status: true
+  uid: true

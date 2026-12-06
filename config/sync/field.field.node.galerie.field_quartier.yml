@@ -1,0 +1,21 @@
+uuid: 44eee2b8-4c88-49af-a848-62c5dadb3268
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_quartier
+    - node.type.galerie
+_core:
+  default_config_hash: ooBXUvcgkI6uGvQAQwuCRpfJbnp776cijpHJEr9c274
+id: node.galerie.field_quartier
+field_name: field_quartier
+entity_type: node
+bundle: galerie
+label: 'Quartier et ville'
+description: '« Cocody, Abidjan ».'
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

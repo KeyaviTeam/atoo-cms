@@ -1,0 +1,21 @@
+uuid: ac14584b-7959-4f47-801f-53797cbe7f6c
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_recherche_carte
+    - node.type.galerie
+_core:
+  default_config_hash: CNt6WlIcEys3jHMvSqFCYW6MtdOXifGv-hjsbtQA0YQ
+id: node.galerie.field_recherche_carte
+field_name: field_recherche_carte
+entity_type: node
+bundle: galerie
+label: 'Recherche sur la carte'
+description: "Texte pour ouvrir le lieu dans l'appli de cartes du téléphone."
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

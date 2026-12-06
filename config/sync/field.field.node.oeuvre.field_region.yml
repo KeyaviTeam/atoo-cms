@@ -1,0 +1,21 @@
+uuid: 6d2e3c1a-6e9f-42d1-aa8e-c35a5952ed97
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_region
+    - node.type.oeuvre
+_core:
+  default_config_hash: nlyHcMMUZXDYDr43tbNatTqP2U2dLsuu-SNiuiT4DGc
+id: node.oeuvre.field_region
+field_name: field_region
+entity_type: node
+bundle: oeuvre
+label: Région
+description: 'En clair : « Ouest, autour de Man ».'
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

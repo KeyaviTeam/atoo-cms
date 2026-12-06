@@ -1,0 +1,11 @@
+uuid: 883ab3c2-8ada-4e8b-908c-40ec93f4d5fb
+langcode: fr
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: PEw1UoeY7cuiU2uhTMHv-5-H_70Jygrr9qapEKFzZ5g
+name: "Catégories d'événements"
+vid: categorie_evenement
+description: 'Musique, Culture, Gastronomie, Sport.'
+weight: 0
+new_revision: false

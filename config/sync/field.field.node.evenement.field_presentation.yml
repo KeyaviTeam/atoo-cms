@@ -1,0 +1,21 @@
+uuid: e78399ec-0e3c-432e-97fb-7628e099be24
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_presentation
+    - node.type.evenement
+_core:
+  default_config_hash: BOWu7oj4Z4c9OzckZYskz6i6Grfp8YjO-yXjxcWv8-s
+id: node.evenement.field_presentation
+field_name: field_presentation
+entity_type: node
+bundle: evenement
+label: "Texte de l'organisateur"
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

@@ -1,0 +1,21 @@
+uuid: e88fcc8f-182e-444c-8be2-e5af4ed61efe
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.media.field_credit_auteur
+    - media.type.photo
+_core:
+  default_config_hash: jJ9d5jNQchUMveyPoA70JJTDOAoaKqyNdVmoFLwSk5M
+id: media.photo.field_credit_auteur
+field_name: field_credit_auteur
+entity_type: media
+bundle: photo
+label: 'Auteur de la photo'
+description: "Tel qu'indiqué par la source (ex. pseudo Wikimedia Commons)."
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

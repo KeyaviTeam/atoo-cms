@@ -1,0 +1,22 @@
+uuid: fbf244a1-7332-420d-a45c-342da2fddd8d
+langcode: fr
+status: true
+dependencies:
+  module:
+    - node
+    - taxonomy
+_core:
+  default_config_hash: uICpdsKJvR4W0scsHwdjZx6DfOkxkK05sR4gAl8EQJM
+id: node.field_aire_culturelle
+field_name: field_aire_culturelle
+entity_type: node
+type: entity_reference
+settings:
+  target_type: taxonomy_term
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

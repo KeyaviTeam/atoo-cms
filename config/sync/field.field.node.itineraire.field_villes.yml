@@ -1,0 +1,31 @@
+uuid: d962f365-7c8b-47ce-864d-ddc07816dd0a
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_villes
+    - node.type.itineraire
+    - taxonomy.vocabulary.ville
+_core:
+  default_config_hash: KLw4F53BWizhDRNG0c9ZFdGRuS5WYakVHcFL-Z40cV4
+id: node.itineraire.field_villes
+field_name: field_villes
+entity_type: node
+bundle: itineraire
+label: 'Villes traversées'
+description: "Dans l'ordre."
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      ville: ville
+    sort:
+      field: name
+      direction: asc
+    auto_create: true
+    auto_create_bundle: ''
+field_type: entity_reference

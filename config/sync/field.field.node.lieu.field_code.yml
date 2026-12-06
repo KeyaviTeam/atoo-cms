@@ -1,0 +1,21 @@
+uuid: 2ac3ff83-d2c1-43c1-803f-64e338307a21
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_code
+    - node.type.lieu
+_core:
+  default_config_hash: yU8NnDWRm_0WQOkToMKE_hu1B480I1BMwtFUxCpYbMY
+id: node.lieu.field_code
+field_name: field_code
+entity_type: node
+bundle: lieu
+label: Identifiant
+description: "Identifiant stable en minuscules (ex. masque-dan). Utilisé par l'appli pour retrouver le contenu ; ne pas le changer après publication."
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

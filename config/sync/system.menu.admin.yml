@@ -1,0 +1,10 @@
+uuid: 10951c1a-3d6f-445b-a832-d5552c9ce31f
+langcode: fr
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: sapEi2YDGoI9yQIT_WgIV2vUdQ6DScH0V3fAyTadAL0
+id: admin
+label: Administration
+description: "Liens des tâches d'administration"
+locked: true

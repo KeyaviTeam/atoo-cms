@@ -1,0 +1,32 @@
+uuid: b340ba2b-9601-4d1b-bbc6-dacbf1d96c19
+langcode: fr
+status: true
+dependencies:
+  module:
+    - file
+    - image
+    - media
+_core:
+  default_config_hash: Tc-6O7ZyjuEd0vk-FnytI7LiJUHqXQa-zW3nSbPC5o8
+id: media.field_media_image
+field_name: field_media_image
+entity_type: media
+type: image
+settings:
+  target_type: file
+  display_field: false
+  display_default: false
+  uri_scheme: public
+  default_image:
+    uuid: null
+    alt: ''
+    title: ''
+    width: null
+    height: null
+module: image
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

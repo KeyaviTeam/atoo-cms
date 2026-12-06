@@ -1,0 +1,29 @@
+uuid: febc5548-f6fa-4b21-b78d-c0bdd6178399
+langcode: fr
+status: true
+dependencies:
+  module:
+    - node
+    - options
+_core:
+  default_config_hash: 1Azxf4joaxOP35cg3KyxVi9_lkE2A-5Y_Xz7bKBqUSI
+id: node.field_longueur
+field_name: field_longueur
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: day
+      label: 'Une journée'
+    -
+      value: weekend
+      label: 'Week-end ou plus'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

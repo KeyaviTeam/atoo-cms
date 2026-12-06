@@ -1,0 +1,21 @@
+uuid: fc6ffe52-d965-40ed-a58a-4ddf50192b00
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_matiere
+    - node.type.oeuvre
+_core:
+  default_config_hash: D_H3cASI7rYQDBwOENl20AS7yPuEpUQLm6bdCaxcoI0
+id: node.oeuvre.field_matiere
+field_name: field_matiere
+entity_type: node
+bundle: oeuvre
+label: Matière
+description: 'Seulement si elle est sûre.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,412 @@
+{
+  "source": "Atoo_Client, src/features/culture et src/features/discover",
+  "extrait_le": "2026-12-06",
+  "photos": [
+    {
+      "code": "dan",
+      "fichier": "photos/dan.jpg",
+      "alt": "Masque Dan",
+      "auteur": "M0tty",
+      "licence": "cc_by_sa_3_0"
+    },
+    {
+      "code": "baoule-goli",
+      "fichier": "photos/baoule-goli.jpg",
+      "alt": "Masque Goli",
+      "auteur": "Daderot",
+      "licence": "cc0"
+    },
+    {
+      "code": "senoufo",
+      "fichier": "photos/senoufo.jpg",
+      "alt": "Masque Sénoufo",
+      "auteur": "Daderot",
+      "licence": "cc0"
+    },
+    {
+      "code": "gouro",
+      "fichier": "photos/gouro.jpg",
+      "alt": "Masque Gouro",
+      "auteur": "Daderot",
+      "licence": "cc0"
+    },
+    {
+      "code": "bete",
+      "fichier": "photos/bete.jpg",
+      "alt": "Masque Bété",
+      "auteur": "David Monniaux",
+      "licence": "cc_by_sa_3_0"
+    },
+    {
+      "code": "guere",
+      "fichier": "photos/guere.jpg",
+      "alt": "Masque Guéré",
+      "auteur": "Mickey Mystique",
+      "licence": "cc_by_sa_4_0"
+    },
+    {
+      "code": "malinke",
+      "fichier": "photos/malinke.jpg",
+      "alt": "Masque du Do",
+      "auteur": "KarlHeinrich",
+      "licence": "domaine_public"
+    },
+    {
+      "code": "ebrie",
+      "fichier": "photos/ebrie.jpg",
+      "alt": "Masque pendentif Ébrié",
+      "auteur": "Ji-Elle",
+      "licence": "cc_by_sa_4_0"
+    },
+    {
+      "code": "agni-mma",
+      "fichier": "photos/agni-mma.jpg",
+      "alt": "Figure funéraire mma",
+      "auteur": "Ji-Elle",
+      "licence": "cc_by_sa_4_0"
+    },
+    {
+      "code": "abron",
+      "fichier": "photos/abron.jpg",
+      "alt": "Jeu de statuettes Abron",
+      "auteur": "Ji-Elle",
+      "licence": "cc_by_sa_4_0"
+    },
+    {
+      "code": "senoufo-poulie",
+      "fichier": "photos/senoufo-poulie.jpg",
+      "alt": "Poulie de métier à tisser",
+      "auteur": "Ji-Elle",
+      "licence": "cc_by_sa_3_0"
+    },
+    {
+      "code": "baoule-gbekre",
+      "fichier": "photos/baoule-gbekre.jpg",
+      "alt": "Figure Gbekre",
+      "auteur": "Ann Porteus",
+      "licence": "cc_by_2_0"
+    },
+    {
+      "code": "korhogo",
+      "fichier": "photos/korhogo.jpg",
+      "alt": "Toile de Korhogo",
+      "auteur": "Mickey Mystique",
+      "licence": "cc_by_sa_4_0"
+    },
+    {
+      "code": "musee-costume",
+      "fichier": "photos/musee-costume.jpg",
+      "alt": "Bâtiment du musée national du costume",
+      "auteur": "Cyriac Gbogou",
+      "licence": "cc_by_sa_3_0"
+    }
+  ],
+  "oeuvres": [
+    {
+      "code": "masque-dan",
+      "titre": "Masque Dan",
+      "nom_avec_article": "Le masque Dan",
+      "peuple": "Dan",
+      "region": "Ouest, autour de Man",
+      "aire_culturelle": "Ouest",
+      "ville": "Man",
+      "matiere": "Bois, kaolin",
+      "photographie_a": "Palais royal, Bruxelles",
+      "photo": "dan",
+      "cartel_relu": false
+    },
+    {
+      "code": "masque-goli",
+      "titre": "Masque Goli",
+      "nom_avec_article": "Le masque Goli",
+      "peuple": "Baoulé",
+      "region": "Centre",
+      "aire_culturelle": "Centre",
+      "ville": "Bouaké",
+      "matiere": "Bois",
+      "photographie_a": "Chazen Museum of Art",
+      "photo": "baoule-goli",
+      "cartel_relu": false
+    },
+    {
+      "code": "masque-senoufo",
+      "titre": "Masque Sénoufo",
+      "nom_avec_article": "Le masque Sénoufo",
+      "peuple": "Sénoufo",
+      "region": "Nord",
+      "aire_culturelle": "Nord",
+      "ville": "Korhogo",
+      "matiere": null,
+      "photographie_a": "Glenbow Museum",
+      "photo": "senoufo",
+      "cartel_relu": false
+    },
+    {
+      "code": "masque-gouro",
+      "titre": "Masque Gouro",
+      "nom_avec_article": "Le masque Gouro",
+      "peuple": "Gouro",
+      "region": "Centre-Ouest",
+      "aire_culturelle": "Centre",
+      "ville": "Bouaflé",
+      "matiere": null,
+      "photographie_a": "Glenbow Museum",
+      "photo": "gouro",
+      "cartel_relu": false
+    },
+    {
+      "code": "masque-bete",
+      "titre": "Masque Bété",
+      "nom_avec_article": "Le masque Bété",
+      "peuple": "Bété",
+      "region": "Centre-Ouest, autour de Gagnoa",
+      "aire_culturelle": "Ouest",
+      "ville": "Gagnoa",
+      "matiere": "Bois, métal, fibres",
+      "photographie_a": null,
+      "photo": "bete",
+      "cartel_relu": false
+    },
+    {
+      "code": "masque-guere",
+      "titre": "Masque Guéré",
+      "nom_avec_article": "Le masque Guéré",
+      "peuple": "Guéré",
+      "region": "Ouest, autour de Guiglo",
+      "aire_culturelle": "Ouest",
+      "ville": "Guiglo",
+      "matiere": null,
+      "photographie_a": null,
+      "photo": "guere",
+      "cartel_relu": false
+    },
+    {
+      "code": "masque-do-malinke",
+      "titre": "Masque du Do",
+      "nom_avec_article": "Le masque du Do",
+      "peuple": "Malinké",
+      "region": "Nord-Ouest, autour d’Odienné",
+      "aire_culturelle": "Nord",
+      "ville": "Odienné",
+      "matiere": "Étain, cuivre, laiton",
+      "photographie_a": "Linden-Museum, Stuttgart",
+      "photo": "malinke",
+      "cartel_relu": false
+    },
+    {
+      "code": "masque-pendentif-ebrie",
+      "titre": "Masque pendentif Ébrié",
+      "nom_avec_article": "Le masque pendentif Ébrié",
+      "peuple": "Ébrié",
+      "region": "Sud, lagune Ébrié",
+      "aire_culturelle": "Sud",
+      "ville": "Abidjan",
+      "matiere": "Laiton",
+      "photographie_a": "Musée africain de Lyon",
+      "photo": "ebrie",
+      "cartel_relu": false
+    },
+    {
+      "code": "figure-mma-agni",
+      "titre": "Figure funéraire mma",
+      "nom_avec_article": "La figure funéraire mma",
+      "peuple": "Agni",
+      "region": "Sud-Est, région de Krinjabo",
+      "aire_culturelle": "Est",
+      "ville": "Aboisso",
+      "matiere": "Terre cuite",
+      "photographie_a": "Musée du quai Branly",
+      "photo": "agni-mma",
+      "cartel_relu": false
+    },
+    {
+      "code": "jeu-statuettes-abron",
+      "titre": "Jeu de statuettes Abron",
+      "nom_avec_article": "Le jeu de statuettes Abron",
+      "peuple": "Abron",
+      "region": "Est, autour de Bondoukou",
+      "aire_culturelle": "Est",
+      "ville": "Bondoukou",
+      "matiere": null,
+      "photographie_a": "Musée africain de Lyon",
+      "photo": "abron",
+      "cartel_relu": false
+    },
+    {
+      "code": "poulie-senoufo",
+      "titre": "Poulie de métier à tisser",
+      "nom_avec_article": "La poulie de métier à tisser",
+      "peuple": "Sénoufo",
+      "region": "Nord",
+      "aire_culturelle": "Nord",
+      "ville": "Korhogo",
+      "matiere": "Bois",
+      "photographie_a": "Musée du quai Branly",
+      "photo": "senoufo-poulie",
+      "cartel_relu": false
+    },
+    {
+      "code": "figure-gbekre-baoule",
+      "titre": "Figure Gbekre",
+      "nom_avec_article": "La figure Gbekre",
+      "peuple": "Baoulé",
+      "region": "Centre",
+      "aire_culturelle": "Centre",
+      "ville": "Yamoussoukro",
+      "matiere": null,
+      "photographie_a": null,
+      "photo": "baoule-gbekre",
+      "cartel_relu": false
+    },
+    {
+      "code": "toile-korhogo",
+      "titre": "Toile de Korhogo",
+      "nom_avec_article": "La toile de Korhogo",
+      "peuple": "Sénoufo",
+      "region": "Nord, Korhogo",
+      "aire_culturelle": "Nord",
+      "ville": "Korhogo",
+      "matiere": "Toile de coton peinte",
+      "photographie_a": null,
+      "photo": "korhogo",
+      "cartel_relu": false
+    }
+  ],
+  "galeries": [
+    {
+      "code": "cecile-fakhoury",
+      "titre": "Galerie Cécile Fakhoury",
+      "quartier": "Cocody",
+      "ville": "Abidjan",
+      "presentation": "Galerie d’art contemporain ouverte en 2012, boulevard Latrille.",
+      "site_web": "https://cecilefakhoury.com",
+      "recherche_carte": "Galerie Cécile Fakhoury, Boulevard Latrille, Cocody, Abidjan",
+      "motif": "canvas"
+    },
+    {
+      "code": "rotonde-des-arts",
+      "titre": "La Rotonde des Arts Contemporains",
+      "quartier": "Plateau",
+      "ville": "Abidjan",
+      "presentation": "Centre d’art contemporain de la Fondation Nour Al Hayat, boulevard Angoulvant.",
+      "site_web": "https://rotondedesarts.com",
+      "recherche_carte": "La Rotonde des Arts Contemporains, Nour Al Hayat, Plateau, Abidjan",
+      "motif": "statue"
+    },
+    {
+      "code": "louisimone-guirandou",
+      "titre": "LouiSimone Guirandou Gallery",
+      "quartier": "Cocody Mermoz",
+      "ville": "Abidjan",
+      "presentation": "Galerie d’art contemporain, rue C 27, près du Goethe-Institut.",
+      "site_web": "https://louisimoneguirandou.gallery",
+      "recherche_carte": "LouiSimone Guirandou Gallery, Cocody Mermoz, Abidjan",
+      "motif": "mask"
+    }
+  ],
+  "musees": [
+    {
+      "code": "musee-costume-bassam",
+      "titre": "Musée national du costume",
+      "quartier": "Quartier France",
+      "ville": "Grand-Bassam",
+      "presentation": "Dans l’ancien palais des gouverneurs de la ville historique, classée par l’UNESCO : costumes et parures traditionnels de Côte d’Ivoire.",
+      "recherche_carte": "Musée national du costume, Grand-Bassam",
+      "photo": "musee-costume"
+    }
+  ],
+  "lieux": [
+    {
+      "code": "1",
+      "titre": "Basilique Notre-Dame de la Paix",
+      "ville": "Yamoussoukro",
+      "categorie": "Monuments",
+      "resume": "L’une des plus grandes églises du monde",
+      "mot_atoo": null
+    },
+    {
+      "code": "2",
+      "titre": "Plage d’Assinie",
+      "ville": "Assinie",
+      "categorie": "Plages",
+      "resume": "Sable fin entre lagune et océan",
+      "mot_atoo": null
+    },
+    {
+      "code": "3",
+      "titre": "Parc national du Banco",
+      "ville": "Abidjan",
+      "categorie": "Nature",
+      "resume": "Une forêt primaire au cœur de la ville",
+      "mot_atoo": null
+    },
+    {
+      "code": "4",
+      "titre": "Cascades de Man",
+      "ville": "Man",
+      "categorie": "Nature",
+      "resume": "Chutes d’eau et montagnes de l’Ouest",
+      "mot_atoo": null
+    },
+    {
+      "code": "5",
+      "titre": "Île Boulay",
+      "ville": "Abidjan",
+      "categorie": "Plages",
+      "resume": "Une île tranquille sur la lagune Ébrié",
+      "mot_atoo": null
+    },
+    {
+      "code": "6",
+      "titre": "Marché de Cocody",
+      "ville": "Abidjan",
+      "categorie": "Activités",
+      "resume": "Pagnes, artisanat et saveurs locales",
+      "mot_atoo": null
+    }
+  ],
+  "itineraires": [
+    {
+      "code": "abidjan-foret-lagune",
+      "titre": "Abidjan, entre forêt et lagune",
+      "duree": "1 jour",
+      "longueur": "day",
+      "villes": [
+        "Abidjan"
+      ],
+      "etapes": [
+        "3",
+        "6",
+        "5"
+      ]
+    },
+    {
+      "code": "lagune-ocean",
+      "titre": "De la lagune à l’océan",
+      "duree": "Week-end",
+      "longueur": "weekend",
+      "villes": [
+        "Abidjan",
+        "Assinie"
+      ],
+      "etapes": [
+        "5",
+        "2"
+      ]
+    },
+    {
+      "code": "yakro-ouest",
+      "titre": "Yamoussoukro et les cascades de l’Ouest",
+      "duree": "3 jours",
+      "longueur": "weekend",
+      "villes": [
+        "Yamoussoukro",
+        "Man"
+      ],
+      "etapes": [
+        "1",
+        "4"
+      ]
+    }
+  ]
+}

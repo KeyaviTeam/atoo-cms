@@ -1,0 +1,21 @@
+uuid: 2e5a63f2-a125-446c-9267-1ee6bbcb1c89
+langcode: fr
+status: true
+dependencies:
+  module:
+    - node
+_core:
+  default_config_hash: '-aWrXDFjVUxLtltbHe_ZtpNbv-xZbNMuAuQViik2hrU'
+id: node.field_mot_atoo
+field_name: field_mot_atoo
+entity_type: node
+type: string_long
+settings:
+  case_sensitive: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

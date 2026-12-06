@@ -1,0 +1,21 @@
+uuid: 4f1ebffa-5647-4340-9bb0-3e6112b41d52
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_recherche_carte
+    - node.type.musee
+_core:
+  default_config_hash: 6WFNB5cZsH642dcP4_aYbmfUjSLTmfdn7INLoM_N2bo
+id: node.musee.field_recherche_carte
+field_name: field_recherche_carte
+entity_type: node
+bundle: musee
+label: 'Recherche sur la carte'
+description: "Texte pour ouvrir le lieu dans l'appli de cartes du téléphone."
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,21 @@
+uuid: 465c6b76-fb90-4321-8dd1-9ead068a54c0
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_resume
+    - node.type.lieu
+_core:
+  default_config_hash: 1gFuAiLxqW4cQUmG3d0AuN7NfPkUZmQgs4-QiW98WAw
+id: node.lieu.field_resume
+field_name: field_resume
+entity_type: node
+bundle: lieu
+label: Résumé
+description: 'Une ligne : « Sable fin entre lagune et océan ».'
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

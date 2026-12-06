@@ -1,0 +1,21 @@
+uuid: cb99a413-1458-4a49-976b-189b1451a724
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_presentation
+    - node.type.musee
+_core:
+  default_config_hash: kO8kYx-UtmPovbyamqrunpMquB-3pJTJsNV-qeMpABA
+id: node.musee.field_presentation
+field_name: field_presentation
+entity_type: node
+bundle: musee
+label: Présentation
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

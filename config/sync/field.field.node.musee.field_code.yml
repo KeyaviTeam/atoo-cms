@@ -1,0 +1,21 @@
+uuid: db379fab-37ac-4052-9620-501abf0910f1
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_code
+    - node.type.musee
+_core:
+  default_config_hash: X3fX-dekz1xqilR06ocH_eDITpBwCwyMD90KsCkgxK8
+id: node.musee.field_code
+field_name: field_code
+entity_type: node
+bundle: musee
+label: Identifiant
+description: "Identifiant stable en minuscules (ex. masque-dan). Utilisé par l'appli pour retrouver le contenu ; ne pas le changer après publication."
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

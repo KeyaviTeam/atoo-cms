@@ -1,0 +1,21 @@
+uuid: 0b4e2fe3-a3c8-47c5-9632-f65a66a379d1
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_duree
+    - node.type.itineraire
+_core:
+  default_config_hash: e3zKl_JhkVBfotlxTHDOgA4IAhUYedqF2L3kvPySrpI
+id: node.itineraire.field_duree
+field_name: field_duree
+entity_type: node
+bundle: itineraire
+label: 'Durée affichée'
+description: '« 1 jour », « Week-end », « 3 jours ».'
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

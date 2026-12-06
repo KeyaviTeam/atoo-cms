@@ -1,0 +1,14 @@
+uuid: 1b1c2e6f-9740-4c97-ae75-9405539a7d55
+langcode: fr
+status: true
+dependencies:
+  config:
+    - user.role.editeur_contenu
+  module:
+    - user
+id: user_add_role_action.editeur_contenu
+label: 'Ajouter le rôle Éditeur de contenu aux utilisateurs sélectionnés'
+type: user
+plugin: user_add_role_action
+configuration:
+  rid: editeur_contenu

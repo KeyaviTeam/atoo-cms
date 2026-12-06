@@ -1,0 +1,23 @@
+uuid: 539bbe7a-6d49-48c9-afba-4cd153ff5e54
+langcode: fr
+status: true
+dependencies:
+  module:
+    - node
+_core:
+  default_config_hash: 6TxZgK4hIBuWryCVlZJXMojm-E31uNdAn24bZOKczIA
+id: node.field_duree
+field_name: field_duree
+entity_type: node
+type: string
+settings:
+  max_length: 255
+  case_sensitive: false
+  is_ascii: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

@@ -1,0 +1,31 @@
+uuid: 4eb76c2c-494f-4723-8680-57cf72e6202e
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_photo
+    - media.type.photo
+    - node.type.lieu
+_core:
+  default_config_hash: mT17CZ3Ye8mVAzRVDCj_IWbHMMrlymzC2wtmo8QepSA
+id: node.lieu.field_photo
+field_name: field_photo
+entity_type: node
+bundle: lieu
+label: 'Photo principale'
+description: 'Une vraie photo du lieu. Sans photo, l’appli affiche « Photo à fournir ».'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      photo: photo
+    sort:
+      field: _none
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

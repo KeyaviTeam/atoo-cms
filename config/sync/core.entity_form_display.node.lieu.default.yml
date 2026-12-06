@@ -1,0 +1,102 @@
+uuid: c4662319-3a2f-443d-bde4-3acc21fbbae5
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.field.node.lieu.field_categorie_lieu
+    - field.field.node.lieu.field_code
+    - field.field.node.lieu.field_galerie_photos
+    - field.field.node.lieu.field_mot_atoo
+    - field.field.node.lieu.field_photo
+    - field.field.node.lieu.field_resume
+    - field.field.node.lieu.field_ville
+    - node.type.lieu
+  module:
+    - media_library
+id: node.lieu.default
+targetEntityType: node
+bundle: lieu
+mode: default
+content:
+  field_categorie_lieu:
+    type: options_select
+    weight: 2
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_code:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_galerie_photos:
+    type: media_library_widget
+    weight: 6
+    region: content
+    settings:
+      media_types: {  }
+    third_party_settings: {  }
+  field_mot_atoo:
+    type: string_textarea
+    weight: 5
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  field_photo:
+    type: media_library_widget
+    weight: 4
+    region: content
+    settings:
+      media_types: {  }
+    third_party_settings: {  }
+  field_resume:
+    type: string_textfield
+    weight: 3
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_ville:
+    type: entity_reference_autocomplete
+    weight: 1
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  langcode:
+    type: language_select
+    weight: 2
+    region: content
+    settings:
+      include_locked: true
+    third_party_settings: {  }
+  status:
+    type: boolean_checkbox
+    weight: 100
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  title:
+    type: string_textfield
+    weight: -10
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  path: true
+  promote: true
+  sticky: true
+  uid: true

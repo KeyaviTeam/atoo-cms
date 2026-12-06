@@ -1,0 +1,11 @@
+uuid: 00e54c5c-e9b2-443b-ad04-8fa88650bf6a
+langcode: fr
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: _MoUr-TVeOIUNLjjdyfQS1bCzntIwBMvAwRXecLp9K4
+name: Peuples
+vid: peuple
+description: 'Peuples auxquels appartiennent les œuvres (Dan, Baoulé, Sénoufo…).'
+weight: 0
+new_revision: false

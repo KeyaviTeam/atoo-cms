@@ -1,0 +1,23 @@
+uuid: d2b039ec-f7b4-4dd1-a51a-08ad9f34309b
+langcode: fr
+status: true
+dependencies:
+  module:
+    - node
+_core:
+  default_config_hash: A3Y4j1S1DMmCJ8ZFMvxmc_zHTG0GUtMyBH42sjWVSyE
+id: node.field_recherche_carte
+field_name: field_recherche_carte
+entity_type: node
+type: string
+settings:
+  max_length: 255
+  case_sensitive: false
+  is_ascii: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

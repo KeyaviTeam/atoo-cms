@@ -1,0 +1,31 @@
+uuid: 89fc5f4a-0371-4910-b828-bba2a66830fe
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_photo
+    - media.type.photo
+    - node.type.evenement
+_core:
+  default_config_hash: '-bD0f3_oq8_kBd-gX5WJT32cqp5tDvn7-L9uNxSK6e8'
+id: node.evenement.field_photo
+field_name: field_photo
+entity_type: node
+bundle: evenement
+label: Photo
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      photo: photo
+    sort:
+      field: _none
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

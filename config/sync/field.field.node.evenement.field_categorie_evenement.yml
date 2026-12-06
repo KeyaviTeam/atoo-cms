@@ -1,0 +1,31 @@
+uuid: 214e6f72-0745-49b5-891e-e31fe3a3bd95
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_categorie_evenement
+    - node.type.evenement
+    - taxonomy.vocabulary.categorie_evenement
+_core:
+  default_config_hash: fgabj-Oa4lgOT_UwXcbrm9qlyyvrd-KoVDlgwVDj7wQ
+id: node.evenement.field_categorie_evenement
+field_name: field_categorie_evenement
+entity_type: node
+bundle: evenement
+label: Catégorie
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      categorie_evenement: categorie_evenement
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

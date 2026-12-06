@@ -1,0 +1,32 @@
+uuid: 621f6986-d001-484f-a15d-1a4c038663f0
+langcode: fr
+status: true
+dependencies:
+  module:
+    - node
+    - options
+_core:
+  default_config_hash: i6n7HZkr87BVxAXBgBGS5J2g7o05S0zpFgQfMy0WgdQ
+id: node.field_motif
+field_name: field_motif
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: mask
+      label: Masque
+    -
+      value: canvas
+      label: Toile
+    -
+      value: statue
+      label: Statue
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

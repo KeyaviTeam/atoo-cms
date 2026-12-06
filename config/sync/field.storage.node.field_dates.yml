@@ -1,0 +1,22 @@
+uuid: b600dc28-d69c-41c8-88bb-16e53105f3a7
+langcode: fr
+status: true
+dependencies:
+  module:
+    - datetime_range
+    - node
+_core:
+  default_config_hash: twKt-QQCR-rqcwUVSAoKglS8HvzebaZhz4eeepKOt9g
+id: node.field_dates
+field_name: field_dates
+entity_type: node
+type: daterange
+settings:
+  datetime_type: datetime
+module: datetime_range
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

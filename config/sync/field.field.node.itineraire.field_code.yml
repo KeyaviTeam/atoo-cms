@@ -1,0 +1,21 @@
+uuid: bec7dc46-4d47-4968-834c-82f3a1a238f7
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_code
+    - node.type.itineraire
+_core:
+  default_config_hash: 8FZxveXg5raE_Ci82UvSphKnmtj_cs-ezGcuiHWHpVs
+id: node.itineraire.field_code
+field_name: field_code
+entity_type: node
+bundle: itineraire
+label: Identifiant
+description: "Identifiant stable en minuscules (ex. masque-dan). Utilisé par l'appli pour retrouver le contenu ; ne pas le changer après publication."
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

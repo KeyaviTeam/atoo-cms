@@ -1,0 +1,31 @@
+uuid: 3666170a-6a70-4f78-aa75-28e1434b25f5
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_categorie_lieu
+    - node.type.lieu
+    - taxonomy.vocabulary.categorie_lieu
+_core:
+  default_config_hash: tfklWwpbi7kWhPO_TvS4QdI9FomKHGr2MKQlja2R4ag
+id: node.lieu.field_categorie_lieu
+field_name: field_categorie_lieu
+entity_type: node
+bundle: lieu
+label: Catégorie
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      categorie_lieu: categorie_lieu
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

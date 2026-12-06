@@ -1,0 +1,21 @@
+uuid: 4e40c270-d852-4204-89f1-adb9aec8c107
+langcode: fr
+status: true
+dependencies:
+  module:
+    - link
+    - node
+_core:
+  default_config_hash: Ll9A193V0oGc7AeIeZXdI59X1i8Ppf21_o7B4tLeBMA
+id: node.field_site_web
+field_name: field_site_web
+entity_type: node
+type: link
+settings: {  }
+module: link
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

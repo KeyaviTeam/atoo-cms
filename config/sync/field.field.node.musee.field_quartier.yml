@@ -1,0 +1,21 @@
+uuid: e10dd57a-0fd2-4574-8cd8-5047a620c42f
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_quartier
+    - node.type.musee
+_core:
+  default_config_hash: FA6I9j_vEy3wCBSX0FpWN-uYgJFJZZam8l2KxJ58kvs
+id: node.musee.field_quartier
+field_name: field_quartier
+entity_type: node
+bundle: musee
+label: 'Quartier et ville'
+description: '« Quartier France, Grand-Bassam ».'
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

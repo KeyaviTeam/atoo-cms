@@ -1,0 +1,13 @@
+uuid: c4532b89-6b7d-4b9a-835c-ea91176dbc26
+langcode: fr
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: B35jaW99Yq9k4QwoiTSiaJSS8FCBaIxQhgd66saRsJQ
+name: Événement
+type: evenement
+description: 'Événement daté : concert, festival, match…'
+help: ''
+new_revision: true
+preview_mode: 0
+display_submitted: false

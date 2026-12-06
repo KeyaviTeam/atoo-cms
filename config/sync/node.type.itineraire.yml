@@ -1,0 +1,13 @@
+uuid: 2e96b406-c4d7-400c-b594-1839970889eb
+langcode: fr
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: FWH1EjXYqkai83BBvOTtQuVfxJSSKJ3bPSal13PHyNk
+name: Itinéraire
+type: itineraire
+description: "Parcours de plusieurs lieux, dans l'ordre."
+help: ''
+new_revision: true
+preview_mode: 0
+display_submitted: false

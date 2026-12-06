@@ -1,0 +1,23 @@
+uuid: 45281bbb-b0e4-4f09-9bde-cbdcb59afa91
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.media.field_licence
+    - media.type.photo
+  module:
+    - options
+_core:
+  default_config_hash: 1bGe5yE0MrEgWQz7wLICVvrn7x9zFAYntSLM3idaD2E
+id: media.photo.field_licence
+field_name: field_licence
+entity_type: media
+bundle: photo
+label: Licence
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

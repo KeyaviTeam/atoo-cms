@@ -1,0 +1,31 @@
+uuid: 7279d5d3-b100-4d25-a545-6e1019da2822
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_photo
+    - media.type.photo
+    - node.type.musee
+_core:
+  default_config_hash: ftfj5NNua6-Pwb-VsCTrMv_MXAGjkbGzPSMy-3gA2_g
+id: node.musee.field_photo
+field_name: field_photo
+entity_type: node
+bundle: musee
+label: Photo
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      photo: photo
+    sort:
+      field: _none
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference
