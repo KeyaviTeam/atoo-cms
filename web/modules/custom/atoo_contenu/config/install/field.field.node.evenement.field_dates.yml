@@ -1,0 +1,20 @@
+langcode: fr
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_dates
+  - node.type.evenement
+  module:
+  - datetime_range
+id: node.evenement.field_dates
+field_name: field_dates
+entity_type: node
+bundle: evenement
+label: Début et fin
+description: Heure de Côte d’Ivoire (UTC).
+required: true
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: daterange

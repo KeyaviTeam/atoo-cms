@@ -1,0 +1,20 @@
+langcode: fr
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_motif
+  - node.type.galerie
+  module:
+  - options
+id: node.galerie.field_motif
+field_name: field_motif
+entity_type: node
+bundle: galerie
+label: Décor Atoo
+description: Dessin affiché à la place des œuvres (droits d’auteur).
+required: true
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: list_string

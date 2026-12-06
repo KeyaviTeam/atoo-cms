@@ -1,0 +1,20 @@
+langcode: fr
+status: true
+dependencies:
+  config:
+  - field.storage.media.field_licence
+  - media.type.photo
+  module:
+  - options
+id: media.photo.field_licence
+field_name: field_licence
+entity_type: media
+bundle: photo
+label: Licence
+description: ''
+required: true
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: list_string

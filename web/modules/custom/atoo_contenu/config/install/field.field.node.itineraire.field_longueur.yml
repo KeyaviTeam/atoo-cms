@@ -1,0 +1,20 @@
+langcode: fr
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_longueur
+  - node.type.itineraire
+  module:
+  - options
+id: node.itineraire.field_longueur
+field_name: field_longueur
+entity_type: node
+bundle: itineraire
+label: Longueur
+description: Pour le filtre.
+required: true
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: list_string

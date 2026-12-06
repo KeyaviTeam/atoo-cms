@@ -1,0 +1,19 @@
+name: 'Atoo — Contenus Culture et Découverte'
+type: module
+description: "Types de contenu, taxonomies, photos et rôle éditeur pour Culture et Découverte. L'appli mobile Atoo les lit par JSON:API."
+package: Atoo
+core_version_requirement: ^11
+dependencies:
+  - drupal:node
+  - drupal:taxonomy
+  - drupal:media
+  - drupal:media_library
+  - drupal:image
+  - drupal:file
+  - drupal:link
+  - drupal:options
+  - drupal:datetime
+  - drupal:datetime_range
+  - drupal:jsonapi
+  - drupal:serialization
+  - drupal:toolbar

@@ -1,0 +1,18 @@
+langcode: fr
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_photographie_a
+  - node.type.oeuvre
+id: node.oeuvre.field_photographie_a
+field_name: field_photographie_a
+entity_type: node
+bundle: oeuvre
+label: Photographiée à
+description: Musée ou exposition où la photo a été prise.
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string

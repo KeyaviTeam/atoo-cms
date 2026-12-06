@@ -1,0 +1,8 @@
+langcode: fr
+status: true
+dependencies: {}
+name: Villes
+vid: ville
+description: 'Villes de Côte d''Ivoire. Partagées par tous les contenus : servent à proposer les hébergements proches.'
+weight: 0
+new_revision: false

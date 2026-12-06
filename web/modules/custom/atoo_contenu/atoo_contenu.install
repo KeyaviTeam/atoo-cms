@@ -1,0 +1,212 @@
+<?php
+
+/**
+ * @file
+ * Installation : formulaires, listes fermées, rôle éditeur, thème d'admin.
+ *
+ * Les types, champs et taxonomies sont dans config/install. Ce qui suit est
+ * plus sûr en code qu'en YAML : les formulaires (widgets par défaut complétés
+ * par Drupal) et les permissions (accordées seulement si elles existent).
+ */
+
+use Drupal\Core\Entity\Entity\EntityFormDisplay;
+use Drupal\taxonomy\Entity\Term;
+use Drupal\user\Entity\Role;
+
+/**
+ * Ordre des champs dans chaque formulaire de saisie.
+ */
+function _atoo_contenu_form_order(): array {
+  return [
+    'media.photo' => ['field_media_image', 'field_credit_auteur', 'field_licence'],
+    'node.oeuvre' => ['field_code', 'field_nom_avec_article', 'field_peuple', 'field_region', 'field_aire_culturelle', 'field_ville', 'field_matiere', 'field_photographie_a', 'field_photo', 'field_cartel_relu'],
+    'node.galerie' => ['field_code', 'field_quartier', 'field_ville', 'field_presentation', 'field_site_web', 'field_recherche_carte', 'field_motif'],
+    'node.musee' => ['field_code', 'field_quartier', 'field_ville', 'field_presentation', 'field_recherche_carte', 'field_photo'],
+    'node.lieu' => ['field_code', 'field_ville', 'field_categorie_lieu', 'field_resume', 'field_photo', 'field_mot_atoo', 'field_galerie_photos'],
+    'node.itineraire' => ['field_code', 'field_duree', 'field_longueur', 'field_villes', 'field_etapes'],
+    'node.evenement' => ['field_code', 'field_categorie_evenement', 'field_dates', 'field_lieu_precis', 'field_ville', 'field_prix', 'field_photo', 'field_presentation'],
+  ];
+}
+
+/**
+ * Widget de chaque champ.
+ */
+function _atoo_contenu_widget(string $field): string {
+  return match ($field) {
+    'field_media_image' => 'image_image',
+    'field_photo', 'field_galerie_photos' => 'media_library_widget',
+    'field_aire_culturelle', 'field_categorie_lieu', 'field_categorie_evenement',
+    'field_licence', 'field_motif', 'field_longueur' => 'options_select',
+    'field_ville', 'field_villes', 'field_peuple', 'field_etapes' => 'entity_reference_autocomplete',
+    'field_presentation', 'field_mot_atoo' => 'string_textarea',
+    'field_cartel_relu' => 'boolean_checkbox',
+    'field_site_web' => 'link_default',
+    'field_dates' => 'daterange_default',
+    default => 'string_textfield',
+  };
+}
+
+/**
+ * Implements hook_install().
+ */
+function atoo_contenu_install(bool $is_syncing): void {
+  // Pendant un import de config (drush si --existing-config, drush cim), tout
+  // ceci est déjà dans la config exportée.
+  if ($is_syncing) {
+    return;
+  }
+  _atoo_contenu_install_forms();
+  _atoo_contenu_install_terms();
+  _atoo_contenu_install_permissions();
+  _atoo_contenu_install_admin_theme();
+  _atoo_contenu_close_registration();
+}
+
+/**
+ * Comptes créés par l'administrateur seulement.
+ *
+ * Par défaut, Drupal laisse n'importe quel visiteur demander un compte : sur un
+ * CMS interne, cela n'apporte que des comptes de spam à trier. L'appli n'a pas
+ * besoin de compte (elle lit en anonyme) ; les éditeurs sont invités par l'admin.
+ */
+function _atoo_contenu_close_registration(): void {
+  \Drupal::configFactory()->getEditable('user.settings')
+    ->set('register', 'admin_only')
+    ->save();
+}
+
+/**
+ * Ferme l'inscription des visiteurs sur un site déjà installé.
+ */
+function atoo_contenu_update_11001(): string {
+  _atoo_contenu_close_registration();
+  return "Inscription des visiteurs fermée : seul l'administrateur crée les comptes.";
+}
+
+/**
+ * Formulaires de saisie, dans l'ordre de l'appli.
+ */
+function _atoo_contenu_install_forms(): void {
+  foreach (_atoo_contenu_form_order() as $key => $fields) {
+    [$entity_type, $bundle] = explode('.', $key);
+    $display = EntityFormDisplay::load("$entity_type.$bundle.default")
+      ?? EntityFormDisplay::create([
+        'targetEntityType' => $entity_type,
+        'bundle' => $bundle,
+        'mode' => 'default',
+        'status' => TRUE,
+      ]);
+
+    if ($entity_type === 'node') {
+      $display->setComponent('title', ['type' => 'string_textfield', 'weight' => -10]);
+      foreach (['uid', 'created', 'promote', 'sticky', 'path'] as $hidden) {
+        $display->removeComponent($hidden);
+      }
+      $display->setComponent('status', ['type' => 'boolean_checkbox', 'weight' => 100, 'settings' => ['display_label' => TRUE]]);
+    }
+    else {
+      $display->setComponent('name', ['type' => 'string_textfield', 'weight' => -10]);
+    }
+
+    foreach ($fields as $weight => $field) {
+      $display->setComponent($field, ['type' => _atoo_contenu_widget($field), 'weight' => $weight]);
+    }
+    $display->save();
+  }
+
+  // Formulaire d'ajout depuis la médiathèque (mode « media_library »).
+  $media_type = \Drupal::entityTypeManager()->getStorage('media_type')->load('photo');
+  if ($media_type && function_exists('_media_library_configure_form_display')) {
+    _media_library_configure_form_display($media_type);
+    _media_library_configure_view_display($media_type);
+  }
+}
+
+/**
+ * Listes fermées : l'appli filtre sur ces noms exacts.
+ */
+function _atoo_contenu_install_terms(): void {
+  $lists = [
+    'aire_culturelle' => ['Ouest', 'Centre', 'Nord', 'Est', 'Sud'],
+    'categorie_lieu' => ['Plages', 'Monuments', 'Nature', 'Activités'],
+    'categorie_evenement' => ['Musique', 'Culture', 'Gastronomie', 'Sport'],
+  ];
+  $storage = \Drupal::entityTypeManager()->getStorage('taxonomy_term');
+  foreach ($lists as $vid => $names) {
+    foreach ($names as $weight => $name) {
+      if (!$storage->loadByProperties(['vid' => $vid, 'name' => $name])) {
+        Term::create(['vid' => $vid, 'name' => $name, 'weight' => $weight, 'langcode' => 'fr'])->save();
+      }
+    }
+  }
+}
+
+/**
+ * Lecture publique (l'appli) et rôle « Éditeur de contenu ».
+ */
+function _atoo_contenu_install_permissions(): void {
+  $available = array_keys(\Drupal::service('user.permissions')->getPermissions());
+  $grant = function (string $rid, array $permissions) use ($available): void {
+    $role = Role::load($rid);
+    if (!$role) {
+      return;
+    }
+    foreach ($permissions as $permission) {
+      if (in_array($permission, $available, TRUE)) {
+        $role->grantPermission($permission);
+      }
+      else {
+        \Drupal::logger('atoo_contenu')->warning('Permission absente, non accordée : @p', ['@p' => $permission]);
+      }
+    }
+    $role->save();
+  };
+
+  // L'appli lit sans compte : contenus publiés et photos.
+  $grant('anonymous', ['access content', 'view media']);
+  $grant('authenticated', ['access content', 'view media']);
+
+  $editor = [
+    'access toolbar',
+    'access administration pages',
+    'view the administration theme',
+    'access content overview',
+    'view own unpublished content',
+    'view all revisions',
+    'revert all revisions',
+    'access media overview',
+    'view media',
+    'view own unpublished media',
+    'access taxonomy overview',
+  ];
+  foreach (ATOO_CONTENU_TYPES as $type) {
+    array_push($editor,
+      "create $type content",
+      "edit any $type content",
+      "delete any $type content",
+      "view $type revisions",
+      "revert $type revisions",
+    );
+  }
+  array_push($editor, 'create photo media', 'edit any photo media', 'delete any photo media');
+  // Villes et peuples s'enrichissent ; les listes fermées se lisent seulement.
+  foreach (['ville', 'peuple'] as $vid) {
+    array_push($editor, "create terms in $vid", "edit terms in $vid");
+  }
+  $grant('editeur_contenu', $editor);
+}
+
+/**
+ * Claro pour l'administration : le profil minimal n'en installe aucun.
+ */
+function _atoo_contenu_install_admin_theme(): void {
+  /** @var \Drupal\Core\Extension\ThemeInstallerInterface $installer */
+  $installer = \Drupal::service('theme_installer');
+  $installer->install(['claro']);
+  \Drupal::configFactory()->getEditable('system.theme')->set('admin', 'claro')->save();
+  // Formulaires de contenu en Claro aussi (réglage présent selon la version du cœur).
+  $node_settings = \Drupal::configFactory()->getEditable('node.settings');
+  if ($node_settings->get('use_admin_theme') !== NULL) {
+    $node_settings->set('use_admin_theme', TRUE)->save();
+  }
+}

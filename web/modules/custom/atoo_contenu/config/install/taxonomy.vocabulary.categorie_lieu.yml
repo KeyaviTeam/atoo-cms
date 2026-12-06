@@ -1,0 +1,8 @@
+langcode: fr
+status: true
+dependencies: {}
+name: Catégories de lieux
+vid: categorie_lieu
+description: 'Puces de Découvrir : Plages, Monuments, Nature, Activités.'
+weight: 0
+new_revision: false

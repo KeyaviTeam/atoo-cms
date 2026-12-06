@@ -1,0 +1,159 @@
+# Atoo CMS — Culture et Découverte
+
+Drupal 11 **headless** : l'équipe saisit les contenus de Culture et de Découverte
+dans l'admin Drupal, et l'appli mobile (Atoo_Client) les lit par **JSON:API**,
+en lecture seule et sans compte.
+
+Il remplace, à terme, les tableaux écrits en dur dans l'appli
+(`src/features/culture/*.ts`, `src/features/discover/*.ts`).
+
+## Démarrer
+
+Prérequis : Docker et `make` (WSL convient).
+
+```bash
+cp .env.example .env      # changer au moins ADMIN_PASSWORD
+make install              # composer install, installation de Drupal en français, module atoo_contenu, export de la config
+```
+
+- Admin : <http://localhost:8090/user/login>
+- API : <http://localhost:8090/jsonapi>
+- Émulateur Android : `http://10.0.2.2:8090`
+
+La première fois, `make install` crée `composer.lock` et remplit `config/sync/` :
+**committez les deux**. Ensuite, un collègue qui clone le dépôt lance
+`make install`, qui installe le site **depuis `config/sync`**. Tout le monde a
+alors les mêmes UUID et les mêmes réglages.
+
+| Commande | Effet |
+| --- | --- |
+| `make up` / `make down` | Démarre ou arrête les conteneurs |
+| `make export` | Exporte vers `config/sync` ce qui a changé dans l'admin (à committer) |
+| `make import` | Applique `config/sync` à la base |
+| `make reinstall` | Repart de zéro depuis `config/sync` (**efface la base**) |
+| `make uli` | Lien de connexion admin à usage unique |
+| `make drush c="status"` | Toute commande Drush |
+
+## Ce que le module `atoo_contenu` installe
+
+### Types de contenu
+
+Chaque type a un champ **Identifiant** (`field_code`). Il est unique dans son
+type, limité aux minuscules, chiffres et tirets, et reprend les identifiants
+actuels de l'appli (`masque-dan`, `abidjan-foret-lagune`…). C'est ce qui garde
+valides la mémoire « œuvres déjà vues » et les liens partagés quand l'appli
+passera au serveur.
+
+| Type (machine) | Champs | Équivalent dans l'appli |
+| --- | --- | --- |
+| Œuvre (`oeuvre`) | nom avec article, peuple, région, aire culturelle, ville du peuple, matière, photographiée à, photo, cartel relu | `Artwork` |
+| Galerie d'art (`galerie`) | quartier, ville, présentation, site officiel, recherche carte, décor (masque / toile / statue) | `Gallery` |
+| Musée (`musee`) | quartier, ville, présentation, recherche carte, photo | `Museum` |
+| Lieu à découvrir (`lieu`) | ville, catégorie, résumé, photo, « Le mot d'Atoo », autres photos | `DiscoverPlace` |
+| Itinéraire (`itineraire`) | durée affichée, longueur (journée / week-end), villes (ordonnées), étapes (lieux, ordonnés) | `Itinerary` |
+| Événement (`evenement`) | catégorie, début et fin, lieu, ville, prix, photo, texte de l'organisateur | `DiscoverEvent` |
+
+Le titre Drupal sert de `name` / `title`. Les textes sont en **texte brut**
+(pas de HTML) : l'appli les affiche tels quels.
+
+### Photos
+
+Un type de média **Photo** porte l'image, son texte alternatif (obligatoire),
+**l'auteur** et la **licence** (CC0, Domaine public, CC BY 2.0, CC BY-SA 3.0 et
+4.0, Unsplash, autorisation écrite, photo Atoo). L'appli affiche le crédit sous
+chaque photo, comme aujourd'hui avec `creditLine()`.
+
+### Taxonomies
+
+- **Villes** et **Peuples** : ouvertes, un terme se crée à la saisie.
+- **Aires culturelles** (Ouest, Centre, Nord, Est, Sud), **Catégories de
+  lieux** (Plages, Monuments, Nature, Activités) et **Catégories
+  d'événements** (Musique, Culture, Gastronomie, Sport) : listes fermées,
+  créées à l'installation. L'appli filtre sur ces noms exacts.
+
+### Accès
+
+- **Anonyme** : lit les contenus publiés et les photos. C'est l'accès de l'appli.
+- **Éditeur de contenu** : crée, modifie et supprime les six types et les
+  photos, et ajoute des villes et des peuples. Pas d'accès à la configuration.
+- JSON:API reste **en lecture seule**, le réglage par défaut du cœur.
+- L'admin utilise le thème Claro.
+
+## Lire l'API depuis l'appli
+
+```text
+# Œuvres d'une aire, avec la photo, son fichier et les termes
+GET /jsonapi/node/oeuvre
+    ?filter[field_aire_culturelle.name]=Ouest
+    &include=field_photo.field_media_image,field_peuple,field_ville,field_aire_culturelle
+    &sort=title
+
+# Une œuvre par son identifiant appli
+GET /jsonapi/node/oeuvre?filter[field_code]=masque-dan&include=field_photo.field_media_image
+
+# Itinéraires avec leurs étapes (dans l'ordre) et les photos des étapes
+GET /jsonapi/node/itineraire?include=field_villes,field_etapes,field_etapes.field_photo.field_media_image
+
+# Événements à venir, du plus proche au plus lointain
+GET /jsonapi/node/evenement
+    ?filter[debut][condition][path]=field_dates.value
+    &filter[debut][condition][operator]=>=
+    &filter[debut][condition][value]=2026-12-06T00:00:00
+    &sort=field_dates.value
+```
+
+Seuls les contenus **publiés** sortent pour l'anonyme. L'URL d'une image est
+dans `included[].attributes.uri.url`, en chemin relatif à préfixer par
+l'adresse du CMS.
+
+## Sécurité
+
+- **Sûr par défaut** : sans `DRUPAL_ENV=dev`, le site se considère en
+  production. Il refuse alors de démarrer sans `DB_PASSWORD` ni
+  `DRUPAL_HASH_SALT` (32 caractères au moins), et n'affiche pas les erreurs.
+- **Proxy** : avec `DRUPAL_REVERSE_PROXY=1`, Drupal ne croit l'en-tête
+  `X-Forwarded-For` que s'il vient de `DRUPAL_PROXY_ADDRESSES` (adresse ou plage
+  CIDR de la passerelle). Sans cette variable, le site refuse de démarrer.
+- **Comptes** : l'inscription des visiteurs est fermée, seul l'administrateur
+  crée les comptes des éditeurs. Sur un site déjà installé :
+  `make drush c="updatedb -y"`, puis `make export`.
+- **Base** : `docker compose` s'arrête si `DB_PASSWORD` ou `DB_ROOT_PASSWORD`
+  manque dans `.env` ; aucun mot de passe par défaut.
+
+## Pas encore fait (prochaines passes)
+
+1. **Import du contenu actuel** de l'appli (œuvres, galeries, musée, lieux,
+   itinéraires, avec photos et crédits). Il se fera par une commande Drush
+   qui lit les fichiers `.ts`.
+2. **Branchement de l'appli** : remplacer les tableaux en dur par des appels
+   JSON:API, avec repli sur les données embarquées si le CMS ne répond pas.
+3. **Tailles d'images** adaptées au mobile. JSON:API ne donne que l'original.
+   Le module contrib `consumer_image_styles` ajoute les URL des styles
+   d'image (`large`, `medium`…).
+4. **Traductions** (anglais pour les touristes) : modules `content_translation`
+   et `language` du cœur. Les champs sont déjà déclarés traduisibles.
+5. **Production** : derrière la passerelle atoo-infra ou Traefik
+   (`DRUPAL_ENV=prod`, `DRUPAL_REVERSE_PROXY=1`, `DRUPAL_PROXY_ADDRESSES`,
+   `DRUPAL_TRUSTED_HOSTS`, `DRUPAL_HASH_SALT`), avec
+   une image construite (`composer install --no-dev`) au lieu du volume monté.
+6. Le CORS n'est pas activé : l'appli native n'en a pas besoin. Il le faudra
+   pour la version web (`expo start --web`) ; voir `default.services.yml`,
+   section `cors.config`.
+
+## Arborescence
+
+```text
+atoo-cms/
+├── composer.json                  Drupal 11 (core-recommended) + Drush 13
+├── docker-compose.yml             Drupal 11 / PHP 8.3 / Apache + MariaDB 11.4
+├── Makefile
+├── .env.example
+├── config/sync/                   config exportée (remplie par make install)
+└── web/
+    ├── sites/default/settings.php réglages lus dans l'environnement, aucun secret
+    └── modules/custom/atoo_contenu/
+        ├── atoo_contenu.info.yml
+        ├── atoo_contenu.module    contraintes de l'identifiant
+        ├── atoo_contenu.install   formulaires, listes fermées, permissions, Claro
+        └── config/install/        5 vocabulaires, 1 média, 6 types, 30 stockages, 46 champs, 1 rôle
+```

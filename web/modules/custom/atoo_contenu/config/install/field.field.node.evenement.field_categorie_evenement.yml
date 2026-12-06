@@ -1,0 +1,28 @@
+langcode: fr
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_categorie_evenement
+  - node.type.evenement
+  - taxonomy.vocabulary.categorie_evenement
+id: node.evenement.field_categorie_evenement
+field_name: field_categorie_evenement
+entity_type: node
+bundle: evenement
+label: Catégorie
+description: ''
+required: true
+translatable: true
+default_value: []
+default_value_callback: ''
+settings:
+  handler: default:taxonomy_term
+  handler_settings:
+    target_bundles:
+      categorie_evenement: categorie_evenement
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

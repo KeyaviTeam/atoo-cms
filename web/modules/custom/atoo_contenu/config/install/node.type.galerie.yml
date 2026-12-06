@@ -1,0 +1,10 @@
+langcode: fr
+status: true
+dependencies: {}
+name: Galerie d'art
+type: galerie
+description: Galerie à visiter. Informations publiques et stables seulement ; aucune image d'œuvre.
+help: ''
+new_revision: true
+preview_mode: 0
+display_submitted: false

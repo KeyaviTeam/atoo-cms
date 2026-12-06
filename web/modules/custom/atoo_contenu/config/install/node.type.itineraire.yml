@@ -1,0 +1,10 @@
+langcode: fr
+status: true
+dependencies: {}
+name: Itinéraire
+type: itineraire
+description: Parcours de plusieurs lieux, dans l'ordre.
+help: ''
+new_revision: true
+preview_mode: 0
+display_submitted: false

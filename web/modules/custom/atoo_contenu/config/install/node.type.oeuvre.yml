@@ -1,0 +1,10 @@
+langcode: fr
+status: true
+dependencies: {}
+name: Œuvre
+type: oeuvre
+description: 'Œuvre d''Atoo Culture (masque, statue…). Seuls des faits vérifiables : peuple, région, matière si elle est sûre.'
+help: ''
+new_revision: true
+preview_mode: 0
+display_submitted: false

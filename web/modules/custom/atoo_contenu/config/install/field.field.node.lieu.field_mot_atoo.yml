@@ -1,0 +1,18 @@
+langcode: fr
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_mot_atoo
+  - node.type.lieu
+id: node.lieu.field_mot_atoo
+field_name: field_mot_atoo
+entity_type: node
+bundle: lieu
+label: Le mot d'Atoo
+description: 'Vrai texte éditorial. Laisser vide plutôt qu''écrire un texte générique : le bloc n''apparaît pas.'
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string_long

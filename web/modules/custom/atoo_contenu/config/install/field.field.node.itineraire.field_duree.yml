@@ -1,0 +1,18 @@
+langcode: fr
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_duree
+  - node.type.itineraire
+id: node.itineraire.field_duree
+field_name: field_duree
+entity_type: node
+bundle: itineraire
+label: Durée affichée
+description: « 1 jour », « Week-end », « 3 jours ».
+required: true
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string

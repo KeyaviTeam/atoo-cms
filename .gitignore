@@ -1,0 +1,22 @@
+# Dépendances Composer
+/vendor/
+/drush/Commands/contrib/
+
+# Fichiers de scaffold du cœur (régénérés par composer install)
+/web/*
+!/web/modules/
+!/web/sites/
+/web/sites/*
+!/web/sites/default/
+/web/sites/default/*
+!/web/sites/default/settings.php
+/web/modules/contrib/
+
+# Fichiers téléversés et réglages locaux
+/web/sites/default/files/
+/web/sites/default/settings.local.php
+/private/
+
+.env
+.DS_Store
+.idea/

@@ -1,0 +1,18 @@
+langcode: fr
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_lieu_precis
+  - node.type.evenement
+id: node.evenement.field_lieu_precis
+field_name: field_lieu_precis
+entity_type: node
+bundle: evenement
+label: Lieu
+description: « Plateau, Abidjan ».
+required: true
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string

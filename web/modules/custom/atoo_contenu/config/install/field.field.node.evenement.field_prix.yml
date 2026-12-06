@@ -1,0 +1,18 @@
+langcode: fr
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_prix
+  - node.type.evenement
+id: node.evenement.field_prix
+field_name: field_prix
+entity_type: node
+bundle: evenement
+label: Prix
+description: « Entrée libre », « Entrée 10 000 XOF ».
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string

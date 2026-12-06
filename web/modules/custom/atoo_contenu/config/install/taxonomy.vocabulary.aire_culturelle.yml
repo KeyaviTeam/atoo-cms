@@ -1,0 +1,8 @@
+langcode: fr
+status: true
+dependencies: {}
+name: Aires culturelles
+vid: aire_culturelle
+description: 'Grandes aires culturelles : les onglets de la salle Culture (Ouest, Centre, Nord, Est, Sud).'
+weight: 0
+new_revision: false

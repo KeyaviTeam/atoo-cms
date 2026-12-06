@@ -1,0 +1,33 @@
+<?php
+
+/**
+ * @file
+ * Règles de saisie des contenus Culture et Découverte.
+ */
+
+use Drupal\Core\Entity\EntityTypeInterface;
+
+/**
+ * Types de contenu gérés par ce module.
+ */
+const ATOO_CONTENU_TYPES = ['oeuvre', 'galerie', 'musee', 'lieu', 'itineraire', 'evenement'];
+
+/**
+ * Implements hook_entity_bundle_field_info_alter().
+ *
+ * L'identifiant (`field_code`) est ce que l'appli garde en mémoire : œuvres
+ * déjà vues, étapes d'un itinéraire, liens partagés. Il doit donc être unique
+ * dans son type et rester lisible (minuscules, chiffres, tirets).
+ */
+function atoo_contenu_entity_bundle_field_info_alter(array &$fields, EntityTypeInterface $entity_type, string $bundle): void {
+  if ($entity_type->id() !== 'node' || !in_array($bundle, ATOO_CONTENU_TYPES, TRUE) || !isset($fields['field_code'])) {
+    return;
+  }
+  $fields['field_code']->addConstraint('UniqueField');
+  $fields['field_code']->addPropertyConstraints('value', [
+    'Regex' => [
+      'pattern' => '/^[a-z0-9]+(?:-[a-z0-9]+)*$/',
+      'message' => "L'identifiant ne contient que des minuscules sans accent, des chiffres et des tirets (ex. masque-dan).",
+    ],
+  ]);
+}

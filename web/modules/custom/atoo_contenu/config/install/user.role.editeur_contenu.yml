@@ -1,0 +1,8 @@
+langcode: fr
+status: true
+dependencies: {}
+id: editeur_contenu
+label: Éditeur de contenu
+weight: 3
+is_admin: false
+permissions: []

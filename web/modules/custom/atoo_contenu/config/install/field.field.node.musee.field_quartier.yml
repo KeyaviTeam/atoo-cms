@@ -1,0 +1,18 @@
+langcode: fr
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_quartier
+  - node.type.musee
+id: node.musee.field_quartier
+field_name: field_quartier
+entity_type: node
+bundle: musee
+label: Quartier et ville
+description: « Quartier France, Grand-Bassam ».
+required: true
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string

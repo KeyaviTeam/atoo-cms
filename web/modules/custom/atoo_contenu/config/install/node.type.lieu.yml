@@ -1,0 +1,10 @@
+langcode: fr
+status: true
+dependencies: {}
+name: Lieu à découvrir
+type: lieu
+description: 'Lieu de Découvrir : plage, monument, nature, activité.'
+help: ''
+new_revision: true
+preview_mode: 0
+display_submitted: false

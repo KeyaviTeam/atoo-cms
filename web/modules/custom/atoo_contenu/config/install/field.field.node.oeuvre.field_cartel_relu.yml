@@ -1,0 +1,21 @@
+langcode: fr
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_cartel_relu
+  - node.type.oeuvre
+id: node.oeuvre.field_cartel_relu
+field_name: field_cartel_relu
+entity_type: node
+bundle: oeuvre
+label: Cartel relu
+description: 'Cocher seulement après relecture par un musée ou un spécialiste : affiche le sceau « Cartel relu par Atoo ».'
+required: false
+translatable: true
+default_value:
+- value: 0
+default_value_callback: ''
+settings:
+  on_label: Oui
+  off_label: Non
+field_type: boolean

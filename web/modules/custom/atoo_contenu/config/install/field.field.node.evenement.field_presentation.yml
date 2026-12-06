@@ -1,0 +1,18 @@
+langcode: fr
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_presentation
+  - node.type.evenement
+id: node.evenement.field_presentation
+field_name: field_presentation
+entity_type: node
+bundle: evenement
+label: Texte de l'organisateur
+description: ''
+required: false
+translatable: true
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string_long

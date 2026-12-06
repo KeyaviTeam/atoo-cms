@@ -1,0 +1,38 @@
+# Atoo CMS — Culture et Découverte (Drupal 11 headless).
+# Dev : http://localhost:8090 (admin) et http://localhost:8090/jsonapi (appli).
+name: atoo-cms
+
+services:
+  cms:
+    image: drupal:11-php8.3-apache
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "${CMS_PORT:-8090}:80"
+    volumes:
+      # Tout le projet : composer.json, config/sync, module atoo_contenu.
+      - .:/opt/drupal
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mariadb:11.4
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: ${DB_NAME:-atoo_cms}
+      MARIADB_USER: ${DB_USER:-atoo}
+      # Pas de mot de passe par défaut : sans .env, compose s'arrête avec ce message.
+      MARIADB_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD manque dans .env}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?DB_ROOT_PASSWORD manque dans .env}
+    command: ["--max-allowed-packet=64M", "--transaction-isolation=READ-COMMITTED"]
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  db_data:

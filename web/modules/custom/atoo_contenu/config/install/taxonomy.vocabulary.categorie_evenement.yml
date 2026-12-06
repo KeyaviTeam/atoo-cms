@@ -1,0 +1,8 @@
+langcode: fr
+status: true
+dependencies: {}
+name: Catégories d'événements
+vid: categorie_evenement
+description: Musique, Culture, Gastronomie, Sport.
+weight: 0
+new_revision: false

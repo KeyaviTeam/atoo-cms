@@ -1,0 +1,10 @@
+langcode: fr
+status: true
+dependencies: {}
+name: Musée
+type: musee
+description: Musée à visiter, avec une photo libre de droits.
+help: ''
+new_revision: true
+preview_mode: 0
+display_submitted: false
