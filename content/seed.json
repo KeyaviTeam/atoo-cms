@@ -105,6 +105,9 @@
     {
       "code": "masque-dan",
       "titre": "Masque Dan",
+      "salle": "masque",
+      "ordre": 1,
+      "a_la_une": true,
       "nom_avec_article": "Le masque Dan",
       "peuple": "Dan",
       "region": "Ouest, autour de Man",
@@ -118,6 +121,9 @@
     {
       "code": "masque-goli",
       "titre": "Masque Goli",
+      "salle": "masque",
+      "ordre": 2,
+      "a_la_une": false,
       "nom_avec_article": "Le masque Goli",
       "peuple": "Baoulé",
       "region": "Centre",
@@ -131,6 +137,9 @@
     {
       "code": "masque-senoufo",
       "titre": "Masque Sénoufo",
+      "salle": "masque",
+      "ordre": 3,
+      "a_la_une": false,
       "nom_avec_article": "Le masque Sénoufo",
       "peuple": "Sénoufo",
       "region": "Nord",
@@ -144,6 +153,9 @@
     {
       "code": "masque-gouro",
       "titre": "Masque Gouro",
+      "salle": "masque",
+      "ordre": 4,
+      "a_la_une": false,
       "nom_avec_article": "Le masque Gouro",
       "peuple": "Gouro",
       "region": "Centre-Ouest",
@@ -157,6 +169,9 @@
     {
       "code": "masque-bete",
       "titre": "Masque Bété",
+      "salle": "masque",
+      "ordre": 5,
+      "a_la_une": false,
       "nom_avec_article": "Le masque Bété",
       "peuple": "Bété",
       "region": "Centre-Ouest, autour de Gagnoa",
@@ -170,6 +185,9 @@
     {
       "code": "masque-guere",
       "titre": "Masque Guéré",
+      "salle": "masque",
+      "ordre": 6,
+      "a_la_une": false,
       "nom_avec_article": "Le masque Guéré",
       "peuple": "Guéré",
       "region": "Ouest, autour de Guiglo",
@@ -183,6 +201,9 @@
     {
       "code": "masque-do-malinke",
       "titre": "Masque du Do",
+      "salle": "masque",
+      "ordre": 7,
+      "a_la_une": false,
       "nom_avec_article": "Le masque du Do",
       "peuple": "Malinké",
       "region": "Nord-Ouest, autour d’Odienné",
@@ -196,6 +217,9 @@
     {
       "code": "masque-pendentif-ebrie",
       "titre": "Masque pendentif Ébrié",
+      "salle": "masque",
+      "ordre": 8,
+      "a_la_une": false,
       "nom_avec_article": "Le masque pendentif Ébrié",
       "peuple": "Ébrié",
       "region": "Sud, lagune Ébrié",
@@ -209,6 +233,9 @@
     {
       "code": "figure-mma-agni",
       "titre": "Figure funéraire mma",
+      "salle": "figure",
+      "ordre": 1,
+      "a_la_une": false,
       "nom_avec_article": "La figure funéraire mma",
       "peuple": "Agni",
       "region": "Sud-Est, région de Krinjabo",
@@ -222,6 +249,9 @@
     {
       "code": "jeu-statuettes-abron",
       "titre": "Jeu de statuettes Abron",
+      "salle": "figure",
+      "ordre": 2,
+      "a_la_une": false,
       "nom_avec_article": "Le jeu de statuettes Abron",
       "peuple": "Abron",
       "region": "Est, autour de Bondoukou",
@@ -235,6 +265,9 @@
     {
       "code": "poulie-senoufo",
       "titre": "Poulie de métier à tisser",
+      "salle": "figure",
+      "ordre": 3,
+      "a_la_une": false,
       "nom_avec_article": "La poulie de métier à tisser",
       "peuple": "Sénoufo",
       "region": "Nord",
@@ -248,6 +281,9 @@
     {
       "code": "figure-gbekre-baoule",
       "titre": "Figure Gbekre",
+      "salle": "figure",
+      "ordre": 4,
+      "a_la_une": false,
       "nom_avec_article": "La figure Gbekre",
       "peuple": "Baoulé",
       "region": "Centre",
@@ -261,6 +297,9 @@
     {
       "code": "toile-korhogo",
       "titre": "Toile de Korhogo",
+      "salle": "intermede",
+      "ordre": 1,
+      "a_la_une": false,
       "nom_avec_article": "La toile de Korhogo",
       "peuple": "Sénoufo",
       "region": "Nord, Korhogo",

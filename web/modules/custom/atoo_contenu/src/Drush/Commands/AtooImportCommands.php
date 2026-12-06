@@ -86,6 +86,9 @@ final class AtooImportCommands extends DrushCommands {
 
     foreach ($seed['oeuvres'] ?? [] as $item) {
       $this->saveNode('oeuvre', $item, [
+        'field_salle' => $item['salle'],
+        'field_ordre' => (int) $item['ordre'],
+        'field_a_la_une' => (bool) ($item['a_la_une'] ?? FALSE),
         'field_nom_avec_article' => $item['nom_avec_article'],
         'field_peuple' => $this->term('peuple', $item['peuple']),
         'field_region' => $item['region'],

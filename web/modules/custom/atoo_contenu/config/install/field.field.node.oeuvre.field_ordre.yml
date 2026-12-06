@@ -1,0 +1,24 @@
+langcode: fr
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_ordre
+  - node.type.oeuvre
+id: node.oeuvre.field_ordre
+field_name: field_ordre
+entity_type: node
+bundle: oeuvre
+label: Ordre dans la salle
+description: "Rang de l'œuvre dans sa place (1 en premier). « Épingler » l'œuvre en fait l'œuvre à la une de l'arrivée."
+required: true
+translatable: false
+default_value:
+  -
+    value: 100
+default_value_callback: ''
+settings:
+  min: 1
+  max: 999
+  prefix: ''
+  suffix: ''
+field_type: integer

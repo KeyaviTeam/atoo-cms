@@ -1,0 +1,23 @@
+uuid: a5af7b12-3aa0-407a-a1e9-357a989331b9
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_a_la_une
+    - node.type.oeuvre
+id: node.oeuvre.field_a_la_une
+field_name: field_a_la_une
+entity_type: node
+bundle: oeuvre
+label: 'À la une'
+description: "L'œuvre de l'arrivée, celle qui remplit le A. Une seule à la fois : si plusieurs sont cochées, l'appli prend la première de la salle."
+required: false
+translatable: false
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: Oui
+  off_label: Non
+field_type: boolean

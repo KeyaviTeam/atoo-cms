@@ -9,6 +9,7 @@
  * par Drupal) et les permissions (accordées seulement si elles existent).
  */
 
+use Drupal\Component\Serialization\Yaml;
 use Drupal\Core\Entity\Entity\EntityFormDisplay;
 use Drupal\taxonomy\Entity\Term;
 use Drupal\user\Entity\Role;
@@ -19,7 +20,7 @@ use Drupal\user\Entity\Role;
 function _atoo_contenu_form_order(): array {
   return [
     'media.photo' => ['field_media_image', 'field_credit_auteur', 'field_licence'],
-    'node.oeuvre' => ['field_code', 'field_nom_avec_article', 'field_peuple', 'field_region', 'field_aire_culturelle', 'field_ville', 'field_matiere', 'field_photographie_a', 'field_photo', 'field_cartel_relu'],
+    'node.oeuvre' => ['field_code', 'field_salle', 'field_ordre', 'field_a_la_une', 'field_nom_avec_article', 'field_peuple', 'field_region', 'field_aire_culturelle', 'field_ville', 'field_matiere', 'field_photographie_a', 'field_photo', 'field_cartel_relu'],
     'node.galerie' => ['field_code', 'field_quartier', 'field_ville', 'field_presentation', 'field_site_web', 'field_recherche_carte', 'field_motif'],
     'node.musee' => ['field_code', 'field_quartier', 'field_ville', 'field_presentation', 'field_recherche_carte', 'field_photo'],
     'node.lieu' => ['field_code', 'field_ville', 'field_categorie_lieu', 'field_resume', 'field_photo', 'field_mot_atoo', 'field_galerie_photos'],
@@ -39,7 +40,9 @@ function _atoo_contenu_widget(string $field): string {
     'field_licence', 'field_motif', 'field_longueur' => 'options_select',
     'field_ville', 'field_villes', 'field_peuple', 'field_etapes' => 'entity_reference_autocomplete',
     'field_presentation', 'field_mot_atoo' => 'string_textarea',
-    'field_cartel_relu' => 'boolean_checkbox',
+    'field_cartel_relu', 'field_a_la_une' => 'boolean_checkbox',
+    'field_salle' => 'options_select',
+    'field_ordre' => 'number',
     'field_site_web' => 'link_default',
     'field_dates' => 'daterange_default',
     default => 'string_textfield',
@@ -81,6 +84,33 @@ function _atoo_contenu_close_registration(): void {
 function atoo_contenu_update_11001(): string {
   _atoo_contenu_close_registration();
   return "Inscription des visiteurs fermée : seul l'administrateur crée les comptes.";
+}
+
+/**
+ * Œuvres : place dans la salle, ordre et « à la une ».
+ *
+ * L'appli range la salle (masques, puis figures, avec un intermède) et choisit
+ * l'œuvre de l'arrivée : ces trois champs le disent au lieu de l'ordre du code.
+ * Sur un nouveau site, config/install les crée ; ici, on les ajoute à un site
+ * déjà installé, depuis les mêmes fichiers YAML.
+ */
+function atoo_contenu_update_11002(): string {
+  $dir = \Drupal::service('extension.list.module')->getPath('atoo_contenu') . '/config/install';
+  $files = [
+    'field_storage_config' => ['field.storage.node.field_salle', 'field.storage.node.field_ordre', 'field.storage.node.field_a_la_une'],
+    'field_config' => ['field.field.node.oeuvre.field_salle', 'field.field.node.oeuvre.field_ordre', 'field.field.node.oeuvre.field_a_la_une'],
+  ];
+  foreach ($files as $entity_type => $names) {
+    $storage = \Drupal::entityTypeManager()->getStorage($entity_type);
+    foreach ($names as $name) {
+      $values = Yaml::decode((string) file_get_contents("$dir/$name.yml"));
+      if (!$storage->load($values['id'])) {
+        $storage->createFromStorageRecord($values)->save();
+      }
+    }
+  }
+  _atoo_contenu_install_forms();
+  return 'Champs « Place dans la salle », « Ordre dans la salle » et « À la une » ajoutés aux œuvres.';
 }
 
 /**

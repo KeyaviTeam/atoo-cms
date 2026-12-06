@@ -40,7 +40,17 @@ function loadTs(file, stubs = {}) {
   return exports;
 }
 
-const { ARTWORKS } = loadTs('culture/artworks.ts');
+const { ARTWORKS, MASKS, FIGURES, KORHOGO_CLOTH, FEATURED } = loadTs('culture/artworks.ts');
+
+/** Place dans la salle et rang, tels que l'appli les range aujourd'hui. */
+function placeInRoom(artwork) {
+  if (artwork.id === KORHOGO_CLOTH.id) return { salle: 'intermede', ordre: 1 };
+  const mask = MASKS.findIndex((m) => m.id === artwork.id);
+  if (mask >= 0) return { salle: 'masque', ordre: mask + 1 };
+  const figure = FIGURES.findIndex((m) => m.id === artwork.id);
+  if (figure >= 0) return { salle: 'figure', ordre: figure + 1 };
+  throw new Error(`Œuvre hors de la salle : ${artwork.id}`);
+}
 const { GALLERIES, MUSEUMS } = loadTs('culture/galleries.ts');
 const { DISCOVER_PLACES } = loadTs('discover/places.ts', { RESTAURANTS_OPEN: false, Ionicons: {} });
 const { ITINERARIES } = loadTs('discover/itineraries.ts', { DISCOVER_PLACES });
@@ -82,6 +92,8 @@ const seed = {
   oeuvres: ARTWORKS.map((a) => ({
     code: a.id,
     titre: a.name,
+    ...placeInRoom(a),
+    a_la_une: a.id === FEATURED.id,
     nom_avec_article: a.theName,
     peuple: a.people,
     region: a.region,

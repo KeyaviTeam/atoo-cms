@@ -47,7 +47,7 @@ passera au serveur.
 
 | Type (machine) | Champs | Équivalent dans l'appli |
 | --- | --- | --- |
-| Œuvre (`oeuvre`) | nom avec article, peuple, région, aire culturelle, ville du peuple, matière, photographiée à, photo, cartel relu | `Artwork` |
+| Œuvre (`oeuvre`) | place dans la salle (masque / figure / intermède), ordre, à la une, nom avec article, peuple, région, aire culturelle, ville du peuple, matière, photographiée à, photo, cartel relu | `Artwork` |
 | Galerie d'art (`galerie`) | quartier, ville, présentation, site officiel, recherche carte, décor (masque / toile / statue) | `Gallery` |
 | Musée (`musee`) | quartier, ville, présentation, recherche carte, photo | `Museum` |
 | Lieu à découvrir (`lieu`) | ville, catégorie, résumé, photo, « Le mot d'Atoo », autres photos | `DiscoverPlace` |
@@ -147,8 +147,9 @@ l'adresse du CMS.
 ## Pas encore fait (prochaines passes)
 
 1. **Import du contenu actuel** : fait (`make contenu`, voir « Contenus de départ »).
-2. **Branchement de l'appli** : remplacer les tableaux en dur par des appels
-   JSON:API, avec repli sur les données embarquées si le CMS ne répond pas.
+2. **Branchement de l'appli** : fait. Atoo_Client lit le CMS si
+   `EXPO_PUBLIC_CMS_URL` est réglée (`src/features/content/`), et garde ses
+   contenus embarqués si le CMS ne répond pas.
 3. **Tailles d'images** adaptées au mobile. JSON:API ne donne que l'original.
    Le module contrib `consumer_image_styles` ajoute les URL des styles
    d'image (`large`, `medium`…).
@@ -180,5 +181,5 @@ atoo-cms/
         ├── atoo_contenu.module    contraintes de l'identifiant
         ├── atoo_contenu.install   formulaires, listes fermées, permissions, Claro
         ├── src/Drush/Commands/    atoo:import (contenus de départ)
-        └── config/install/        5 vocabulaires, 1 média, 6 types, 30 stockages, 46 champs, 1 rôle
+        └── config/install/        5 vocabulaires, 1 média, 6 types, 33 stockages, 49 champs, 1 rôle
 ```

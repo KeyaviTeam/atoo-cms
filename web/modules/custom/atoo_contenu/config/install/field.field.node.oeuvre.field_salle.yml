@@ -1,0 +1,22 @@
+langcode: fr
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_salle
+  - node.type.oeuvre
+  module:
+  - options
+id: node.oeuvre.field_salle
+field_name: field_salle
+entity_type: node
+bundle: oeuvre
+label: Place dans la salle
+description: "Masques d'abord, puis figures. L'intermède (une seule œuvre, ex. la toile de Korhogo) s'affiche en grand entre les deux."
+required: true
+translatable: false
+default_value:
+  -
+    value: masque
+default_value_callback: ''
+settings: {}
+field_type: list_string
