@@ -19,6 +19,14 @@ use Drupal\media\MediaInterface;
  */
 final class AtooReglagesForm extends ConfigFormBase {
 
+  /** Libellés des licences acceptées sur les cartes, pour la liste. */
+  private const LICENCES = [
+    'atoo' => 'Photo Atoo',
+    'autorisation_ecrite' => 'Autorisation écrite',
+    'cc0' => 'CC0',
+    'domaine_public' => 'Domaine public',
+  ];
+
   /** Bornes du carrousel : au moins une affiche, et pas une deuxième liste. */
   public const PLACES_MIN = 1;
   public const PLACES_MAX = 8;
@@ -48,16 +56,19 @@ final class AtooReglagesForm extends ConfigFormBase {
       '#type' => 'details',
       '#title' => $this->t('Cartes de Découvrir'),
       '#open' => TRUE,
-      '#description' => $this->t("Photo des cartes « Pour aller plus loin ». Tapez le nom d'une photo de « Photos et crédits ». Les cartes n'affichent pas de crédit : seules les photos « Photo Atoo », « Autorisation écrite », « CC0 » ou « Domaine public » sont acceptées. Laisser vide : la carte montre le A d'Atoo."),
+      '#description' => $this->t("Photo des cartes « Pour aller plus loin », parmi « Photos et crédits ». Les cartes n'affichent pas de crédit : la liste ne montre que les photos « Photo Atoo », « Autorisation écrite », « CC0 » ou « Domaine public ». Aucune photo : la carte montre le A d'Atoo."),
     ];
+    // Une liste plutôt qu'une recherche : rien à taper, et seules les photos
+    // autorisées sont proposées.
+    $options = AtooCartes::options(self::LICENCES);
     foreach (AtooCartes::CARTES as $key => $label) {
       $id = $config->get($key);
       $form['cartes'][$key] = [
-        '#type' => 'entity_autocomplete',
+        '#type' => 'select',
         '#title' => $this->t('Photo de la carte @carte', ['@carte' => $label]),
-        '#target_type' => 'media',
-        '#selection_settings' => ['target_bundles' => ['photo']],
-        '#default_value' => $id ? Media::load($id) : NULL,
+        '#options' => $options,
+        '#empty_option' => $this->t('Aucune photo (le A d’Atoo)'),
+        '#default_value' => $id && isset($options[$id]) ? $id : '',
       ];
     }
     return parent::buildForm($form, $form_state);
