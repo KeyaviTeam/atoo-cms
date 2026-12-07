@@ -1,0 +1,99 @@
+uuid: 66911101-18a6-4bca-a8ff-37fe69437628
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.field.node.evenement.field_categorie_evenement
+    - field.field.node.evenement.field_code
+    - field.field.node.evenement.field_dates
+    - field.field.node.evenement.field_lieu_precis
+    - field.field.node.evenement.field_photo
+    - field.field.node.evenement.field_presentation
+    - field.field.node.evenement.field_prix
+    - field.field.node.evenement.field_ville
+    - image.style.large
+    - node.type.evenement
+  module:
+    - datetime_range
+    - media
+    - user
+id: node.evenement.default
+targetEntityType: node
+bundle: evenement
+mode: default
+content:
+  field_categorie_evenement:
+    type: entity_reference_label
+    label: inline
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_code:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_dates:
+    type: daterange_default
+    label: inline
+    settings:
+      timezone_override: ''
+      format_type: medium
+      from_to: both
+      separator: '-'
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_lieu_precis:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_photo:
+    type: media_thumbnail
+    label: inline
+    settings:
+      image_link: ''
+      image_style: large
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 6
+    region: content
+  field_presentation:
+    type: basic_string
+    label: inline
+    settings: {  }
+    third_party_settings: {  }
+    weight: 7
+    region: content
+  field_prix:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 5
+    region: content
+  field_ville:
+    type: entity_reference_label
+    label: inline
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 4
+    region: content
+hidden:
+  langcode: true
+  links: true

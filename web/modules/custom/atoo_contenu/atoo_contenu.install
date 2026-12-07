@@ -11,6 +11,7 @@
 
 use Drupal\Component\Serialization\Yaml;
 use Drupal\Core\Entity\Entity\EntityFormDisplay;
+use Drupal\Core\Entity\Entity\EntityViewDisplay;
 use Drupal\field\Entity\FieldStorageConfig;
 use Drupal\taxonomy\Entity\Term;
 use Drupal\user\Entity\Role;
@@ -60,6 +61,7 @@ function atoo_contenu_install(bool $is_syncing): void {
     return;
   }
   _atoo_contenu_install_forms();
+  _atoo_contenu_install_view_displays();
   _atoo_contenu_install_terms();
   _atoo_contenu_install_permissions();
   _atoo_contenu_install_admin_theme();
@@ -224,6 +226,46 @@ function atoo_contenu_update_11006(): string {
     $storage->setSetting('allowed_values', $next)->save();
   }
   return 'Licence CC BY 3.0 ajoutée aux photos.';
+}
+
+/**
+ * Page « Voir » de chaque contenu : les champs, dans l'ordre du formulaire.
+ *
+ * Le CMS est headless (l'appli lit l'API), mais l'équipe relit un contenu sur
+ * sa page « Voir » : sans affichage configuré, elle ne montrait que le titre.
+ * Formateur par défaut de chaque type de champ ; les photos en vignette.
+ */
+function _atoo_contenu_install_view_displays(): void {
+  foreach (_atoo_contenu_form_order() as $key => $fields) {
+    [$entity_type, $bundle] = explode('.', $key);
+    if ($entity_type !== 'node') {
+      continue;
+    }
+    $display = EntityViewDisplay::load("node.$bundle.default")
+      ?? EntityViewDisplay::create([
+        'targetEntityType' => 'node',
+        'bundle' => $bundle,
+        'mode' => 'default',
+        'status' => TRUE,
+      ]);
+    foreach ($fields as $weight => $field) {
+      $options = ['label' => 'inline', 'weight' => $weight];
+      if (in_array($field, ['field_photo', 'field_galerie_photos'], TRUE)) {
+        $options += ['type' => 'media_thumbnail', 'settings' => ['image_style' => 'large', 'image_link' => '']];
+      }
+      $display->setComponent($field, $options);
+    }
+    $display->removeComponent('links');
+    $display->save();
+  }
+}
+
+/**
+ * La page « Voir » des contenus affiche enfin leurs champs.
+ */
+function atoo_contenu_update_11007(): string {
+  _atoo_contenu_install_view_displays();
+  return 'Page « Voir » des contenus : champs affichés.';
 }
 
 /**

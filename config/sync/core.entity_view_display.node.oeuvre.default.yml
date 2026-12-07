@@ -1,0 +1,148 @@
+uuid: 2beeb4c3-fce2-4f73-9153-e464f4881331
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.field.node.oeuvre.field_a_la_une
+    - field.field.node.oeuvre.field_aire_culturelle
+    - field.field.node.oeuvre.field_cartel_relu
+    - field.field.node.oeuvre.field_code
+    - field.field.node.oeuvre.field_matiere
+    - field.field.node.oeuvre.field_nom_avec_article
+    - field.field.node.oeuvre.field_ordre
+    - field.field.node.oeuvre.field_peuple
+    - field.field.node.oeuvre.field_photo
+    - field.field.node.oeuvre.field_photographie_a
+    - field.field.node.oeuvre.field_region
+    - field.field.node.oeuvre.field_salle
+    - field.field.node.oeuvre.field_ville
+    - image.style.large
+    - node.type.oeuvre
+  module:
+    - media
+    - options
+    - user
+id: node.oeuvre.default
+targetEntityType: node
+bundle: oeuvre
+mode: default
+content:
+  field_a_la_une:
+    type: boolean
+    label: inline
+    settings:
+      format: default
+      format_custom_false: ''
+      format_custom_true: ''
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_aire_culturelle:
+    type: entity_reference_label
+    label: inline
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 7
+    region: content
+  field_cartel_relu:
+    type: boolean
+    label: inline
+    settings:
+      format: default
+      format_custom_false: ''
+      format_custom_true: ''
+    third_party_settings: {  }
+    weight: 12
+    region: content
+  field_code:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_matiere:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 9
+    region: content
+  field_nom_avec_article:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  field_ordre:
+    type: number_integer
+    label: inline
+    settings:
+      thousand_separator: ''
+      prefix_suffix: true
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_peuple:
+    type: entity_reference_label
+    label: inline
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 5
+    region: content
+  field_photo:
+    type: media_thumbnail
+    label: inline
+    settings:
+      image_link: ''
+      image_style: large
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 11
+    region: content
+  field_photographie_a:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 10
+    region: content
+  field_region:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 6
+    region: content
+  field_salle:
+    type: list_default
+    label: inline
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_ville:
+    type: entity_reference_label
+    label: inline
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 8
+    region: content
+hidden:
+  langcode: true
+  links: true

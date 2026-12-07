@@ -1,0 +1,86 @@
+uuid: f08a888f-ef4f-4767-9173-e2cdc274d31a
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.field.node.galerie.field_code
+    - field.field.node.galerie.field_motif
+    - field.field.node.galerie.field_presentation
+    - field.field.node.galerie.field_quartier
+    - field.field.node.galerie.field_recherche_carte
+    - field.field.node.galerie.field_site_web
+    - field.field.node.galerie.field_ville
+    - node.type.galerie
+  module:
+    - link
+    - options
+    - user
+id: node.galerie.default
+targetEntityType: node
+bundle: galerie
+mode: default
+content:
+  field_code:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_motif:
+    type: list_default
+    label: inline
+    settings: {  }
+    third_party_settings: {  }
+    weight: 6
+    region: content
+  field_presentation:
+    type: basic_string
+    label: inline
+    settings: {  }
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_quartier:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_recherche_carte:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 5
+    region: content
+  field_site_web:
+    type: link
+    label: inline
+    settings:
+      trim_length: 80
+      url_only: false
+      url_plain: false
+      rel: ''
+      target: ''
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  field_ville:
+    type: entity_reference_label
+    label: inline
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 2
+    region: content
+hidden:
+  langcode: true
+  links: true

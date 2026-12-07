@@ -1,0 +1,88 @@
+uuid: 38c01c3f-3856-4d15-97a0-8bdaf24d4b51
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.field.node.lieu.field_categorie_lieu
+    - field.field.node.lieu.field_code
+    - field.field.node.lieu.field_galerie_photos
+    - field.field.node.lieu.field_mot_atoo
+    - field.field.node.lieu.field_photo
+    - field.field.node.lieu.field_resume
+    - field.field.node.lieu.field_ville
+    - image.style.large
+    - node.type.lieu
+  module:
+    - media
+    - user
+id: node.lieu.default
+targetEntityType: node
+bundle: lieu
+mode: default
+content:
+  field_categorie_lieu:
+    type: entity_reference_label
+    label: inline
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_code:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_galerie_photos:
+    type: media_thumbnail
+    label: inline
+    settings:
+      image_link: ''
+      image_style: large
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 6
+    region: content
+  field_mot_atoo:
+    type: basic_string
+    label: inline
+    settings: {  }
+    third_party_settings: {  }
+    weight: 5
+    region: content
+  field_photo:
+    type: media_thumbnail
+    label: inline
+    settings:
+      image_link: ''
+      image_style: large
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  field_resume:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_ville:
+    type: entity_reference_label
+    label: inline
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 1
+    region: content
+hidden:
+  langcode: true
+  links: true

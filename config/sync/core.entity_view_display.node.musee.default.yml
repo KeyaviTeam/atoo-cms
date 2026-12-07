@@ -1,0 +1,77 @@
+uuid: 1292780a-121c-466b-84b6-e3bf6bbda28e
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.field.node.musee.field_code
+    - field.field.node.musee.field_photo
+    - field.field.node.musee.field_presentation
+    - field.field.node.musee.field_quartier
+    - field.field.node.musee.field_recherche_carte
+    - field.field.node.musee.field_ville
+    - image.style.large
+    - node.type.musee
+  module:
+    - media
+    - user
+id: node.musee.default
+targetEntityType: node
+bundle: musee
+mode: default
+content:
+  field_code:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_photo:
+    type: media_thumbnail
+    label: inline
+    settings:
+      image_link: ''
+      image_style: large
+      image_loading:
+        attribute: lazy
+    third_party_settings: {  }
+    weight: 5
+    region: content
+  field_presentation:
+    type: basic_string
+    label: inline
+    settings: {  }
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_quartier:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_recherche_carte:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  field_ville:
+    type: entity_reference_label
+    label: inline
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 2
+    region: content
+hidden:
+  langcode: true
+  links: true

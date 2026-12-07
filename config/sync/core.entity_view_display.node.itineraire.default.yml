@@ -1,0 +1,63 @@
+uuid: 775d6574-08bd-49fc-8a9d-74c6c9ca2df3
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.field.node.itineraire.field_code
+    - field.field.node.itineraire.field_duree
+    - field.field.node.itineraire.field_etapes
+    - field.field.node.itineraire.field_longueur
+    - field.field.node.itineraire.field_villes
+    - node.type.itineraire
+  module:
+    - options
+    - user
+id: node.itineraire.default
+targetEntityType: node
+bundle: itineraire
+mode: default
+content:
+  field_code:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_duree:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_etapes:
+    type: entity_reference_label
+    label: inline
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  field_longueur:
+    type: list_default
+    label: inline
+    settings: {  }
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_villes:
+    type: entity_reference_label
+    label: inline
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 3
+    region: content
+hidden:
+  langcode: true
+  links: true
