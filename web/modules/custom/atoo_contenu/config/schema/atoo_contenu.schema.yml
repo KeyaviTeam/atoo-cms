@@ -5,3 +5,11 @@ atoo_contenu.settings:
     places_affiche:
       type: integer
       label: "Places du carrousel « À l'affiche »"
+    carte_itineraires:
+      type: integer
+      nullable: true
+      label: 'Photo de la carte Itinéraires (média)'
+    carte_evenements:
+      type: integer
+      nullable: true
+      label: 'Photo de la carte Événements (média)'

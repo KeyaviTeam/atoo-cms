@@ -1,2 +1,6 @@
 # Nombre de places du carrousel « À l'affiche » (Événements de l'appli).
 places_affiche: 4
+# Photo (identifiant du média) des cartes « Itinéraires » et « Événements »
+# de Découvrir ; vide : la carte montre le A d'Atoo.
+carte_itineraires: null
+carte_evenements: null

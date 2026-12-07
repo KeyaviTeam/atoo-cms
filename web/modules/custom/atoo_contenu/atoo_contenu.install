@@ -317,6 +317,22 @@ function atoo_contenu_update_11009(): string {
 }
 
 /**
+ * Cartes de Découvrir : photo choisie dans les réglages (vide au départ).
+ *
+ * Jusqu'ici, l'appli prenait la photo d'un lieu selon son rang dans la liste.
+ */
+function atoo_contenu_update_11010(): string {
+  $settings = \Drupal::configFactory()->getEditable('atoo_contenu.settings');
+  foreach (['carte_itineraires', 'carte_evenements'] as $key) {
+    if ($settings->get($key) === NULL) {
+      $settings->set($key, NULL);
+    }
+  }
+  $settings->save();
+  return "Réglages : photos des cartes Itinéraires et Événements (à choisir).";
+}
+
+/**
  * Listes fermées : l'appli filtre sur ces noms exacts.
  */
 function _atoo_contenu_install_terms(): void {
