@@ -1,5 +1,5 @@
 # Atoo CMS — Culture et Découverte (Drupal 11 headless).
-# Dev : http://localhost:8090 (admin) et http://localhost:8090/jsonapi (appli).
+# Dev : http://localhost:8091 (admin) et http://localhost:8091/jsonapi (appli).
 name: atoo-cms
 
 services:
@@ -8,7 +8,7 @@ services:
     restart: unless-stopped
     env_file: .env
     ports:
-      - "${CMS_PORT:-8090}:80"
+      - "${CMS_PORT:-8091}:80"
     volumes:
       # Tout le projet : composer.json, config/sync, module atoo_contenu.
       - .:/opt/drupal

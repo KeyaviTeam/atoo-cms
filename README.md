@@ -16,9 +16,9 @@ cp .env.example .env      # changer au moins ADMIN_PASSWORD
 make install              # composer install, installation de Drupal en français, module atoo_contenu, export de la config
 ```
 
-- Admin : <http://localhost:8090/user/login>
-- API : <http://localhost:8090/jsonapi>
-- Émulateur Android : `http://10.0.2.2:8090`
+- Admin : <http://localhost:8091/user/login>
+- API : <http://localhost:8091/jsonapi>
+- Émulateur Android : `http://10.0.2.2:8091`
 
 La première fois, `make install` crée `composer.lock` et remplit `config/sync/` :
 **committez les deux**. Ensuite, un collègue qui clone le dépôt lance
