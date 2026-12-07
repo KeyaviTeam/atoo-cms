@@ -72,6 +72,13 @@ final class AtooImportCommands extends DrushCommands {
     $seed = json_decode((string) file_get_contents($seedPath), TRUE, 32, JSON_THROW_ON_ERROR);
     $baseDir = dirname($seedPath);
 
+    // Listes fermées (aires culturelles, catégories) : ce sont des contenus,
+    // pas de la configuration. Une installation depuis config/sync
+    // (site:install --existing-config, un collègue ou un serveur) ne les crée
+    // pas : on les ajoute ici s'il en manque, sans toucher aux existantes.
+    \Drupal::moduleHandler()->loadInclude('atoo_contenu', 'install');
+    _atoo_contenu_install_terms();
+
     // Ordre imposé par les références : photos avant œuvres et musées, lieux
     // avant les itinéraires qui les enchaînent.
     $photos = [];
