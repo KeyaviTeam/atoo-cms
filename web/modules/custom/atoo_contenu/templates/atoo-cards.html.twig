@@ -1,0 +1,17 @@
+{#
+/**
+ * @file
+ * Cartes « À faire », incluses par le tableau de bord et la page Œuvres.
+ *
+ * Variable : todo (kicker, value, text, url, alert).
+ */
+#}
+<section class="atoo-cards" aria-label="{{ 'À faire'|t }}">
+  {% for card in todo %}
+    <a class="atoo-card" href="{{ card.url }}">
+      <span class="atoo-card__kicker{{ card.alert ? ' is-alert' }}">{{ card.kicker }}</span>
+      <strong class="atoo-card__value">{{ card.value }}</strong>
+      <span class="atoo-card__text">{{ card.text }}</span>
+    </a>
+  {% endfor %}
+</section>

@@ -60,6 +60,7 @@ const LICENCES = {
   'CC0': 'cc0',
   'Domaine public': 'domaine_public',
   'CC BY 2.0': 'cc_by_2_0',
+  'CC BY 3.0': 'cc_by_3_0',
   'CC BY-SA 3.0': 'cc_by_sa_3_0',
   'CC BY-SA 4.0': 'cc_by_sa_4_0',
 };
@@ -82,6 +83,31 @@ function addPhoto(photo, credit, alt) {
   copyFileSync(join(appRoot, 'assets/images/culture', file), join(photosDir, file));
   const code = file.replace(/\.\w+$/, '');
   photos.push({ code, fichier: `photos/${file}`, alt, auteur: credit.author, licence });
+  return code;
+}
+
+/**
+ * Vraies photos des lieux, choisies sur Wikimedia Commons (auteur et licence
+ * relevés sur la page de chaque fichier, image vérifiée : c'est bien le lieu).
+ * Rangées dans content/photos/lieux. L'appli n'en a pas : ses anciennes images
+ * Unsplash montraient d'autres endroits.
+ */
+const PLACE_PHOTOS = {
+  2: { file: 'assinie.jpg', alt: 'La lagune à Assinie, une pirogue sous les cocotiers', author: 'Dadrik', licence: 'CC BY-SA 4.0', source: 'https://commons.wikimedia.org/wiki/File:Assinie_en_2025_09.jpg' },
+  3: { file: 'banco.jpg', alt: 'Un sentier dans la forêt du parc national du Banco', author: 'Mouna k', licence: 'CC BY-SA 4.0', source: 'https://commons.wikimedia.org/wiki/File:INCURSION_AU_PARC_NATIONAL_DU_BANCO_205.jpg' },
+  4: { file: 'man.jpg', alt: 'La cascade de Man, dans la région du Tonkpi', author: 'Yasield', licence: 'CC0', source: "https://commons.wikimedia.org/wiki/File:Les_chutes_d%27eau_de_la_Cascade_de_Man_dans_la_r%C3%A9gion_du_Tonkpi_03.jpg" },
+  5: { file: 'ile-boulay.jpg', alt: "Un ponton sur la lagune Ébrié, à l'île Boulay", author: 'arno B', licence: 'CC BY 3.0', source: 'https://commons.wikimedia.org/wiki/File:Ile_Boulay_-_panoramio.jpg' },
+  6: { file: 'marche-cocody.jpg', alt: "Vendeuses d'attiéké au marché Cocovico de Cocody", author: 'MKwadyo', licence: 'CC BY-SA 4.0', source: 'https://commons.wikimedia.org/wiki/File:Vendeuse_d%27Atti%C3%A9k%C3%A9_au_March%C3%A9_Cocovico_de_cocody.jpg' },
+};
+
+/** Enregistre la photo d'un lieu (déjà dans content/photos/lieux) ; rend son code ou null. */
+function addPlacePhoto(id) {
+  const photo = PLACE_PHOTOS[id];
+  if (!photo) return null;
+  const licence = LICENCES[photo.licence];
+  if (!licence) throw new Error(`Licence inconnue « ${photo.licence} » pour ${photo.file}`);
+  const code = 'lieu-' + photo.file.replace(/\.\w+$/, '');
+  photos.push({ code, fichier: `photos/lieux/${photo.file}`, alt: photo.alt, auteur: photo.author, licence, source: photo.source });
   return code;
 }
 
@@ -121,8 +147,7 @@ const seed = {
     recherche_carte: m.mapQuery,
     photo: addPhoto(m.photo, m.credit, `Bâtiment du ${m.name.charAt(0).toLowerCase()}${m.name.slice(1)}`),
   })),
-  // Photos des lieux : non reprises. Ce sont des images Unsplash génériques
-  // (pas le vrai lieu) et sans auteur connu ; le crédit est obligatoire.
+  // Photos des lieux : celles de PLACE_PHOTOS (Commons), pas celles de l'appli.
   lieux: DISCOVER_PLACES.map((p) => ({
     code: p.id,
     titre: p.name,
@@ -130,6 +155,7 @@ const seed = {
     categorie: p.category,
     resume: p.summary,
     mot_atoo: p.description ?? null,
+    photo: addPlacePhoto(p.id),
   })),
   itineraires: ITINERARIES.map((i) => ({
     code: i.id,

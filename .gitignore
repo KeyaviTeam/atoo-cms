@@ -11,6 +11,9 @@
 /web/sites/default/*
 !/web/sites/default/settings.php
 /web/modules/contrib/
+!/web/themes/
+/web/themes/*
+!/web/themes/custom/
 
 # Fichiers téléversés et réglages locaux
 /web/sites/default/files/

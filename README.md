@@ -60,8 +60,8 @@ Le titre Drupal sert de `name` / `title`. Les textes sont en **texte brut**
 ### Photos
 
 Un type de média **Photo** porte l'image, son texte alternatif (obligatoire),
-**l'auteur** et la **licence** (CC0, Domaine public, CC BY 2.0, CC BY-SA 3.0 et
-4.0, Unsplash, autorisation écrite, photo Atoo). L'appli affiche le crédit sous
+**l'auteur** et la **licence** (CC0, Domaine public, CC BY 2.0, CC BY 3.0, CC BY-SA
+3.0 et 4.0, Unsplash, autorisation écrite, photo Atoo). L'appli affiche le crédit sous
 chaque photo, comme aujourd'hui avec `creditLine()`.
 
 ### Taxonomies
@@ -80,6 +80,23 @@ chaque photo, comme aujourd'hui avec `creditLine()`.
 - JSON:API reste **en lecture seule**, le réglage par défaut du cœur.
 - L'admin utilise le thème Claro.
 
+## Back-office
+
+L'admin utilise le thème **Atoo Admin** (`web/themes/custom/atoo_admin`,
+base Claro, polices Sora et Plus Jakarta Sans embarquées, licence OFL).
+
+- **Tableau de bord** (`/admin/atoo`, page d'arrivée après connexion) :
+  cartels à faire relire, lieux sans photo, événements à venir.
+- **Œuvres** (`/admin/atoo/oeuvres`) : tableau filtrable par place dans la
+  salle, ou vue **Salle** en cartes, rangées comme dans l'appli.
+- **Formulaire d'œuvre** en blocs (cartel, salle, relecture), avec la photo et
+  un aperçu de la fiche dans l'appli, mis à jour pendant la saisie.
+- Les autres rubriques ouvrent la liste des contenus de Drupal, filtrée.
+
+Le menu de gauche ne montre que ce que le compte peut ouvrir. Drush tourne
+sous `www-data` (Makefile) pour que les fichiers qu'il crée restent
+modifiables par le site.
+
 ## Contenus de départ
 
 `content/seed.json` et `content/photos/` reprennent ce que l'appli affiche
@@ -94,9 +111,11 @@ aujourd'hui : 13 œuvres, 3 galeries, 1 musée, 6 lieux, 3 itinéraires et
 - Chaque contenu est validé par Drupal avant d'être enregistré. Une valeur
   absente d'une liste fermée, une étape inconnue ou un lien non https arrête
   l'import.
-- **Photos des lieux non reprises** : celles de l'appli sont des images
-  Unsplash génériques, qui ne montrent pas le vrai lieu, et sans auteur connu.
-  Le crédit est obligatoire : il faut les ajouter dans l'admin.
+- **Photos des lieux** : celles de l'appli (Unsplash) montraient d'autres
+  endroits ; elles sont remplacées par de vraies photos de Wikimedia Commons,
+  listées avec auteur, licence et source dans `PLACE_PHOTOS` du script et
+  rangées dans `content/photos/lieux`. Sur un site déjà rempli, l'import
+  ajoute la photo d'un lieu seulement s'il n'en a pas encore.
 - Aucun événement : l'appli n'en a pas encore.
 
 Ces fichiers ont été produits une fois depuis l'appli par

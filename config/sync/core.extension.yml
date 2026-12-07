@@ -35,4 +35,5 @@ module:
 theme:
   stark: 0
   claro: 0
+  atoo_admin: 0
 profile: minimal

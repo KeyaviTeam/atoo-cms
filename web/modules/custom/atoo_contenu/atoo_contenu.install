@@ -11,6 +11,7 @@
 
 use Drupal\Component\Serialization\Yaml;
 use Drupal\Core\Entity\Entity\EntityFormDisplay;
+use Drupal\field\Entity\FieldStorageConfig;
 use Drupal\taxonomy\Entity\Term;
 use Drupal\user\Entity\Role;
 
@@ -114,6 +115,14 @@ function atoo_contenu_update_11002(): string {
 }
 
 /**
+ * Back-office Atoo : thème d'administration aux couleurs d'Atoo.
+ */
+function atoo_contenu_update_11003(): string {
+  _atoo_contenu_install_admin_theme();
+  return "Thème d'administration Atoo activé.";
+}
+
+/**
  * Formulaires de saisie, dans l'ordre de l'appli.
  */
 function _atoo_contenu_install_forms(): void {
@@ -150,6 +159,71 @@ function _atoo_contenu_install_forms(): void {
     _media_library_configure_form_display($media_type);
     _media_library_configure_view_display($media_type);
   }
+  _atoo_contenu_media_library_credit();
+}
+
+/**
+ * Le crédit dans l'ajout rapide de la médiathèque.
+ *
+ * Drupal ne vérifie un champ obligatoire que s'il est dans le formulaire. Le
+ * formulaire « media_library » (ajout depuis le champ Photo d'un contenu) ne
+ * montrait que l'image : une photo partait sans auteur ni licence, et l'appli,
+ * qui exige le crédit, l'écartait sans rien dire.
+ */
+function _atoo_contenu_media_library_credit(): void {
+  $display = EntityFormDisplay::load('media.photo.media_library');
+  if (!$display) {
+    return;
+  }
+  $display
+    ->setComponent('field_credit_auteur', ['type' => 'string_textfield', 'weight' => -40])
+    ->setComponent('field_licence', ['type' => 'options_select', 'weight' => -39])
+    ->save();
+}
+
+/**
+ * Ajout rapide de photo : auteur et licence demandés (et donc obligatoires).
+ */
+function atoo_contenu_update_11004(): string {
+  _atoo_contenu_media_library_credit();
+  return "La médiathèque demande l'auteur et la licence de chaque photo.";
+}
+
+/**
+ * Connexion et profil dans le thème Atoo (et non plus dans Stark, brut).
+ */
+function atoo_contenu_update_11005(): string {
+  _atoo_contenu_install_admin_theme();
+  return "Pages de connexion et de profil aux couleurs d'Atoo.";
+}
+
+/**
+ * Licence CC BY 3.0 (photos Wikimedia Commons, ex. l'île Boulay).
+ *
+ * Ajoutée à la liste existante sans toucher aux autres valeurs : les photos
+ * déjà créditées gardent la leur.
+ */
+function atoo_contenu_update_11006(): string {
+  $storage = FieldStorageConfig::loadByName('media', 'field_licence');
+  if (!$storage) {
+    return 'Champ licence absent : rien à faire.';
+  }
+  // En PHP, la liste est [valeur => libellé] (la forme value/label n'existe
+  // que dans le YAML).
+  $values = $storage->getSetting('allowed_values');
+  if (!isset($values['cc_by_3_0'])) {
+    // Rangée après CC BY 2.0, comme dans config/install.
+    $next = [];
+    foreach ($values as $value => $label) {
+      $next[$value] = $label;
+      if ($value === 'cc_by_2_0') {
+        $next['cc_by_3_0'] = 'CC BY 3.0';
+      }
+    }
+    $next['cc_by_3_0'] ??= 'CC BY 3.0';
+    $storage->setSetting('allowed_values', $next)->save();
+  }
+  return 'Licence CC BY 3.0 ajoutée aux photos.';
 }
 
 /**
@@ -227,14 +301,20 @@ function _atoo_contenu_install_permissions(): void {
 }
 
 /**
- * Claro pour l'administration : le profil minimal n'en installe aucun.
+ * Thème d'administration Atoo (base Claro) : le profil minimal n'en installe aucun.
  */
 function _atoo_contenu_install_admin_theme(): void {
   /** @var \Drupal\Core\Extension\ThemeInstallerInterface $installer */
   $installer = \Drupal::service('theme_installer');
-  $installer->install(['claro']);
-  \Drupal::configFactory()->getEditable('system.theme')->set('admin', 'claro')->save();
-  // Formulaires de contenu en Claro aussi (réglage présent selon la version du cœur).
+  // Claro d'abord : atoo_admin en dérive.
+  $installer->install(['claro', 'atoo_admin']);
+  // Aussi thème par défaut : le CMS est headless, ses seules pages publiques
+  // sont la connexion et le profil, qui restent ainsi aux couleurs d'Atoo.
+  \Drupal::configFactory()->getEditable('system.theme')
+    ->set('admin', 'atoo_admin')
+    ->set('default', 'atoo_admin')
+    ->save();
+  // Formulaires de contenu dans le thème d'admin aussi (réglage présent selon la version du cœur).
   $node_settings = \Drupal::configFactory()->getEditable('node.settings');
   if ($node_settings->get('use_admin_theme') !== NULL) {
     $node_settings->set('use_admin_theme', TRUE)->save();

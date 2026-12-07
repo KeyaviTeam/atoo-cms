@@ -1,0 +1,22 @@
+uuid: c59194f3-5005-40f7-8863-5b843a1a130a
+langcode: fr
+status: true
+dependencies:
+  theme:
+    - atoo_admin
+_core:
+  default_config_hash: Oxv5pmM7flrtaFNwSBhqtFmqUuocSnC39rZDYpQpI3A
+id: atoo_admin_primary_local_tasks
+theme: atoo_admin
+region: header
+weight: 0
+provider: null
+plugin: local_tasks_block
+settings:
+  id: local_tasks_block
+  label: 'Onglets principaux'
+  label_display: '0'
+  provider: core
+  primary: true
+  secondary: false
+visibility: {  }

@@ -1,0 +1,22 @@
+uuid: 9c0d63c1-2bb5-408a-8079-9dd17d7b6c78
+langcode: fr
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - atoo_admin
+_core:
+  default_config_hash: NnuP5lmhav56i0ZR55KvP24tCb3YQ_HVkuTrO0REITc
+id: atoo_admin_messages
+theme: atoo_admin
+region: highlighted
+weight: 0
+provider: null
+plugin: system_messages_block
+settings:
+  id: system_messages_block
+  label: 'Messages de statut'
+  label_display: '0'
+  provider: system
+visibility: {  }

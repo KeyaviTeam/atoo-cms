@@ -1,0 +1,20 @@
+uuid: 36ee36c6-390d-4829-8053-e98f6ec45e48
+langcode: fr
+status: true
+dependencies:
+  theme:
+    - atoo_admin
+_core:
+  default_config_hash: 6eluRRMVKhnTBCv9N8mpCBCSOFO3aDZ7ruxNRU9rBWQ
+id: atoo_admin_local_actions
+theme: atoo_admin
+region: content
+weight: -10
+provider: null
+plugin: local_actions_block
+settings:
+  id: local_actions_block
+  label: "Actions d'administration principales"
+  label_display: '0'
+  provider: core
+visibility: {  }

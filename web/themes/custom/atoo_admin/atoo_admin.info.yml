@@ -1,0 +1,7 @@
+name: Atoo Admin
+type: theme
+description: "Thème d'administration d'Atoo Contenu : la charte Atoo (marine, orange, Sora) sur la base de Claro."
+core_version_requirement: ^11
+base theme: claro
+libraries:
+  - atoo_admin/global

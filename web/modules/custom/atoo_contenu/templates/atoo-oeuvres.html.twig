@@ -1,0 +1,98 @@
+{#
+/**
+ * @file
+ * Œuvres : tableau (mode « liste ») ou cartes de la salle (mode « salle »).
+ *
+ * Variables : mode, rows, groups, tabs, q, total, urls (liste, salle, search, add), todo.
+ * Chaque ligne : title, edit, people, area, town, salle_label, ordre, featured,
+ * published, reviewed, photo, credit.
+ */
+#}
+<div class="atoo-toolbar">
+  <p class="atoo-lead">{{ '@count œuvres, rangées comme dans la salle de l’appli.'|t({'@count': total}) }}</p>
+  <div class="atoo-switch" role="group" aria-label="{{ 'Affichage'|t }}">
+    <a href="{{ urls.liste }}" class="{{ mode == 'liste' ? 'is-active' }}"{% if mode == 'liste' %} aria-current="page"{% endif %}>{{ 'Liste'|t }}</a>
+    <a href="{{ urls.salle }}" class="{{ mode == 'salle' ? 'is-active' }}"{% if mode == 'salle' %} aria-current="page"{% endif %}>{{ 'Salle'|t }}</a>
+  </div>
+  {% if urls.add %}
+    <a class="atoo-add" href="{{ urls.add }}">{{ 'Ajouter une œuvre'|t }}</a>
+  {% endif %}
+</div>
+
+{% include '@atoo_contenu/atoo-cards.html.twig' %}
+
+<div class="atoo-panel{{ mode == 'salle' ? ' atoo-panel--salle' }}">
+  <div class="atoo-filters">
+    <nav class="atoo-tabs" aria-label="{{ 'Place dans la salle'|t }}">
+      {% for tab in tabs %}
+        <a href="{{ tab.url }}" class="{{ tab.active ? 'is-active' }}"{% if tab.active %} aria-current="page"{% endif %}>{{ tab.label }} · {{ tab.count }}</a>
+      {% endfor %}
+    </nav>
+    <form class="atoo-search" action="{{ urls.search }}" method="get" role="search">
+      {% if salle %}<input type="hidden" name="salle" value="{{ salle }}">{% endif %}
+      <label class="visually-hidden" for="atoo-q">{{ 'Rechercher une œuvre'|t }}</label>
+      <input id="atoo-q" type="search" name="q" value="{{ q }}" maxlength="100" placeholder="{{ 'Nom, peuple, ville…'|t }}">
+    </form>
+  </div>
+
+  {% if not rows %}
+    <p class="atoo-empty">{{ 'Aucune œuvre ne correspond.'|t }}</p>
+  {% elseif mode == 'liste' %}
+    <div class="atoo-table-wrap">
+      <table class="atoo-table">
+        <thead>
+          <tr>
+            <th>{{ 'Œuvre'|t }}</th>
+            <th>{{ 'Peuple · aire'|t }}</th>
+            <th>{{ 'Place'|t }}</th>
+            <th>{{ 'Crédit photo'|t }}</th>
+            <th>{{ 'État'|t }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in rows %}
+            <tr>
+              <td>
+                <div class="atoo-work">
+                  {% if row.photo %}<img src="{{ row.photo }}" alt="" width="48" height="48" loading="lazy">{% else %}<span class="atoo-work__nophoto" aria-hidden="true"></span>{% endif %}
+                  <span><a href="{{ row.edit }}">{{ row.title }}</a><small>{{ row.town }}</small></span>
+                  {% if row.featured %}<span class="atoo-pill atoo-pill--accent">{{ 'À la une'|t }}</span>{% endif %}
+                </div>
+              </td>
+              <td>{{ row.people }} <span class="atoo-muted">· {{ row.area }}</span></td>
+              <td class="atoo-muted">{{ row.salle_label }} · {{ row.ordre }}</td>
+              <td class="atoo-muted atoo-small">{{ row.credit }}</td>
+              <td>
+                <span class="atoo-pill {{ row.published ? 'atoo-pill--ok' : 'atoo-pill--off' }}">{{ row.published ? 'Publiée'|t : 'Brouillon'|t }}</span>
+                <span class="atoo-pill {{ row.reviewed ? 'atoo-pill--ok' : 'atoo-pill--off' }}">{{ row.reviewed ? 'Cartel relu'|t : 'Cartel à relire'|t }}</span>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    {% for group in groups %}
+      <section class="atoo-salle">
+        <h2>{{ group.label }} <span>{{ group.items|length }}</span></h2>
+        <div class="atoo-salle__grid{{ group.key == 'intermede' ? ' atoo-salle__grid--wide' }}">
+          {% for row in group.items %}
+            <a class="atoo-art" href="{{ row.edit }}">
+              <span class="atoo-art__photo">
+                {% if row.photo %}<img src="{{ row.photo }}" alt="" loading="lazy">{% endif %}
+                <span class="atoo-art__rank">{{ row.ordre }}</span>
+                {% if row.featured %}<span class="atoo-art__une">{{ 'À la une'|t }}</span>{% endif %}
+                {% if not row.published %}<span class="atoo-art__draft">{{ 'Brouillon'|t }}</span>{% endif %}
+              </span>
+              <span class="atoo-art__body">
+                <strong>{{ row.title }}</strong>
+                <span>{{ row.people }} · {{ row.area }}</span>
+                <small>{{ row.credit }}</small>
+              </span>
+            </a>
+          {% endfor %}
+        </div>
+      </section>
+    {% endfor %}
+  {% endif %}
+</div>

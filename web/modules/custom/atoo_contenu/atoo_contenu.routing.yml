@@ -1,0 +1,31 @@
+# Back-office Atoo. Toutes les pages demandent l'accès à la liste des contenus
+# (administrateur et éditeur de contenu).
+atoo_contenu.dashboard:
+  path: '/admin/atoo'
+  defaults:
+    _controller: '\Drupal\atoo_contenu\Controller\AtooAdminController::dashboard'
+    _title: 'Tableau de bord'
+  requirements:
+    _permission: 'access content overview'
+  options:
+    _admin_route: TRUE
+
+atoo_contenu.oeuvres:
+  path: '/admin/atoo/oeuvres'
+  defaults:
+    _controller: '\Drupal\atoo_contenu\Controller\AtooAdminController::oeuvres'
+    _title: 'Œuvres'
+  requirements:
+    _permission: 'access content overview'
+  options:
+    _admin_route: TRUE
+
+atoo_contenu.oeuvres_salle:
+  path: '/admin/atoo/oeuvres/salle'
+  defaults:
+    _controller: '\Drupal\atoo_contenu\Controller\AtooAdminController::salle'
+    _title: 'Œuvres'
+  requirements:
+    _permission: 'access content overview'
+  options:
+    _admin_route: TRUE

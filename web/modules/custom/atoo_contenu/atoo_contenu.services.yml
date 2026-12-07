@@ -1,0 +1,4 @@
+services:
+  atoo_contenu.stats:
+    class: Drupal\atoo_contenu\AtooStats
+    arguments: ['@entity_type.manager']

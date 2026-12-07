@@ -1,0 +1,22 @@
+uuid: a32fbea5-6b1a-4aec-9c61-7b8b9964c2b8
+langcode: fr
+status: true
+dependencies:
+  module:
+    - system
+  theme:
+    - atoo_admin
+_core:
+  default_config_hash: 1yS6LnQrXh3mZJHV2UhPC_kdrjrWAULEuszHOcF6wFY
+id: atoo_admin_breadcrumbs
+theme: atoo_admin
+region: breadcrumb
+weight: 0
+provider: null
+plugin: system_breadcrumb_block
+settings:
+  id: system_breadcrumb_block
+  label: "Fils d'ariane"
+  label_display: '0'
+  provider: system
+visibility: {  }

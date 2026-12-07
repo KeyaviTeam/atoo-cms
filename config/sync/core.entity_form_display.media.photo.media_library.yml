@@ -16,6 +16,20 @@ targetEntityType: media
 bundle: photo
 mode: media_library
 content:
+  field_credit_auteur:
+    type: string_textfield
+    weight: -40
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  field_licence:
+    type: options_select
+    weight: -39
+    region: content
+    settings: {  }
+    third_party_settings: {  }
   field_media_image:
     type: image_image
     weight: -50
@@ -26,8 +40,6 @@ content:
     third_party_settings: {  }
 hidden:
   created: true
-  field_credit_auteur: true
-  field_licence: true
   langcode: true
   name: true
   status: true

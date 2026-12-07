@@ -2,10 +2,16 @@
 
 /**
  * @file
- * Règles de saisie des contenus Culture et Découverte.
+ * Règles de saisie des contenus Culture et Découverte, et back-office Atoo
+ * (menu de gauche, formulaire d'œuvre en blocs, accueil après connexion).
  */
 
 use Drupal\Core\Entity\EntityTypeInterface;
+use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\Url;
+use Drupal\media\MediaInterface;
+use Drupal\node\NodeInterface;
+use Drupal\user\UserInterface;
 
 /**
  * Types de contenu gérés par ce module.
@@ -30,4 +36,184 @@ function atoo_contenu_entity_bundle_field_info_alter(array &$fields, EntityTypeI
       'message' => "L'identifiant ne contient que des minuscules sans accent, des chiffres et des tirets (ex. masque-dan).",
     ],
   ]);
+}
+
+/**
+ * Implements hook_theme().
+ */
+function atoo_contenu_theme(): array {
+  return [
+    'atoo_nav' => ['variables' => ['sections' => [], 'user_name' => '', 'drupal_url' => NULL]],
+    'atoo_dashboard' => ['variables' => ['todo' => []]],
+    'atoo_oeuvres' => ['variables' => ['mode' => 'liste', 'rows' => [], 'groups' => [], 'tabs' => [], 'q' => '', 'salle' => '', 'total' => 0, 'urls' => [], 'todo' => []]],
+    'atoo_apercu' => ['variables' => ['photo' => NULL, 'title' => '', 'people' => '', 'region' => '', 'credit' => '', 'kicker' => '']],
+  ];
+}
+
+/**
+ * Implements hook_preprocess_page().
+ *
+ * Menu de gauche du thème atoo_admin, seulement pour les comptes qui ont accès
+ * aux contenus. Chaque lien est vérifié (`access()`) : un éditeur ne voit que
+ * ce qu'il peut ouvrir.
+ */
+function atoo_contenu_preprocess_page(array &$variables): void {
+  if (\Drupal::theme()->getActiveTheme()->getName() !== 'atoo_admin'
+    || !\Drupal::currentUser()->hasPermission('access content overview')) {
+    return;
+  }
+  /** @var \Drupal\atoo_contenu\AtooStats $stats */
+  $stats = \Drupal::service('atoo_contenu.stats');
+  $counts = $stats->byType();
+  $route = \Drupal::routeMatch();
+  $routeName = (string) $route->getRouteName();
+  $requestType = (string) \Drupal::request()->query->get('type', '');
+  // Sur un formulaire de contenu, la rubrique de son type reste allumée.
+  $node = $route->getParameter('node');
+  $nodeType = $node instanceof NodeInterface ? $node->bundle() : (string) ($route->getRawParameter('node_type') ?? '');
+
+  $content = fn (string $type) => Url::fromRoute('system.admin_content', [], ['query' => ['type' => $type]]);
+  $isType = fn (string $type) => ($routeName === 'system.admin_content' && $requestType === $type) || $nodeType === $type;
+  $link = fn ($label, Url $url, ?int $count, bool $active) => ['label' => $label, 'url' => $url, 'count' => $count, 'active' => $active];
+
+  $sections = [
+    ['label' => '', 'links' => [
+      $link(t('Tableau de bord'), Url::fromRoute('atoo_contenu.dashboard'), NULL, $routeName === 'atoo_contenu.dashboard'),
+    ]],
+    ['label' => t('Culture'), 'links' => [
+      $link(t('Œuvres'), Url::fromRoute('atoo_contenu.oeuvres'), $counts['oeuvre'], str_starts_with($routeName, 'atoo_contenu.oeuvres') || $nodeType === 'oeuvre'),
+      $link(t('Galeries'), $content('galerie'), $counts['galerie'], $isType('galerie')),
+      $link(t('Musées'), $content('musee'), $counts['musee'], $isType('musee')),
+    ]],
+    ['label' => t('Découvrir'), 'links' => [
+      $link(t('Lieux'), $content('lieu'), $counts['lieu'], $isType('lieu')),
+      $link(t('Itinéraires'), $content('itineraire'), $counts['itineraire'], $isType('itineraire')),
+      $link(t('Événements'), $content('evenement'), $counts['evenement'], $isType('evenement')),
+    ]],
+    ['label' => t('Bibliothèque'), 'links' => [
+      $link(t('Photos et crédits'), Url::fromRoute('entity.media.collection'), $stats->photos(), str_starts_with($routeName, 'entity.media.')),
+      $link(t('Villes et peuples'), Url::fromRoute('entity.taxonomy_vocabulary.collection'), NULL, str_starts_with($routeName, 'entity.taxonomy_')),
+    ]],
+  ];
+  foreach ($sections as $i => $section) {
+    $sections[$i]['links'] = array_values(array_filter($section['links'], fn ($l) => $l['url']->access()));
+    // Au-dessus du titre, le nom de la rubrique (« Culture ») remplace le fil
+    // d'Ariane de Drupal (« Accueil › Administration »), comme sur la maquette.
+    foreach ($sections[$i]['links'] as $l) {
+      if ($l['active'] && $section['label'] !== '') {
+        $variables['atoo_kicker'] = $section['label'];
+      }
+    }
+  }
+  unset($variables['page']['breadcrumb']);
+
+  // Les réglages de Drupal (structure, modules…) restent accessibles à
+  // l'administrateur depuis le bas du menu, la barre noire étant retirée.
+  $drupal = Url::fromRoute('system.admin');
+
+  $variables['atoo_nav'] = [
+    '#theme' => 'atoo_nav',
+    '#sections' => array_values(array_filter($sections, fn ($s) => $s['links'])),
+    '#user_name' => \Drupal::currentUser()->getDisplayName(),
+    '#drupal_url' => $drupal->access() ? $drupal : NULL,
+    '#cache' => [
+      'tags' => ['node_list', 'media_list'],
+      'contexts' => ['route', 'url.query_args:type', 'user'],
+    ],
+  ];
+}
+
+/**
+ * Implements hook_preprocess_html().
+ *
+ * Avec le menu Atoo, la barre d'outils noire de Drupal fait doublon : on la
+ * retire (même condition que le menu, donc jamais sans solution de repli).
+ * Drupal n'offre pas de hook_page_top_alter : on la retire ici, juste avant
+ * l'affichage, avec ses scripts et styles.
+ */
+function atoo_contenu_preprocess_html(array &$variables): void {
+  if (\Drupal::theme()->getActiveTheme()->getName() === 'atoo_admin'
+    && \Drupal::currentUser()->hasPermission('access content overview')) {
+    unset($variables['page_top']['toolbar']);
+  }
+}
+
+/**
+ * Implements hook_form_BASE_FORM_ID_alter() for node_form.
+ *
+ * Formulaire d'œuvre en trois blocs (le cartel, la salle, la relecture), et à
+ * droite la photo et l'aperçu de la fiche dans l'appli. Les champs gardent leur
+ * place dans le formulaire (#group) : seules leur présentation change.
+ */
+function atoo_contenu_form_node_form_alter(array &$form, FormStateInterface $form_state): void {
+  $node = $form_state->getFormObject()->getEntity();
+  if (!$node instanceof NodeInterface || $node->bundle() !== 'oeuvre') {
+    return;
+  }
+  $groups = [
+    'atoo_cartel' => [t('Le cartel'), ['title', 'field_code', 'field_nom_avec_article', 'field_peuple', 'field_ville', 'field_region', 'field_aire_culturelle', 'field_matiere', 'field_photographie_a'], 'atoo-form-grid'],
+    'atoo_salle' => [t('Dans la salle'), ['field_salle', 'field_ordre', 'field_a_la_une'], 'atoo-form-row'],
+    'atoo_relecture' => [t('Relecture'), ['field_cartel_relu'], 'atoo-form-review'],
+  ];
+  $weight = -20;
+  foreach ($groups as $key => [$title, $fields, $class]) {
+    $form[$key] = [
+      '#type' => 'fieldset',
+      '#title' => $title,
+      '#weight' => $weight++,
+      '#attributes' => ['class' => ['atoo-form-section', $class]],
+    ];
+    foreach ($fields as $field) {
+      if (isset($form[$field])) {
+        $form[$field]['#group'] = $key;
+      }
+    }
+  }
+
+  // Colonne de droite (zone « advanced » de Claro) : aperçu puis photo.
+  $media = $node->get('field_photo')->entity;
+  $file = $media instanceof MediaInterface ? $media->get('field_media_image')->entity : NULL;
+  $form['atoo_apercu'] = [
+    '#type' => 'details',
+    '#title' => t("Aperçu dans l'appli"),
+    '#open' => TRUE,
+    '#group' => 'advanced',
+    '#weight' => -100,
+    'apercu' => [
+      '#theme' => 'atoo_apercu',
+      '#photo' => $file ? \Drupal::service('file_url_generator')->generateString($file->getFileUri()) : NULL,
+      '#title' => $node->label() ?? '',
+      '#people' => $node->get('field_peuple')->entity?->label() ?? '',
+      '#region' => (string) $node->get('field_region')->value,
+      '#credit' => $media instanceof MediaInterface
+        ? '© ' . $media->get('field_credit_auteur')->value
+        : '',
+      '#kicker' => $node->get('field_salle')->value === 'masque' || $node->isNew() ? 'SALLE 01 · LES MASQUES' : 'INTERMÈDE',
+    ],
+    '#attached' => ['library' => ['atoo_contenu/apercu']],
+  ];
+  $form['atoo_photo'] = [
+    '#type' => 'details',
+    '#title' => t('Photo'),
+    '#description' => t("Sans auteur ni licence, l'appli n'affiche pas l'œuvre."),
+    '#open' => TRUE,
+    '#group' => 'advanced',
+    '#weight' => -90,
+  ];
+  if (isset($form['field_photo'])) {
+    $form['field_photo']['#group'] = 'atoo_photo';
+  }
+}
+
+/**
+ * Implements hook_user_login().
+ *
+ * Après connexion, l'équipe arrive sur le tableau de bord (sauf si une page
+ * précise était demandée, ?destination=…).
+ */
+function atoo_contenu_user_login(UserInterface $account): void {
+  $request = \Drupal::request();
+  if ($account->hasPermission('access content overview') && !$request->query->has('destination')) {
+    $request->query->set('destination', Url::fromRoute('atoo_contenu.dashboard')->toString());
+  }
 }

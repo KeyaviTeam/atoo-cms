@@ -1,0 +1,27 @@
+{#
+/**
+ * @file
+ * Menu de gauche du back-office : rubriques, liens et nombres.
+ *
+ * Variables : sections (label, links[label, url, count, active]), user_name, drupal_url (réglages Drupal, administrateur seulement).
+ */
+#}
+<nav class="atoo-nav" aria-label="{{ 'Menu Atoo'|t }}">
+  <a class="atoo-nav__brand" href="{{ path('atoo_contenu.dashboard') }}">
+    <span class="atoo-nav__logo" aria-hidden="true">A</span>
+    <span class="atoo-nav__name">Atoo Contenu<small>Culture et Découverte</small></span>
+  </a>
+  {% for section in sections %}
+    {% if section.label %}<span class="atoo-nav__section">{{ section.label }}</span>{% endif %}
+    {% for link in section.links %}
+      <a class="atoo-nav__link{{ link.active ? ' is-active' }}" href="{{ link.url }}"{% if link.active %} aria-current="page"{% endif %}>
+        {{ link.label }}
+        {% if link.count is not null %}<span class="atoo-nav__count">{{ link.count }}</span>{% endif %}
+      </a>
+    {% endfor %}
+  {% endfor %}
+  <div class="atoo-nav__user">
+    <span class="atoo-nav__avatar" aria-hidden="true">{{ user_name|first|upper }}</span>
+    <span>{{ user_name }}<small><a href="{{ path('user.logout') }}">{{ 'Se déconnecter'|t }}</a>{% if drupal_url %} · <a href="{{ drupal_url }}">{{ 'Réglages Drupal'|t }}</a>{% endif %}</small></span>
+  </div>
+</nav>

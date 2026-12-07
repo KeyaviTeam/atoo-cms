@@ -1,0 +1,22 @@
+uuid: d8374e80-1ba2-4ba0-a397-597c204119ac
+langcode: fr
+status: false
+dependencies:
+  theme:
+    - atoo_admin
+_core:
+  default_config_hash: cwOjcq60IA1hY6xrnN7cQ5C94d0E-hBY7MRV5-BSC2Q
+id: atoo_admin_secondary_local_tasks
+theme: atoo_admin
+region: sidebar_first
+weight: 0
+provider: null
+plugin: local_tasks_block
+settings:
+  id: local_tasks_block
+  label: 'Onglets secondaires'
+  label_display: '0'
+  provider: core
+  primary: false
+  secondary: true
+visibility: {  }

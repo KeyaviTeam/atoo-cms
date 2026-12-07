@@ -26,6 +26,7 @@ use Drush\Commands\DrushCommands;
  *   commande ne crée pas de doublon.
  * - Par défaut, un contenu déjà présent n'est PAS touché : ce qu'un éditeur a
  *   corrigé dans l'admin n'est jamais écrasé. --mettre-a-jour force la reprise.
+ *   Seule exception : la photo d'un lieu, ajoutée si le lieu n'en a pas encore.
  * - Chaque contenu est validé par Drupal avant d'être enregistré (champs
  *   obligatoires, format de l'identifiant) : une erreur arrête l'import.
  * - Les listes fermées (aires culturelles, catégories) ne sont pas complétées :
@@ -128,7 +129,8 @@ final class AtooImportCommands extends DrushCommands {
         'field_categorie_lieu' => $this->term('categorie_lieu', $item['categorie']),
         'field_resume' => $item['resume'],
         'field_mot_atoo' => $item['mot_atoo'],
-      ]);
+        'field_photo' => $photo($item['photo'] ?? NULL),
+      ], ['field_photo']);
     }
 
     foreach ($seed['itineraires'] ?? [] as $item) {
@@ -198,11 +200,26 @@ final class AtooImportCommands extends DrushCommands {
 
   /**
    * Crée (ou, avec --mettre-a-jour, réécrit) un contenu retrouvé par son identifiant.
+   *
+   * @param string[] $fillIfEmpty
+   *   Champs complétés sur un contenu déjà présent, s'ils sont encore vides
+   *   (ex. la photo d'un lieu trouvée après coup). Un champ rempli dans
+   *   l'admin n'est jamais remplacé.
    */
-  private function saveNode(string $type, array $item, array $fields): void {
+  private function saveNode(string $type, array $item, array $fields, array $fillIfEmpty = []): void {
     $node = $this->findNode($type, $item['code']);
     if ($node && !$this->update) {
-      $this->count($type, 2);
+      $filled = FALSE;
+      foreach ($fillIfEmpty as $name) {
+        if ($node->get($name)->isEmpty() && $fields[$name] !== NULL) {
+          $node->set($name, $fields[$name]);
+          $filled = TRUE;
+        }
+      }
+      if ($filled) {
+        $this->validateAndSave($node, "$type {$item['code']}");
+      }
+      $this->count($type, $filled ? 1 : 2);
       return;
     }
     $isNew = $node === NULL;

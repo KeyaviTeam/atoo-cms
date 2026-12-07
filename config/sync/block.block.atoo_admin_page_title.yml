@@ -1,0 +1,20 @@
+uuid: 4ea660da-0ae7-42b0-b3f9-3a63c47aac09
+langcode: fr
+status: true
+dependencies:
+  theme:
+    - atoo_admin
+_core:
+  default_config_hash: vYxvAu9X-UnDfjRq_QbLCDSisrTpFpatWtIuerNFrDc
+id: atoo_admin_page_title
+theme: atoo_admin
+region: header
+weight: -30
+provider: null
+plugin: page_title_block
+settings:
+  id: page_title_block
+  label: 'Titre de la page'
+  label_display: '0'
+  provider: core
+visibility: {  }

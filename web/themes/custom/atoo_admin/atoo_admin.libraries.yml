@@ -1,0 +1,6 @@
+# Polices embarquées (licence OFL, voir fonts/) : aucun appel à Google Fonts
+# depuis l'admin.
+global:
+  css:
+    theme:
+      css/atoo.css: {}

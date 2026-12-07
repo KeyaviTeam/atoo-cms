@@ -1,0 +1,41 @@
+{#
+/**
+ * @file
+ * Page d'administration Atoo : le menu de gauche, puis le contenu de Claro.
+ *
+ * `atoo_nav` est fourni par le module atoo_contenu (rubriques et nombres), et
+ * seulement aux comptes qui ont accès aux contenus. Sans lui (page de
+ * connexion, compte sans droit), la page reste celle de Claro.
+ *
+ * atoo_kicker : nom de la rubrique, au-dessus du titre (à la place du fil
+ * d'Ariane, que le module retire quand le menu est là).
+ */
+#}
+<div class="atoo-shell{{ atoo_nav ? ' atoo-shell--nav' }}">
+  {{ atoo_nav }}
+  <main class="atoo-main">
+    <div class="visually-hidden"><a id="main-content" tabindex="-1"></a></div>
+    {% if atoo_kicker or page.breadcrumb or page.header %}
+      <header class="content-header clearfix">
+        <div class="layout-container">
+          {{ page.breadcrumb }}
+          {% if atoo_kicker %}<span class="atoo-kicker">{{ atoo_kicker }}</span>{% endif %}
+          {{ page.header }}
+        </div>
+      </header>
+    {% endif %}
+
+    <div class="layout-container">
+      {{ page.pre_content }}
+      <div class="page-content clearfix">
+        {{ page.highlighted }}
+        {% if page.help %}
+          <div class="help">
+            {{ page.help }}
+          </div>
+        {% endif %}
+        {{ page.content }}
+      </div>
+    </div>
+  </main>
+</div>

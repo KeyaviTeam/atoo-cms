@@ -23,6 +23,9 @@ settings:
       value: cc_by_2_0
       label: 'CC BY 2.0'
     -
+      value: cc_by_3_0
+      label: 'CC BY 3.0'
+    -
       value: cc_by_sa_3_0
       label: 'CC BY-SA 3.0'
     -

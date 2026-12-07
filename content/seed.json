@@ -1,6 +1,6 @@
 {
   "source": "Atoo_Client, src/features/culture et src/features/discover",
-  "extrait_le": "2026-12-06",
+  "extrait_le": "2026-12-07",
   "photos": [
     {
       "code": "dan",
@@ -99,6 +99,46 @@
       "alt": "Bâtiment du musée national du costume",
       "auteur": "Cyriac Gbogou",
       "licence": "cc_by_sa_3_0"
+    },
+    {
+      "code": "lieu-assinie",
+      "fichier": "photos/lieux/assinie.jpg",
+      "alt": "La lagune à Assinie, une pirogue sous les cocotiers",
+      "auteur": "Dadrik",
+      "licence": "cc_by_sa_4_0",
+      "source": "https://commons.wikimedia.org/wiki/File:Assinie_en_2025_09.jpg"
+    },
+    {
+      "code": "lieu-banco",
+      "fichier": "photos/lieux/banco.jpg",
+      "alt": "Un sentier dans la forêt du parc national du Banco",
+      "auteur": "Mouna k",
+      "licence": "cc_by_sa_4_0",
+      "source": "https://commons.wikimedia.org/wiki/File:INCURSION_AU_PARC_NATIONAL_DU_BANCO_205.jpg"
+    },
+    {
+      "code": "lieu-man",
+      "fichier": "photos/lieux/man.jpg",
+      "alt": "La cascade de Man, dans la région du Tonkpi",
+      "auteur": "Yasield",
+      "licence": "cc0",
+      "source": "https://commons.wikimedia.org/wiki/File:Les_chutes_d%27eau_de_la_Cascade_de_Man_dans_la_r%C3%A9gion_du_Tonkpi_03.jpg"
+    },
+    {
+      "code": "lieu-ile-boulay",
+      "fichier": "photos/lieux/ile-boulay.jpg",
+      "alt": "Un ponton sur la lagune Ébrié, à l'île Boulay",
+      "auteur": "arno B",
+      "licence": "cc_by_3_0",
+      "source": "https://commons.wikimedia.org/wiki/File:Ile_Boulay_-_panoramio.jpg"
+    },
+    {
+      "code": "lieu-marche-cocody",
+      "fichier": "photos/lieux/marche-cocody.jpg",
+      "alt": "Vendeuses d'attiéké au marché Cocovico de Cocody",
+      "auteur": "MKwadyo",
+      "licence": "cc_by_sa_4_0",
+      "source": "https://commons.wikimedia.org/wiki/File:Vendeuse_d%27Atti%C3%A9k%C3%A9_au_March%C3%A9_Cocovico_de_cocody.jpg"
     }
   ],
   "oeuvres": [
@@ -361,7 +401,8 @@
       "ville": "Yamoussoukro",
       "categorie": "Monuments",
       "resume": "L’une des plus grandes églises du monde",
-      "mot_atoo": null
+      "mot_atoo": null,
+      "photo": null
     },
     {
       "code": "2",
@@ -369,7 +410,8 @@
       "ville": "Assinie",
       "categorie": "Plages",
       "resume": "Sable fin entre lagune et océan",
-      "mot_atoo": null
+      "mot_atoo": null,
+      "photo": "lieu-assinie"
     },
     {
       "code": "3",
@@ -377,7 +419,8 @@
       "ville": "Abidjan",
       "categorie": "Nature",
       "resume": "Une forêt primaire au cœur de la ville",
-      "mot_atoo": null
+      "mot_atoo": null,
+      "photo": "lieu-banco"
     },
     {
       "code": "4",
@@ -385,7 +428,8 @@
       "ville": "Man",
       "categorie": "Nature",
       "resume": "Chutes d’eau et montagnes de l’Ouest",
-      "mot_atoo": null
+      "mot_atoo": null,
+      "photo": "lieu-man"
     },
     {
       "code": "5",
@@ -393,7 +437,8 @@
       "ville": "Abidjan",
       "categorie": "Plages",
       "resume": "Une île tranquille sur la lagune Ébrié",
-      "mot_atoo": null
+      "mot_atoo": null,
+      "photo": "lieu-ile-boulay"
     },
     {
       "code": "6",
@@ -401,7 +446,8 @@
       "ville": "Abidjan",
       "categorie": "Activités",
       "resume": "Pagnes, artisanat et saveurs locales",
-      "mot_atoo": null
+      "mot_atoo": null,
+      "photo": "lieu-marche-cocody"
     }
   ],
   "itineraires": [

@@ -1,7 +1,9 @@
 # Atoo CMS — commandes courantes. Toutes passent par le conteneur `cms`.
 DC    := docker compose
 EXEC  := $(DC) exec cms
-DRUSH := $(EXEC) vendor/bin/drush
+# drush tourne sous www-data, comme le serveur web : les fichiers qu'il crée
+# (photos importées, styles d'image) restent modifiables par le site.
+DRUSH := $(DC) exec -u www-data cms vendor/bin/drush
 
 -include .env
 export

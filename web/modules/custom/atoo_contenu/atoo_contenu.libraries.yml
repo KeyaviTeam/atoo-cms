@@ -1,0 +1,7 @@
+# Aperçu « dans l'appli » du formulaire d'œuvre : recopie la saisie, rien d'autre.
+apercu:
+  js:
+    js/apercu.js: {}
+  dependencies:
+    - core/drupal
+    - core/once

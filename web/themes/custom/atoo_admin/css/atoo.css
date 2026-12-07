@@ -1,0 +1,222 @@
+/**
+ * Atoo Admin : la charte Atoo sur Claro.
+ *
+ * 1. Polices embarquées (OFL) et variables de Claro redéfinies : tout Claro
+ *    (boutons, liens, champs, onglets) prend le marine Atoo d'un coup.
+ * 2. Le cadre : menu de gauche + contenu.
+ * 3. Les pages du module atoo_contenu : tableau de bord, œuvres, formulaire.
+ *
+ * Couleurs : marine #26348C, orange #FF6900, encre #141833 (charte de l'appli).
+ * Les gris de texte sont choisis pour un contraste d'au moins 4,5:1.
+ */
+
+/* ——— 1. Polices et variables ——— */
+
+@font-face { font-family: "Plus Jakarta Sans"; src: url(../fonts/PlusJakartaSans_400Regular.ttf) format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Plus Jakarta Sans"; src: url(../fonts/PlusJakartaSans_500Medium.ttf) format("truetype"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Plus Jakarta Sans"; src: url(../fonts/PlusJakartaSans_600SemiBold.ttf) format("truetype"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Plus Jakarta Sans"; src: url(../fonts/PlusJakartaSans_700Bold.ttf) format("truetype"); font-weight: 700; font-display: swap; }
+@font-face { font-family: Sora; src: url(../fonts/Sora_600SemiBold.ttf) format("truetype"); font-weight: 600; font-display: swap; }
+@font-face { font-family: Sora; src: url(../fonts/Sora_700Bold.ttf) format("truetype"); font-weight: 700; font-display: swap; }
+
+:root {
+  --atoo-navy: #26348C;
+  --atoo-orange: #FF6900;
+  --atoo-ink: #141833;
+  --atoo-muted: #5B6178;
+  --atoo-line: #E4E6EE;
+  --atoo-bg: #F6F7FB;
+  --atoo-soft: #EEF0FA;
+  --atoo-accent-soft: #FFF1E6;
+  --atoo-accent-text: #B84A00;
+  --atoo-ok: #00733B;
+  --atoo-ok-soft: #E6F4EC;
+  --atoo-radius: 16px;
+  --atoo-display: Sora, "Plus Jakarta Sans", sans-serif;
+
+  /* Claro : son bleu devient le marine Atoo. */
+  --color-blue-900: #0F1640;
+  --color-blue-800: #141E55;
+  --color-blue-700: #1A2466;
+  --color-blue-650: #202C78;
+  --color-blue-600: #26348C;
+  --color-blue-500: #3445A8;
+  --color-blue-400: #5A69BE;
+  --color-blue-300: #8691D0;
+  --color-blue-200: #B1B8E2;
+  --color-blue-100: #D6DAF0;
+  --color-blue-070: #E2E5F5;
+  --color-blue-050: #EEF0FA;
+  --color-blue-020: #F6F7FC;
+  --color-text: var(--atoo-ink);
+  --color-focus: #E05A00;
+  --font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --base-border-radius: 10px;
+  --details-border-size-radius: 12px;
+}
+
+body { background: var(--atoo-bg); }
+h1, h2, h3, .page-title { font-family: var(--atoo-display); letter-spacing: -0.02em; }
+.page-title { font-size: 1.75rem; }
+.content-header { background: transparent; padding-top: 1.5rem; }
+
+/* La barre d'outils Drupal, en encre Atoo plutôt qu'en noir. */
+#toolbar-bar { background: var(--atoo-ink); }
+
+/* ——— 2. Le cadre ——— */
+
+.atoo-shell--nav { display: flex; flex-wrap: wrap; align-items: stretch; min-height: 100vh; }
+.atoo-shell--nav .atoo-main { flex: 999 1 560px; min-width: 0; }
+
+.atoo-nav {
+  flex: 1 1 232px; max-width: 256px; box-sizing: border-box;
+  display: flex; flex-direction: column; gap: 2px;
+  padding: 1.5rem 1rem; background: #fff; border-right: 1px solid var(--atoo-line);
+}
+.atoo-nav a { text-decoration: none; }
+.atoo-nav__brand { display: flex; align-items: center; gap: .625rem; padding: 0 .75rem 1.25rem; color: var(--atoo-ink); }
+.atoo-nav__logo {
+  width: 36px; height: 36px; border-radius: 10px; background: var(--atoo-navy); color: #fff;
+  display: grid; place-items: center; font: 700 18px var(--atoo-display);
+}
+.atoo-nav__name { display: flex; flex-direction: column; font: 700 1rem var(--atoo-display); }
+.atoo-nav__name small, .atoo-nav__user small { font: 400 .75rem var(--font-family); color: var(--atoo-muted); }
+.atoo-nav__section { padding: 1rem .75rem .375rem; font-size: .6875rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--atoo-muted); }
+.atoo-nav__link {
+  display: flex; align-items: center; gap: .75rem; min-height: 44px; padding: 0 .75rem;
+  border-radius: 10px; color: var(--atoo-muted); font-weight: 500; font-size: .875rem;
+}
+.atoo-nav__link:hover, .atoo-nav__link:focus { background: var(--atoo-soft); color: var(--atoo-ink); }
+.atoo-nav__link.is-active { background: var(--atoo-soft); color: var(--atoo-navy); font-weight: 700; }
+.atoo-nav__count { margin-left: auto; font-size: .75rem; }
+.atoo-nav__user { margin-top: auto; display: flex; align-items: center; gap: .625rem; padding: 1rem .75rem 0; border-top: 1px solid var(--atoo-line); font-size: .8125rem; font-weight: 700; }
+.atoo-nav__user > span:last-child { display: flex; flex-direction: column; }
+.atoo-nav__avatar {
+  width: 32px; height: 32px; border-radius: 50%; background: var(--atoo-accent-soft); color: var(--atoo-accent-text);
+  display: grid; place-items: center; font-weight: 700;
+}
+
+/* Écran étroit : le menu passe au-dessus et ne prend pas toute la hauteur. */
+@media (max-width: 860px) {
+  .atoo-nav { max-width: none; flex-basis: 100%; border-right: 0; border-bottom: 1px solid var(--atoo-line); flex-direction: row; flex-wrap: wrap; }
+  .atoo-nav__section, .atoo-nav__user { display: none; }
+  .atoo-nav__brand { flex-basis: 100%; }
+}
+
+/* En-tête comme la maquette : rubrique, titre, puis le contenu 24 px plus bas
+   (Claro laisse environ 56 px entre le titre et la page). */
+.atoo-shell--nav .content-header { padding-top: 2rem; padding-bottom: 0; margin-bottom: 0; }
+.atoo-shell--nav .content-header .layout-container { display: flex; flex-direction: column; gap: .375rem; }
+.atoo-shell--nav .page-title, .atoo-shell--nav .region-header > .block { margin: 0; }
+.atoo-shell--nav .layout-container { padding-inline: 2.5rem; }
+.atoo-shell--nav .page-content { margin-top: .375rem; padding-top: 0; }
+.atoo-kicker { font-size: .8125rem; color: var(--atoo-muted); }
+
+/* ——— 3. Pages Atoo ——— */
+
+.atoo-lead { margin: 0 0 1.5rem; color: var(--atoo-muted); }
+.atoo-muted { color: var(--atoo-muted); }
+.atoo-small { font-size: .8125rem; }
+
+/* Cartes « À faire » */
+.atoo-cards { margin-bottom: 1.5rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+.atoo-card {
+  display: flex; flex-direction: column; gap: .375rem; padding: 1.125rem 1.25rem;
+  background: #fff; border: 1px solid var(--atoo-line); border-radius: var(--atoo-radius);
+  color: var(--atoo-ink); text-decoration: none;
+}
+.atoo-card:hover, .atoo-card:focus { border-color: var(--color-blue-200); box-shadow: 0 4px 16px rgba(20, 24, 51, .08); }
+.atoo-card__kicker { font-size: .75rem; font-weight: 700; text-transform: uppercase; color: var(--atoo-muted); }
+.atoo-card__kicker.is-alert { color: var(--atoo-accent-text); }
+.atoo-card__value { font: 700 1.375rem var(--atoo-display); }
+.atoo-card__text { font-size: .8125rem; color: var(--atoo-muted); }
+
+/* Œuvres : barre du haut, bascule Liste / Salle, bouton Ajouter */
+.atoo-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+.atoo-toolbar .atoo-lead { margin: 0; flex: 1 1 280px; }
+.atoo-switch { display: flex; gap: 4px; padding: 4px; background: #E9EBF2; border-radius: 12px; }
+.atoo-switch a {
+  display: flex; align-items: center; min-height: 36px; padding: 0 1rem; border-radius: 9px;
+  color: var(--atoo-muted); font-weight: 600; font-size: .8125rem; text-decoration: none;
+}
+.atoo-switch a.is-active { background: #fff; color: var(--atoo-ink); box-shadow: 0 1px 2px rgba(20, 24, 51, .12); }
+.atoo-add {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.25rem; border-radius: 12px;
+  background: var(--atoo-orange); color: var(--atoo-ink); font-weight: 700; font-size: .875rem; text-decoration: none;
+}
+.atoo-add:hover, .atoo-add:focus { background: #E85F00; color: var(--atoo-ink); }
+
+.atoo-panel { background: #fff; border: 1px solid var(--atoo-line); border-radius: var(--atoo-radius); overflow: hidden; }
+.atoo-filters { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; padding: 1rem 1.25rem; border-bottom: 1px solid var(--atoo-line); }
+.atoo-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.atoo-tabs a {
+  display: flex; align-items: center; min-height: 36px; padding: 0 .875rem; border-radius: 999px;
+  border: 1px solid var(--atoo-line); color: var(--atoo-ink); font-weight: 600; font-size: .8125rem; text-decoration: none;
+}
+.atoo-tabs a.is-active { background: var(--atoo-ink); border-color: var(--atoo-ink); color: #fff; }
+.atoo-search { margin-left: auto; flex: 0 1 280px; }
+.atoo-search input { width: 100%; min-height: 40px; box-sizing: border-box; padding: 0 .75rem; border: 1px solid var(--atoo-line); border-radius: 10px; font: inherit; }
+.atoo-empty { padding: 2rem 1.25rem; color: var(--atoo-muted); }
+
+.atoo-table-wrap { overflow-x: auto; }
+.atoo-table { width: 100%; min-width: 820px; border-collapse: collapse; font-size: .875rem; margin: 0; }
+.atoo-table th { padding: .75rem; text-align: left; font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--atoo-muted); background: none; }
+.atoo-table td { padding: .625rem .75rem; border-top: 1px solid #EEF0F5; vertical-align: middle; }
+.atoo-table th:first-child, .atoo-table td:first-child { padding-left: 1.25rem; }
+.atoo-table tr:hover td { background: #FAFBFE; }
+.atoo-work { display: flex; align-items: center; gap: .875rem; }
+.atoo-work img, .atoo-work__nophoto { width: 48px; height: 48px; border-radius: 10px; object-fit: cover; background: var(--atoo-soft); flex: none; }
+.atoo-work > span:not(.atoo-pill) { display: flex; flex-direction: column; gap: 2px; }
+.atoo-work a { color: var(--atoo-ink); font-weight: 700; text-decoration: none; }
+.atoo-work a:hover, .atoo-work a:focus { color: var(--atoo-navy); text-decoration: underline; }
+.atoo-work small { color: var(--atoo-muted); font-size: .75rem; }
+.atoo-pill { display: inline-block; margin: 2px 4px 2px 0; padding: .25rem .625rem; border-radius: 999px; font-size: .75rem; font-weight: 600; white-space: nowrap; }
+.atoo-pill--ok { background: var(--atoo-ok-soft); color: var(--atoo-ok); }
+.atoo-pill--off { background: #F1F2F6; color: var(--atoo-muted); }
+.atoo-pill--accent { background: var(--atoo-accent-soft); color: var(--atoo-accent-text); font-weight: 700; }
+
+/* Œuvres, vue « Salle » : le style Culture de l'appli (nuit, papier, or). */
+.atoo-panel--salle { background: #F3ECE0; border-color: #DDD3C4; }
+.atoo-panel--salle .atoo-filters { border-color: #DDD3C4; }
+.atoo-salle { padding: 1.25rem 1.25rem .5rem; }
+.atoo-salle h2 { margin: 0 0 .875rem; font-size: 1.125rem; color: #14110E; }
+.atoo-salle h2 span { font: 400 .8125rem var(--font-family); color: #5E574E; }
+.atoo-salle__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; }
+.atoo-salle__grid--wide { grid-template-columns: minmax(0, 520px); }
+.atoo-art {
+  display: flex; flex-direction: column; overflow: hidden; border-radius: 14px;
+  background: #FBF7F0; border: 1px solid #DDD3C4; color: #14110E; text-decoration: none;
+}
+.atoo-art:hover, .atoo-art:focus { box-shadow: 0 6px 20px rgba(20, 17, 14, .14); color: #14110E; }
+.atoo-art__photo { position: relative; display: block; height: 168px; background: #E8DFD1; }
+.atoo-art__photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.atoo-art__rank {
+  position: absolute; top: 10px; left: 10px; width: 28px; height: 28px; border-radius: 50%;
+  background: #14110E; color: #F3ECE0; display: grid; place-items: center; font-size: .75rem; font-weight: 700;
+}
+.atoo-art__une, .atoo-art__draft { position: absolute; top: 10px; right: 10px; padding: .25rem .5rem; border-radius: 999px; font-size: .6875rem; font-weight: 700; }
+.atoo-art__une { background: #E2B07A; color: #14110E; }
+.atoo-art__draft { background: #14110E; color: #F3ECE0; }
+.atoo-art__body { display: flex; flex-direction: column; gap: 3px; padding: .75rem .875rem; font-size: .75rem; color: #5E574E; }
+.atoo-art__body strong { font: 700 .9375rem var(--atoo-display); color: #14110E; }
+.atoo-art__body small { font-size: .6875rem; }
+
+/* Formulaire d'œuvre : blocs du module (fieldsets) */
+.atoo-form-section {
+  background: #fff; border: 1px solid var(--atoo-line); border-radius: var(--atoo-radius);
+  padding: 1.25rem 1.5rem 1rem; margin: 0 0 1.25rem;
+}
+.atoo-form-section > legend { font: 700 1.0625rem var(--atoo-display); padding: 0; }
+.atoo-form-grid > .fieldset__wrapper { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); column-gap: 1.25rem; }
+.atoo-form-row > .fieldset__wrapper { display: flex; flex-wrap: wrap; align-items: flex-end; column-gap: 1.5rem; }
+.atoo-form-review { background: #FFF8F2; border-color: #F5DCC6; }
+.atoo-form-section .form-item { margin-block: .5rem; }
+.atoo-form-section .form-item__description { color: var(--atoo-muted); }
+
+/* Aperçu « dans l'appli » (colonne de droite) */
+.atoo-apercu { border-radius: 14px; overflow: hidden; background: #F3ECE0; color: #14110E; }
+.atoo-apercu img { display: block; width: 100%; height: 160px; object-fit: cover; }
+.atoo-apercu__nophoto { display: grid; place-items: center; height: 120px; background: #E8DFD1; color: #5E574E; font-size: .8125rem; }
+.atoo-apercu__body { display: flex; flex-direction: column; gap: 3px; padding: .75rem .875rem; font-size: .75rem; color: #5E574E; }
+.atoo-apercu__kicker { font-size: .625rem; font-weight: 700; letter-spacing: .08em; color: #8C4A2F; }
+.atoo-apercu strong { font: 700 1.0625rem var(--atoo-display); color: #14110E; }

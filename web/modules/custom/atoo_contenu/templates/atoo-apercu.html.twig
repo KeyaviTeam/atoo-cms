@@ -1,0 +1,18 @@
+{#
+/**
+ * @file
+ * Aperçu de la fiche d'œuvre telle que l'appli l'affiche (style Culture).
+ *
+ * Les éléments data-atoo-apercu sont recopiés depuis le formulaire par
+ * js/apercu.js pendant la saisie.
+ */
+#}
+<div class="atoo-apercu">
+  {% if photo %}<img src="{{ photo }}" alt="">{% else %}<span class="atoo-apercu__nophoto">{{ 'Photo à ajouter'|t }}</span>{% endif %}
+  <div class="atoo-apercu__body">
+    <span class="atoo-apercu__kicker" data-atoo-apercu="kicker">{{ kicker }}</span>
+    <strong data-atoo-apercu="title">{{ title ?: 'Nom de l’œuvre'|t }}</strong>
+    <span><span data-atoo-apercu="people">{{ people }}</span> · <span data-atoo-apercu="region">{{ region }}</span></span>
+    <small>{{ credit }}</small>
+  </div>
+</div>
