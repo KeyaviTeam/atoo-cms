@@ -193,6 +193,29 @@ l'adresse du CMS.
    pour la version web (`expo start --web`) ; voir `default.services.yml`,
    section `cors.config`.
 
+## Serveur (image Docker)
+
+Sur un serveur, le CMS tourne depuis une image (`Dockerfile`) : le code,
+`config/sync` et les contenus de départ sont dedans, `composer install
+--no-dev` est fait à la construction. Seuls les fichiers téléversés vivent
+dans un volume (`web/sites/default/files`).
+
+- **Jenkinsfile** : la branche `dev` publie `ghcr.io/keyaviteam/atoo-cms:dev`
+  et la déploie sur le VPS (plateforme d'atoo-infra, profil `cms`, voir
+  `atoo-infra/docs/deploiement-dev.md`), puis lance `updatedb` et
+  `config:import`.
+- **Première installation** (base vide), une fois :
+
+```bash
+docker compose exec -u www-data cms vendor/bin/drush site:install minimal \
+    --existing-config --account-name=<admin> --account-mail=<email> -y
+docker compose exec -u www-data cms vendor/bin/drush atoo:import
+```
+
+`atoo:import` crée aussi les listes fermées (aires culturelles, catégories)
+s'il en manque : une installation depuis `config/sync` ne les crée pas, ce
+sont des contenus et non de la configuration.
+
 ## Arborescence
 
 ```text
