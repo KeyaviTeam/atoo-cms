@@ -1,0 +1,7 @@
+atoo_contenu.settings:
+  type: config_object
+  label: 'Réglages Atoo'
+  mapping:
+    places_affiche:
+      type: integer
+      label: "Places du carrousel « À l'affiche »"

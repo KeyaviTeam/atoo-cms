@@ -94,6 +94,10 @@ function atoo_contenu_preprocess_page(array &$variables): void {
       $link(t('Photos et crédits'), Url::fromRoute('entity.media.collection'), $stats->photos(), str_starts_with($routeName, 'entity.media.')),
       $link(t('Villes et peuples'), Url::fromRoute('entity.taxonomy_vocabulary.collection'), NULL, str_starts_with($routeName, 'entity.taxonomy_')),
     ]],
+    // Administrateur seulement (voir routing.yml) : masqué aux éditeurs.
+    ['label' => t('Application'), 'links' => [
+      $link(t("Réglages de l'appli"), Url::fromRoute('atoo_contenu.reglages'), NULL, $routeName === 'atoo_contenu.reglages'),
+    ]],
   ];
   foreach ($sections as $i => $section) {
     $sections[$i]['links'] = array_values(array_filter($section['links'], fn ($l) => $l['url']->access()));
@@ -147,6 +151,10 @@ function atoo_contenu_preprocess_html(array &$variables): void {
  */
 function atoo_contenu_form_node_form_alter(array &$form, FormStateInterface $form_state): void {
   $node = $form_state->getFormObject()->getEntity();
+  if ($node instanceof NodeInterface && $node->bundle() === 'evenement') {
+    $form['#validate'][] = '_atoo_contenu_validate_partenaire';
+    return;
+  }
   if (!$node instanceof NodeInterface || $node->bundle() !== 'oeuvre') {
     return;
   }
@@ -202,6 +210,24 @@ function atoo_contenu_form_node_form_alter(array &$form, FormStateInterface $for
   ];
   if (isset($form['field_photo'])) {
     $form['field_photo']['#group'] = 'atoo_photo';
+  }
+}
+
+/**
+ * Événement : « Partenaire » coché demande les dates de mise en avant.
+ *
+ * Sans dates, l'appli ne mettrait pas l'événement en avant (elle exige une
+ * période en cours) : on le dit à la saisie plutôt que de laisser croire au
+ * partenaire qu'il est à l'affiche. La fin ne peut précéder le début (Drupal
+ * le vérifie déjà pour une plage de dates).
+ */
+function _atoo_contenu_validate_partenaire(array &$form, FormStateInterface $form_state): void {
+  if (empty($form_state->getValue(['field_partenaire', 'value']))) {
+    return;
+  }
+  $range = $form_state->getValue(['field_mise_en_avant', 0]) ?? [];
+  if (empty($range['value']) || empty($range['end_value'])) {
+    $form_state->setErrorByName('field_mise_en_avant', t('Un partenaire a besoin de ses dates de mise en avant (début et fin).'));
   }
 }
 

@@ -1,0 +1,20 @@
+langcode: fr
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_mise_en_avant
+  - node.type.evenement
+  module:
+  - datetime_range
+id: node.evenement.field_mise_en_avant
+field_name: field_mise_en_avant
+entity_type: node
+bundle: evenement
+label: Mise en avant du … au …
+description: "Obligatoire si « Partenaire » est coché. Jours compris. Le lendemain de la fin, l'événement quitte le carrousel tout seul."
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: daterange

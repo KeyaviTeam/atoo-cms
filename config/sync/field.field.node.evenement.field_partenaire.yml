@@ -1,0 +1,23 @@
+uuid: 855cf9d3-2799-4ed9-8838-10b584a70d8a
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_partenaire
+    - node.type.evenement
+id: node.evenement.field_partenaire
+field_name: field_partenaire
+entity_type: node
+bundle: evenement
+label: Partenaire
+description: "Mise en avant payante : l'événement entre dans le carrousel « À l'affiche » pendant les dates ci-dessous, avec l'étiquette « Partenaire ». Il reste aussi à sa place dans la liste."
+required: false
+translatable: false
+default_value:
+  -
+    value: 0
+default_value_callback: ''
+settings:
+  on_label: Oui
+  off_label: Non
+field_type: boolean

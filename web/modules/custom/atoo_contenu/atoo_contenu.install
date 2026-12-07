@@ -27,7 +27,7 @@ function _atoo_contenu_form_order(): array {
     'node.musee' => ['field_code', 'field_quartier', 'field_ville', 'field_presentation', 'field_recherche_carte', 'field_photo'],
     'node.lieu' => ['field_code', 'field_ville', 'field_categorie_lieu', 'field_resume', 'field_photo', 'field_mot_atoo', 'field_galerie_photos'],
     'node.itineraire' => ['field_code', 'field_duree', 'field_longueur', 'field_villes', 'field_etapes'],
-    'node.evenement' => ['field_code', 'field_categorie_evenement', 'field_dates', 'field_lieu_precis', 'field_ville', 'field_prix', 'field_photo', 'field_presentation'],
+    'node.evenement' => ['field_code', 'field_categorie_evenement', 'field_dates', 'field_lieu_precis', 'field_ville', 'field_prix', 'field_photo', 'field_presentation', 'field_partenaire', 'field_mise_en_avant'],
   ];
 }
 
@@ -42,11 +42,11 @@ function _atoo_contenu_widget(string $field): string {
     'field_licence', 'field_motif', 'field_longueur' => 'options_select',
     'field_ville', 'field_villes', 'field_peuple', 'field_etapes' => 'entity_reference_autocomplete',
     'field_presentation', 'field_mot_atoo' => 'string_textarea',
-    'field_cartel_relu', 'field_a_la_une' => 'boolean_checkbox',
+    'field_cartel_relu', 'field_a_la_une', 'field_partenaire' => 'boolean_checkbox',
     'field_salle' => 'options_select',
     'field_ordre' => 'number',
     'field_site_web' => 'link_default',
-    'field_dates' => 'daterange_default',
+    'field_dates', 'field_mise_en_avant' => 'daterange_default',
     default => 'string_textfield',
   };
 }
@@ -98,11 +98,25 @@ function atoo_contenu_update_11001(): string {
  * déjà installé, depuis les mêmes fichiers YAML.
  */
 function atoo_contenu_update_11002(): string {
-  $dir = \Drupal::service('extension.list.module')->getPath('atoo_contenu') . '/config/install';
-  $files = [
+  _atoo_contenu_create_from_yaml([
     'field_storage_config' => ['field.storage.node.field_salle', 'field.storage.node.field_ordre', 'field.storage.node.field_a_la_une'],
     'field_config' => ['field.field.node.oeuvre.field_salle', 'field.field.node.oeuvre.field_ordre', 'field.field.node.oeuvre.field_a_la_une'],
-  ];
+  ]);
+  _atoo_contenu_install_forms();
+  return 'Champs « Place dans la salle », « Ordre dans la salle » et « À la une » ajoutés aux œuvres.';
+}
+
+/**
+ * Crée, sur un site déjà installé, des champs décrits dans config/install.
+ *
+ * Mêmes fichiers YAML que pour un nouveau site : une seule définition. Un
+ * champ qui existe déjà est laissé tel quel (mise à jour rejouable).
+ *
+ * @param array<string, string[]> $files
+ *   Type d'entité de config => noms des fichiers (sans .yml), stockages d'abord.
+ */
+function _atoo_contenu_create_from_yaml(array $files): void {
+  $dir = \Drupal::service('extension.list.module')->getPath('atoo_contenu') . '/config/install';
   foreach ($files as $entity_type => $names) {
     $storage = \Drupal::entityTypeManager()->getStorage($entity_type);
     foreach ($names as $name) {
@@ -112,8 +126,6 @@ function atoo_contenu_update_11002(): string {
       }
     }
   }
-  _atoo_contenu_install_forms();
-  return 'Champs « Place dans la salle », « Ordre dans la salle » et « À la une » ajoutés aux œuvres.';
 }
 
 /**
@@ -266,6 +278,27 @@ function _atoo_contenu_install_view_displays(): void {
 function atoo_contenu_update_11007(): string {
   _atoo_contenu_install_view_displays();
   return 'Page « Voir » des contenus : champs affichés.';
+}
+
+/**
+ * Événements partenaires : mise en avant payante et nombre de places.
+ *
+ * Deux champs sur les événements (« Partenaire » et ses dates) et le réglage
+ * « places du carrousel À l'affiche » (4 par défaut), lu par l'appli sur
+ * /api/atoo/reglages.
+ */
+function atoo_contenu_update_11008(): string {
+  _atoo_contenu_create_from_yaml([
+    'field_storage_config' => ['field.storage.node.field_partenaire', 'field.storage.node.field_mise_en_avant'],
+    'field_config' => ['field.field.node.evenement.field_partenaire', 'field.field.node.evenement.field_mise_en_avant'],
+  ]);
+  $settings = \Drupal::configFactory()->getEditable('atoo_contenu.settings');
+  if ($settings->get('places_affiche') === NULL) {
+    $settings->set('places_affiche', 4)->save();
+  }
+  _atoo_contenu_install_forms();
+  _atoo_contenu_install_view_displays();
+  return "Événements : champs « Partenaire » et « Mise en avant », 4 places À l'affiche (réglable).";
 }
 
 /**

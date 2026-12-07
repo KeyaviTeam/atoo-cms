@@ -29,3 +29,24 @@ atoo_contenu.oeuvres_salle:
     _permission: 'access content overview'
   options:
     _admin_route: TRUE
+
+# Réglages de l'appli (carrousel « À l'affiche »…) : administrateur seulement,
+# une mise en avant payante étant un engagement commercial.
+atoo_contenu.reglages:
+  path: '/admin/atoo/reglages'
+  defaults:
+    _form: '\Drupal\atoo_contenu\Form\AtooReglagesForm'
+    _title: 'Réglages de l’appli'
+  requirements:
+    _permission: 'administer site configuration'
+  options:
+    _admin_route: TRUE
+
+# Lecture publique de ces réglages par l'appli (GET seulement, aucune écriture).
+atoo_contenu.reglages_api:
+  path: '/api/atoo/reglages'
+  defaults:
+    _controller: '\Drupal\atoo_contenu\Controller\AtooReglagesApiController::get'
+  methods: [GET]
+  requirements:
+    _access: 'TRUE'

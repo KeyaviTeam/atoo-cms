@@ -1,0 +1,18 @@
+uuid: 2846d1b0-743e-4f7f-bc39-05a7000c17be
+langcode: fr
+status: true
+dependencies:
+  module:
+    - node
+id: node.field_partenaire
+field_name: field_partenaire
+entity_type: node
+type: boolean
+settings: {  }
+module: core
+locked: false
+cardinality: 1
+translatable: false
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

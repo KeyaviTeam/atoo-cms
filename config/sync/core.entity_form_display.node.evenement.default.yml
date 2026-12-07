@@ -7,6 +7,8 @@ dependencies:
     - field.field.node.evenement.field_code
     - field.field.node.evenement.field_dates
     - field.field.node.evenement.field_lieu_precis
+    - field.field.node.evenement.field_mise_en_avant
+    - field.field.node.evenement.field_partenaire
     - field.field.node.evenement.field_photo
     - field.field.node.evenement.field_presentation
     - field.field.node.evenement.field_prix
@@ -47,6 +49,19 @@ content:
     settings:
       size: 60
       placeholder: ''
+    third_party_settings: {  }
+  field_mise_en_avant:
+    type: daterange_default
+    weight: 9
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_partenaire:
+    type: boolean_checkbox
+    weight: 8
+    region: content
+    settings:
+      display_label: true
     third_party_settings: {  }
   field_photo:
     type: media_library_widget

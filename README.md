@@ -143,7 +143,18 @@ GET /jsonapi/node/evenement
     &filter[debut][condition][operator]=>=
     &filter[debut][condition][value]=2026-12-06T00:00:00
     &sort=field_dates.value
+
+# Réglages publics de l'appli (lecture seule, hors JSON:API)
+GET /api/atoo/reglages        → {"placesAffiche": 4}
 ```
+
+**Événements partenaires.** Cocher « Partenaire » sur un événement et remplir
+« Mise en avant du … au … » (jours compris) le place dans le carrousel
+« À l'affiche » de l'appli pendant cette période, avec l'étiquette
+« Partenaire ». Il reste aussi à sa date dans la liste complète. Le nombre de
+places se règle dans **Application › Réglages de l'appli** (administrateur
+seulement, 4 par défaut, de 1 à 8). Plus de partenaires que de places : l'appli
+en tire au hasard à chaque ouverture.
 
 Seuls les contenus **publiés** sortent pour l'anonyme. L'URL d'une image est
 dans `included[].attributes.uri.url`, en chemin relatif à préfixer par
