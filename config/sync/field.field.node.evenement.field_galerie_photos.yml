@@ -1,0 +1,29 @@
+uuid: c384f01f-9106-4ea9-890d-f3f5c12c101d
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_galerie_photos
+    - media.type.photo
+    - node.type.evenement
+id: node.evenement.field_galerie_photos
+field_name: field_galerie_photos
+entity_type: node
+bundle: evenement
+label: 'Autres photos'
+description: "Scène, public, éditions passées… Chaque photo avec son auteur et sa licence. La galerie n'apparaît qu'à partir de deux photos (principale comprise)."
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      photo: photo
+    sort:
+      field: _none
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

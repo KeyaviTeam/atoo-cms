@@ -27,7 +27,7 @@ function _atoo_contenu_form_order(): array {
     'node.musee' => ['field_code', 'field_quartier', 'field_ville', 'field_presentation', 'field_recherche_carte', 'field_photo'],
     'node.lieu' => ['field_code', 'field_ville', 'field_categorie_lieu', 'field_resume', 'field_photo', 'field_mot_atoo', 'field_galerie_photos'],
     'node.itineraire' => ['field_code', 'field_duree', 'field_longueur', 'field_villes', 'field_etapes'],
-    'node.evenement' => ['field_code', 'field_categorie_evenement', 'field_dates', 'field_lieu_precis', 'field_ville', 'field_prix', 'field_photo', 'field_presentation', 'field_partenaire', 'field_mise_en_avant'],
+    'node.evenement' => ['field_code', 'field_categorie_evenement', 'field_dates', 'field_lieu_precis', 'field_ville', 'field_prix', 'field_photo', 'field_galerie_photos', 'field_presentation', 'field_partenaire', 'field_mise_en_avant'],
   ];
 }
 
@@ -299,6 +299,21 @@ function atoo_contenu_update_11008(): string {
   _atoo_contenu_install_forms();
   _atoo_contenu_install_view_displays();
   return "Événements : champs « Partenaire » et « Mise en avant », 4 places À l'affiche (réglable).";
+}
+
+/**
+ * Événements : plusieurs photos (« Autres photos »), comme les lieux.
+ *
+ * Même stockage que la galerie des lieux (field_galerie_photos) : seul le
+ * champ de l'événement est ajouté.
+ */
+function atoo_contenu_update_11009(): string {
+  _atoo_contenu_create_from_yaml([
+    'field_config' => ['field.field.node.evenement.field_galerie_photos'],
+  ]);
+  _atoo_contenu_install_forms();
+  _atoo_contenu_install_view_displays();
+  return 'Événements : champ « Autres photos » ajouté.';
 }
 
 /**
