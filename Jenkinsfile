@@ -4,7 +4,9 @@
 // Branche dev -> environnement dev : la plateforme d'atoo-infra
 // (/docker/atoo/dev/platform, profil « cms ») récupère l'image et relance le
 // CMS, puis applique les mises à jour (updatedb) et la configuration
-// (config/sync). Les autres branches construisent seulement l'image.
+// (config/sync). Au premier déploiement la base est vide : ces étapes sont
+// sautées jusqu'à l'installation (drush site:install, voir README).
+// Les autres branches construisent seulement l'image.
 //
 // Identifiants Jenkins (mêmes que les autres dépôts) :
 //   ghcr-atoo         utilisateur + jeton GitHub (write:packages)
@@ -72,9 +74,13 @@ pipeline {
                             "cd /docker/atoo/$DEPLOY_ENV/platform \
                              && docker compose pull cms \
                              && docker compose up -d cms \
-                             && docker compose exec -T -u www-data cms vendor/bin/drush updatedb -y \
-                             && docker compose exec -T -u www-data cms vendor/bin/drush config:import -y \
-                             && docker compose exec -T -u www-data cms vendor/bin/drush cache:rebuild"
+                             && if docker compose exec -T -u www-data cms vendor/bin/drush status --field=bootstrap 2>/dev/null | grep -q Successful; then \
+                                  docker compose exec -T -u www-data cms vendor/bin/drush updatedb -y \
+                                  && docker compose exec -T -u www-data cms vendor/bin/drush config:import -y \
+                                  && docker compose exec -T -u www-data cms vendor/bin/drush cache:rebuild; \
+                                else \
+                                  echo 'CMS pas encore installé : lancer drush site:install puis drush atoo:import (voir README).'; \
+                                fi"
                     '''
                 }
             }
