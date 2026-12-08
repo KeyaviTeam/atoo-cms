@@ -9,6 +9,7 @@
  * par Drupal) et les permissions (accordées seulement si elles existent).
  */
 
+use Drupal\atoo_contenu\AtooReglages;
 use Drupal\Component\Serialization\Yaml;
 use Drupal\Core\Entity\Entity\EntityFormDisplay;
 use Drupal\Core\Entity\Entity\EntityViewDisplay;
@@ -330,6 +331,21 @@ function atoo_contenu_update_11010(): string {
   }
   $settings->save();
   return "Réglages : photos des cartes Itinéraires et Événements (à choisir).";
+}
+
+/**
+ * Réglages de l'appli hors config, et lieu à la une de Découvrir.
+ *
+ * Chaque déploiement réimporte la config du dépôt : les choix faits en ligne
+ * (places, photos des cartes) étaient remis à zéro. Ils passent dans le State,
+ * que l'import ne touche pas ; on y recopie les valeurs actuelles pour ne rien
+ * perdre. Le lieu à la une démarre vide : l'appli fait tourner les lieux.
+ */
+function atoo_contenu_update_11011(): string {
+  if (\Drupal::state()->get('atoo_contenu.reglages') === NULL) {
+    AtooReglages::save(AtooReglages::all());
+  }
+  return "Réglages de l'appli conservés entre les déploiements ; « Lieu à la une » ajouté.";
 }
 
 /**
