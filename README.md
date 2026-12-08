@@ -156,6 +156,12 @@ places se règle dans **Application › Réglages de l'appli** (administrateur
 seulement, 4 par défaut, de 1 à 8). Plus de partenaires que de places : l'appli
 en tire au hasard à chaque ouverture.
 
+**Cartes de Découvrir.** Dans la même page, « Photo de la carte Itinéraires »
+et « Photo de la carte Événements » : une photo de la médiathèque. Les cartes
+n'affichent pas de crédit, donc seules les licences Photo Atoo, Autorisation
+écrite, CC0 et Domaine public sont acceptées. Sans photo : le A d'Atoo.
+`GET /api/atoo/reglages` renvoie leur adresse dans `cartes`.
+
 Seuls les contenus **publiés** sortent pour l'anonyme. L'URL d'une image est
 dans `included[].attributes.uri.url`, en chemin relatif à préfixer par
 l'adresse du CMS.
