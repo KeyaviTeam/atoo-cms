@@ -162,6 +162,16 @@ n'affichent pas de crédit, donc seules les licences Photo Atoo, Autorisation
 écrite, CC0 et Domaine public sont acceptées. Sans photo : le A d'Atoo.
 `GET /api/atoo/reglages` renvoie leur adresse dans `cartes`.
 
+**Lieu à la une de Découvrir.** Toujours dans la même page : un lieu publié avec
+photo, choisi dans une liste. L'API renvoie son code (`field_code`) dans
+`lieuALaUne`. Aucun choix, ou lieu dépublié ou sans photo : `null`, et l'appli
+change de lieu chaque lundi parmi ceux qui ont une photo.
+
+**Ces réglages survivent aux déploiements.** Ils sont rangés dans le State de
+Drupal (`atoo_contenu.reglages`), pas dans la config : Jenkins réimporte la
+config du dépôt à chaque déploiement, ce qui effaçait les choix faits en ligne.
+`atoo_contenu.settings` ne donne plus que les valeurs de départ.
+
 Seuls les contenus **publiés** sortent pour l'anonyme. L'URL d'une image est
 dans `included[].attributes.uri.url`, en chemin relatif à préfixer par
 l'adresse du CMS.

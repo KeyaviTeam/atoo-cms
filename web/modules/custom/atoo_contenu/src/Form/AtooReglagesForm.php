@@ -5,19 +5,26 @@ declare(strict_types=1);
 namespace Drupal\atoo_contenu\Form;
 
 use Drupal\atoo_contenu\AtooCartes;
-use Drupal\Core\Form\ConfigFormBase;
+use Drupal\atoo_contenu\AtooLieuALaUne;
+use Drupal\atoo_contenu\AtooReglages;
+use Drupal\Core\Form\FormBase;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\media\Entity\Media;
 use Drupal\media\MediaInterface;
+use Drupal\node\Entity\Node;
 
 /**
  * Réglages de l'appli modifiables sans nouvelle version de l'appli.
  *
+ * - le lieu « À la une » de Découvrir ;
  * - le nombre de places du carrousel « À l'affiche » des Événements ;
  * - la photo des cartes « Itinéraires » et « Événements » de Découvrir.
  * L'appli les lit sur /api/atoo/reglages.
+ *
+ * Enregistrés dans le State (AtooReglages), pas dans la config : un
+ * déploiement réimporte la config du dépôt et effacerait ces choix.
  */
-final class AtooReglagesForm extends ConfigFormBase {
+final class AtooReglagesForm extends FormBase {
 
   /** Libellés des licences acceptées sur les cartes, pour la liste. */
   private const LICENCES = [
@@ -35,12 +42,21 @@ final class AtooReglagesForm extends ConfigFormBase {
     return 'atoo_contenu_reglages';
   }
 
-  protected function getEditableConfigNames(): array {
-    return ['atoo_contenu.settings'];
-  }
-
   public function buildForm(array $form, FormStateInterface $form_state): array {
-    $config = $this->config('atoo_contenu.settings');
+    $reglages = AtooReglages::all();
+
+    // Lieu à la une : une liste des lieux publiés avec photo, rien à taper.
+    $lieux = AtooLieuALaUne::options();
+    $lieu = $reglages['lieu_a_la_une'];
+    $form['lieu_a_la_une'] = [
+      '#type' => 'select',
+      '#title' => $this->t('Lieu à la une de Découvrir'),
+      '#description' => $this->t("La grande affiche en haut de Découvrir. Seuls les lieux publiés avec une photo sont proposés. Aucun choix : l'appli change de lieu chaque lundi, parmi ceux qui ont une photo."),
+      '#options' => $lieux,
+      '#empty_option' => $this->t('Aucun (un lieu différent chaque semaine)'),
+      '#default_value' => $lieu && isset($lieux[$lieu]) ? $lieu : '',
+    ];
+
     $form['places_affiche'] = [
       '#type' => 'number',
       '#title' => $this->t("Places du carrousel « À l'affiche »"),
@@ -49,7 +65,7 @@ final class AtooReglagesForm extends ConfigFormBase {
       '#max' => self::PLACES_MAX,
       '#step' => 1,
       '#required' => TRUE,
-      '#default_value' => $config->get('places_affiche') ?? 4,
+      '#default_value' => $reglages['places_affiche'] ?? 4,
     ];
 
     $form['cartes'] = [
@@ -62,7 +78,7 @@ final class AtooReglagesForm extends ConfigFormBase {
     // autorisées sont proposées.
     $options = AtooCartes::options(self::LICENCES);
     foreach (AtooCartes::CARTES as $key => $label) {
-      $id = $config->get($key);
+      $id = $reglages[$key];
       $form['cartes'][$key] = [
         '#type' => 'select',
         '#title' => $this->t('Photo de la carte @carte', ['@carte' => $label]),
@@ -71,7 +87,14 @@ final class AtooReglagesForm extends ConfigFormBase {
         '#default_value' => $id && isset($options[$id]) ? $id : '',
       ];
     }
-    return parent::buildForm($form, $form_state);
+
+    $form['actions'] = ['#type' => 'actions'];
+    $form['actions']['submit'] = [
+      '#type' => 'submit',
+      '#value' => $this->t('Enregistrer'),
+      '#button_type' => 'primary',
+    ];
+    return $form;
   }
 
   public function validateForm(array &$form, FormStateInterface $form_state): void {
@@ -91,18 +114,22 @@ final class AtooReglagesForm extends ConfigFormBase {
         $form_state->setErrorByName($key, $this->t("Carte @carte : cette photo demande de citer son auteur (licence CC BY ou CC BY-SA), ce que la carte ne fait pas. Choisissez une photo Atoo, avec autorisation écrite, CC0 ou du domaine public.", ['@carte' => $label]));
       }
     }
-    parent::validateForm($form, $form_state);
+    // Même chose pour le lieu : la liste ne propose que des lieux valables, mais
+    // une requête peut être forgée, et le lieu a pu changer entre-temps.
+    $lieu = $form_state->getValue('lieu_a_la_une');
+    if ($lieu && !AtooLieuALaUne::ok(Node::load($lieu))) {
+      $form_state->setErrorByName('lieu_a_la_une', $this->t('Ce lieu ne peut pas être à la une : il doit être publié et avoir une photo.'));
+    }
   }
 
   public function submitForm(array &$form, FormStateInterface $form_state): void {
-    $config = $this->config('atoo_contenu.settings')
-      ->set('places_affiche', (int) $form_state->getValue('places_affiche'));
-    foreach (array_keys(AtooCartes::CARTES) as $key) {
+    $values = ['places_affiche' => (int) $form_state->getValue('places_affiche')];
+    foreach ([...array_keys(AtooCartes::CARTES), 'lieu_a_la_une'] as $key) {
       $id = $form_state->getValue($key);
-      $config->set($key, $id ? (int) $id : NULL);
+      $values[$key] = $id ? (int) $id : NULL;
     }
-    $config->save();
-    parent::submitForm($form, $form_state);
+    AtooReglages::save($values);
+    $this->messenger()->addStatus($this->t('Réglages enregistrés. L’appli les prend à sa prochaine ouverture.'));
   }
 
 }
