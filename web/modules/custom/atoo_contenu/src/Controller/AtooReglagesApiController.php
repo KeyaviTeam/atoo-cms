@@ -49,12 +49,20 @@ final class AtooReglagesApiController extends ControllerBase {
       $cache->addCacheableDependency($lieu);
     }
 
+    // Campagne : la réponse suit aussi la ville ou l'événement visé (renommé,
+    // dépublié…). Un événement qui se termine ne change rien en base : une heure
+    // de cache au plus, et l'appli revérifie de son côté.
+    $campagne = AtooCampagne::forApp();
+    $cache->addCacheTags(['taxonomy_term_list:ville', 'node_list:evenement']);
+    if ($campagne) {
+      $cache->mergeCacheMaxAge(3600);
+    }
     $response = new CacheableJsonResponse([
       'placesAffiche' => $reglages['places_affiche'] ?? 4,
       'cartes' => $cartes,
       'lieuALaUne' => AtooLieuALaUne::code($lieu),
       // Campagne de l'accueil, ou null (coupée, sans titre). Dates vérifiées par l'appli.
-      'campagne' => AtooCampagne::forApp(),
+      'campagne' => $campagne,
     ]);
     $response->addCacheableDependency($cache);
     return $response;
