@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\atoo_contenu\Controller;
 
+use Drupal\atoo_contenu\AtooCampagne;
 use Drupal\atoo_contenu\AtooCartes;
 use Drupal\atoo_contenu\AtooLieuALaUne;
 use Drupal\atoo_contenu\AtooReglages;
@@ -52,6 +53,8 @@ final class AtooReglagesApiController extends ControllerBase {
       'placesAffiche' => $reglages['places_affiche'] ?? 4,
       'cartes' => $cartes,
       'lieuALaUne' => AtooLieuALaUne::code($lieu),
+      // Campagne de l'accueil, ou null (coupée, sans titre). Dates vérifiées par l'appli.
+      'campagne' => AtooCampagne::forApp(),
     ]);
     $response->addCacheableDependency($cache);
     return $response;
