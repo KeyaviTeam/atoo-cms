@@ -157,6 +157,27 @@ final class AtooReglagesForm extends FormBase {
       '#options' => AtooCampagne::DESTINATIONS,
       '#default_value' => $campagne['destination'],
     ];
+    // Listes plutôt que saisie : rien à taper, et seules des cibles valables.
+    $villes = AtooCampagne::villes();
+    $form['campagne']['ville'] = [
+      '#type' => 'select',
+      '#title' => $this->t('Ville'),
+      '#description' => $this->t('Pour « Une ville » : la recherche de l’appli s’ouvre sur ses hôtels et résidences.'),
+      '#options' => $villes,
+      '#empty_option' => $this->t('Choisir une ville'),
+      '#default_value' => $campagne['ville'] && isset($villes[$campagne['ville']]) ? $campagne['ville'] : '',
+      '#states' => ['visible' => [':input[name="campagne[destination]"]' => ['value' => 'ville']]],
+    ];
+    $evenements = AtooCampagne::evenements();
+    $form['campagne']['evenement'] = [
+      '#type' => 'select',
+      '#title' => $this->t('Événement'),
+      '#description' => $this->t('Pour « Un événement » : sa fiche s’ouvre. Seuls les événements publiés et pas encore terminés sont proposés ; une fois passé, la carte ouvre la liste des événements.'),
+      '#options' => $evenements,
+      '#empty_option' => $this->t('Choisir un événement'),
+      '#default_value' => $campagne['evenement'] && isset($evenements[$campagne['evenement']]) ? $campagne['evenement'] : '',
+      '#states' => ['visible' => [':input[name="campagne[destination]"]' => ['value' => 'evenement']]],
+    ];
 
     $form['actions'] = ['#type' => 'actions'];
     $form['actions']['submit'] = [
@@ -205,6 +226,12 @@ final class AtooReglagesForm extends FormBase {
     if (!empty($c['du']) && !empty($c['au']) && $c['du'] > $c['au']) {
       $form_state->setErrorByName('campagne][au', $this->t('La fin ne peut pas précéder le début.'));
     }
+    if (($c['destination'] ?? '') === 'ville' && !isset(AtooCampagne::villes()[$c['ville'] ?? ''])) {
+      $form_state->setErrorByName('campagne][ville', $this->t('Choisissez la ville à ouvrir.'));
+    }
+    if (($c['destination'] ?? '') === 'evenement' && !AtooCampagne::evenementOk(!empty($c['evenement']) ? Node::load($c['evenement']) : NULL)) {
+      $form_state->setErrorByName('campagne][evenement', $this->t('Choisissez un événement publié et pas encore terminé.'));
+    }
     if (!empty($c['active']) && trim((string) ($c['titre'] ?? '')) === '') {
       $form_state->setErrorByName('campagne][titre', $this->t('Un titre est nécessaire pour afficher la campagne.'));
     }
@@ -235,6 +262,8 @@ final class AtooReglagesForm extends FormBase {
       'titre' => trim((string) ($c['titre'] ?? '')),
       'texte' => trim((string) ($c['texte'] ?? '')),
       'destination' => (string) $c['destination'],
+      'ville' => ($c['destination'] === 'ville' && !empty($c['ville'])) ? (int) $c['ville'] : NULL,
+      'evenement' => ($c['destination'] === 'evenement' && !empty($c['evenement'])) ? (int) $c['evenement'] : NULL,
     ]);
     $this->messenger()->addStatus($this->t('Réglages enregistrés. L’appli les prend à sa prochaine ouverture.'));
   }
