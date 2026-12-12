@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\atoo_contenu\Form;
 
+use Drupal\atoo_contenu\AtooCampagne;
 use Drupal\atoo_contenu\AtooCartes;
 use Drupal\atoo_contenu\AtooLieuALaUne;
 use Drupal\atoo_contenu\AtooReglages;
@@ -18,7 +19,8 @@ use Drupal\node\Entity\Node;
  *
  * - le lieu « À la une » de Découvrir ;
  * - le nombre de places du carrousel « À l'affiche » des Événements ;
- * - la photo des cartes « Itinéraires » et « Événements » de Découvrir.
+ * - la photo des cartes « Itinéraires » et « Événements » de Découvrir ;
+ * - la campagne de l'accueil (ex. les fêtes), qui ne dépend d'aucun hôtel.
  * L'appli les lit sur /api/atoo/reglages.
  *
  * Enregistrés dans le State (AtooReglages), pas dans la config : un
@@ -88,6 +90,74 @@ final class AtooReglagesForm extends FormBase {
       ];
     }
 
+    // Campagne de l'accueil : une carte sous la recherche.
+    $campagne = AtooCampagne::all();
+    $form['campagne'] = [
+      '#type' => 'details',
+      '#title' => $this->t("Campagne de l'accueil"),
+      '#open' => TRUE,
+      '#tree' => TRUE,
+      '#description' => $this->t("Une carte sous la recherche de l'accueil, pour un moment de l'année (ex. les fêtes). Textes affichés tels quels, sans mise en forme."),
+    ];
+    $form['campagne']['active'] = [
+      '#type' => 'checkbox',
+      '#title' => $this->t('Afficher la campagne'),
+      '#default_value' => !empty($campagne['active']),
+    ];
+    $form['campagne']['du'] = [
+      '#type' => 'date',
+      '#title' => $this->t('À partir du'),
+      '#description' => $this->t('Facultatif. Vide : dès maintenant.'),
+      '#default_value' => $campagne['du'] ?? '',
+    ];
+    $form['campagne']['au'] = [
+      '#type' => 'date',
+      '#title' => $this->t("Jusqu'au"),
+      '#description' => $this->t('Facultatif, jour compris. Vide : sans fin.'),
+      '#default_value' => $campagne['au'] ?? '',
+    ];
+    $form['campagne']['ambiance'] = [
+      '#type' => 'select',
+      '#title' => $this->t('Ambiance'),
+      '#options' => AtooCampagne::AMBIANCES,
+      '#default_value' => $campagne['ambiance'],
+    ];
+    $form['campagne']['marque'] = [
+      '#type' => 'textfield',
+      '#title' => $this->t('Grand chiffre ou mot'),
+      '#description' => $this->t("Facultatif, @max caractères au plus. Vide : celui de l'ambiance.", ['@max' => AtooCampagne::MAX['marque']]),
+      '#maxlength' => AtooCampagne::MAX['marque'],
+      '#size' => 10,
+      '#default_value' => $campagne['marque'],
+    ];
+    $form['campagne']['etiquette'] = [
+      '#type' => 'textfield',
+      '#title' => $this->t('Pastille'),
+      '#description' => $this->t('Facultatif, ex. « Les fêtes ».'),
+      '#maxlength' => AtooCampagne::MAX['etiquette'],
+      '#default_value' => $campagne['etiquette'],
+    ];
+    $form['campagne']['titre'] = [
+      '#type' => 'textfield',
+      '#title' => $this->t('Titre'),
+      '#description' => $this->t('Obligatoire pour afficher la campagne, ex. « Noël en famille ».'),
+      '#maxlength' => AtooCampagne::MAX['titre'],
+      '#default_value' => $campagne['titre'],
+    ];
+    $form['campagne']['texte'] = [
+      '#type' => 'textfield',
+      '#title' => $this->t('Texte'),
+      '#description' => $this->t('Facultatif, une ligne.'),
+      '#maxlength' => AtooCampagne::MAX['texte'],
+      '#default_value' => $campagne['texte'],
+    ];
+    $form['campagne']['destination'] = [
+      '#type' => 'select',
+      '#title' => $this->t("Écran ouvert d'un toucher"),
+      '#options' => AtooCampagne::DESTINATIONS,
+      '#default_value' => $campagne['destination'],
+    ];
+
     $form['actions'] = ['#type' => 'actions'];
     $form['actions']['submit'] = [
       '#type' => 'submit',
@@ -114,6 +184,31 @@ final class AtooReglagesForm extends FormBase {
         $form_state->setErrorByName($key, $this->t("Carte @carte : cette photo demande de citer son auteur (licence CC BY ou CC BY-SA), ce que la carte ne fait pas. Choisissez une photo Atoo, avec autorisation écrite, CC0 ou du domaine public.", ['@carte' => $label]));
       }
     }
+    // Campagne : mêmes bornes que les champs, revérifiées côté serveur.
+    $c = $form_state->getValue('campagne') ?? [];
+    foreach (AtooCampagne::MAX as $key => $max) {
+      if (mb_strlen(trim((string) ($c[$key] ?? ''))) > $max) {
+        $form_state->setErrorByName("campagne][$key", $this->t('@max caractères au plus.', ['@max' => $max]));
+      }
+    }
+    if (!isset(AtooCampagne::AMBIANCES[$c['ambiance'] ?? ''])) {
+      $form_state->setErrorByName('campagne][ambiance', $this->t('Ambiance inconnue.'));
+    }
+    if (!isset(AtooCampagne::DESTINATIONS[$c['destination'] ?? ''])) {
+      $form_state->setErrorByName('campagne][destination', $this->t('Écran inconnu.'));
+    }
+    foreach (['du', 'au'] as $key) {
+      if (!empty($c[$key]) && !preg_match('/^\d{4}-\d{2}-\d{2}$/', (string) $c[$key])) {
+        $form_state->setErrorByName("campagne][$key", $this->t('Date invalide.'));
+      }
+    }
+    if (!empty($c['du']) && !empty($c['au']) && $c['du'] > $c['au']) {
+      $form_state->setErrorByName('campagne][au', $this->t('La fin ne peut pas précéder le début.'));
+    }
+    if (!empty($c['active']) && trim((string) ($c['titre'] ?? '')) === '') {
+      $form_state->setErrorByName('campagne][titre', $this->t('Un titre est nécessaire pour afficher la campagne.'));
+    }
+
     // Même chose pour le lieu : la liste ne propose que des lieux valables, mais
     // une requête peut être forgée, et le lieu a pu changer entre-temps.
     $lieu = $form_state->getValue('lieu_a_la_une');
@@ -129,6 +224,18 @@ final class AtooReglagesForm extends FormBase {
       $values[$key] = $id ? (int) $id : NULL;
     }
     AtooReglages::save($values);
+    $c = $form_state->getValue('campagne') ?? [];
+    AtooCampagne::save([
+      'active' => !empty($c['active']),
+      'du' => ($c['du'] ?? '') ?: NULL,
+      'au' => ($c['au'] ?? '') ?: NULL,
+      'ambiance' => (string) $c['ambiance'],
+      'marque' => trim((string) ($c['marque'] ?? '')),
+      'etiquette' => trim((string) ($c['etiquette'] ?? '')),
+      'titre' => trim((string) ($c['titre'] ?? '')),
+      'texte' => trim((string) ($c['texte'] ?? '')),
+      'destination' => (string) $c['destination'],
+    ]);
     $this->messenger()->addStatus($this->t('Réglages enregistrés. L’appli les prend à sa prochaine ouverture.'));
   }
 
