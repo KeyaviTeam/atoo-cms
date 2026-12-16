@@ -22,7 +22,7 @@ use Symfony\Component\HttpFoundation\Request;
 final class AtooAdminController extends ControllerBase {
 
   /** Ordre des places, comme dans la salle de l'appli. */
-  private const SALLES = ['masque' => 'Masque', 'figure' => 'Figure', 'intermede' => 'Intermède'];
+  private const SALLES = ['masque' => 'Masque', 'figure' => 'Figure', 'pagne' => 'Pagne', 'bijou' => 'Bijou', 'intermede' => 'Intermède'];
 
   /** Libellés des licences (valeurs machine du média Photo). */
   private const LICENCES = [
@@ -216,13 +216,13 @@ final class AtooAdminController extends ControllerBase {
     return $author !== '' ? "© $author · $licence" : '';
   }
 
-  /** Cartes de la salle : masques, figures, puis l'intermède. */
+  /** Cartes de la salle : masques, figures, pagnes, bijoux, puis l'intermède. */
   private function groupBySalle(array $rows): array {
     $groups = [];
     foreach (self::SALLES as $key => $label) {
       $items = array_values(array_filter($rows, fn ($row) => $row['salle'] === $key));
       if ($items) {
-        $groups[] = ['key' => $key, 'label' => $key === 'intermede' ? $label : $label . 's', 'items' => $items];
+        $groups[] = ['key' => $key, 'label' => match ($key) { 'intermede' => $label, 'bijou' => 'Bijoux', default => $label . 's' }, 'items' => $items];
       }
     }
     return $groups;

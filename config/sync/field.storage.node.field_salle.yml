@@ -18,6 +18,12 @@ settings:
       value: figure
       label: Figure
     -
+      value: pagne
+      label: Pagne
+    -
+      value: bijou
+      label: Bijou
+    -
       value: intermede
       label: Intermède
   allowed_values_function: ''
