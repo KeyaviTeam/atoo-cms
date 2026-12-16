@@ -349,6 +349,25 @@ function atoo_contenu_update_11011(): string {
 }
 
 /**
+ * Deux places de plus pour les œuvres : « Pagne » et « Bijou ».
+ *
+ * Une appli qui ne les connaît pas encore écarte ces œuvres (cmsMappers.ts) :
+ * rien ne s'affiche au mauvais endroit en attendant sa mise à jour.
+ */
+function atoo_contenu_update_11012(): string {
+  $storage = FieldStorageConfig::loadByName('node', 'field_salle');
+  if (!$storage) {
+    return 'Champ « Place dans la salle » absent : rien à faire.';
+  }
+  $values = $storage->getSetting('allowed_values');
+  // L'intermède reste en dernier, comme dans config/install.
+  $last = array_intersect_key($values, ['intermede' => TRUE]);
+  $next = array_diff_key($values, $last) + ['pagne' => 'Pagne', 'bijou' => 'Bijou'] + $last;
+  $storage->setSetting('allowed_values', $next)->save();
+  return 'Places « Pagne » et « Bijou » ajoutées aux œuvres.';
+}
+
+/**
  * Listes fermées : l'appli filtre sur ces noms exacts.
  */
 function _atoo_contenu_install_terms(): void {
