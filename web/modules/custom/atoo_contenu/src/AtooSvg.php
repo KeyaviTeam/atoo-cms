@@ -49,6 +49,11 @@ final class AtooSvg {
     if ($raw === '' || strlen($raw) > self::MAX_BYTES) {
       return self::error('Fichier vide ou trop lourd (60 Ko au plus).');
     }
+    // UTF-8 seulement (sans octet nul) : en UTF-16, la recherche ci-dessous ne
+    // verrait pas un DOCTYPE que libxml lirait quand même.
+    if (str_contains($raw, "\0") || !mb_check_encoding($raw, 'UTF-8')) {
+      return self::error('Le fichier doit être en UTF-8 : exportez-le en « SVG simple ».');
+    }
     // Pas de DOCTYPE ni d'entité : c'est par là que passent les attaques XML.
     if (preg_match('/<!DOCTYPE|<!ENTITY/i', $raw)) {
       return self::error('Le fichier contient un DOCTYPE ou des entités : exportez-le en « SVG simple ».');
@@ -116,14 +121,10 @@ final class AtooSvg {
     if (strlen($value) > 20000 || preg_match('/[<>"\\\\]|&|javascript|data:|expression/i', $value)) {
       return FALSE;
     }
-    if (preg_match_all('/url\(([^)]*)\)/i', $value, $m)) {
-      foreach ($m[1] as $target) {
-        if (!preg_match('/^\s*#[A-Za-z][\w.-]*\s*$/', $target)) {
-          return FALSE;
-        }
-      }
-    }
-    return TRUE;
+    // Chaque « url( » doit être fermée et viser un identifiant du fichier :
+    // une url( laissée ouverte vaut jusqu'à la fin de la valeur en CSS.
+    $sansUrl = preg_replace('/url\(\s*#[A-Za-z][\w.-]*\s*\)/i', '', $value);
+    return stripos($sansUrl, 'url(') === FALSE;
   }
 
   /** Copie l'élément (et ses enfants éléments) dans l'espace de noms SVG. */
