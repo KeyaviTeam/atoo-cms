@@ -46,6 +46,7 @@ function atoo_contenu_theme(): array {
     'atoo_nav' => ['variables' => ['sections' => [], 'user_name' => '', 'drupal_url' => NULL]],
     'atoo_dashboard' => ['variables' => ['todo' => []]],
     'atoo_oeuvres' => ['variables' => ['mode' => 'liste', 'rows' => [], 'groups' => [], 'tabs' => [], 'q' => '', 'salle' => '', 'total' => 0, 'urls' => [], 'todo' => []]],
+    'atoo_campagnes' => ['variables' => ['rows' => [], 'add' => '']],
     'atoo_apercu' => ['variables' => ['photo' => NULL, 'title' => '', 'people' => '', 'region' => '', 'credit' => '', 'kicker' => '']],
   ];
 }
@@ -96,6 +97,7 @@ function atoo_contenu_preprocess_page(array &$variables): void {
     ]],
     // Administrateur seulement (voir routing.yml) : masqué aux éditeurs.
     ['label' => t('Application'), 'links' => [
+      $link(t("Campagnes de l'accueil"), Url::fromRoute('atoo_contenu.campagnes'), NULL, str_starts_with($routeName, 'atoo_contenu.campagne')),
       $link(t("Réglages de l'appli"), Url::fromRoute('atoo_contenu.reglages'), NULL, $routeName === 'atoo_contenu.reglages'),
     ]],
   ];

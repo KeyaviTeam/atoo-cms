@@ -10,6 +10,8 @@ use Drupal\atoo_contenu\AtooLieuALaUne;
 use Drupal\atoo_contenu\AtooReglages;
 use Drupal\Core\Cache\CacheableJsonResponse;
 use Drupal\Core\Cache\CacheableMetadata;
+use Drupal\Core\Cache\CacheableResponse;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Drupal\Core\Controller\ControllerBase;
 use Drupal\media\Entity\Media;
 use Drupal\node\Entity\Node;
@@ -52,19 +54,44 @@ final class AtooReglagesApiController extends ControllerBase {
     // Campagne : la réponse suit aussi la ville ou l'événement visé (renommé,
     // dépublié…). Un événement qui se termine ne change rien en base : une heure
     // de cache au plus, et l'appli revérifie de son côté.
-    $campagne = AtooCampagne::forApp();
+    $campagnes = AtooCampagne::forApp();
     $cache->addCacheTags(['taxonomy_term_list:ville', 'node_list:evenement']);
-    if ($campagne) {
+    if ($campagnes) {
       $cache->mergeCacheMaxAge(3600);
     }
     $response = new CacheableJsonResponse([
       'placesAffiche' => $reglages['places_affiche'] ?? 4,
       'cartes' => $cartes,
       'lieuALaUne' => AtooLieuALaUne::code($lieu),
-      // Campagne de l'accueil, ou null (coupée, sans titre). Dates vérifiées par l'appli.
-      'campagne' => $campagne,
+      // Campagnes de l'accueil affichées et pas encore terminées, des plus
+      // proches aux plus lointaines. L'appli montre celle dont les dates
+      // couvrent le jour (vérifiées de son côté : la réponse est en cache).
+      'campagnes' => $campagnes,
     ]);
     $response->addCacheableDependency($cache);
+    return $response;
+  }
+
+
+  /**
+   * Décor d'une campagne : SVG nettoyé (AtooSvg). L'adresse change avec le
+   * dessin (empreinte) : l'appli garde sa copie tant qu'elle ne change pas.
+   *
+   * Servi comme une image : type fixe, pas de devinette du navigateur, et une
+   * politique de sécurité qui interdit tout script si quelqu'un l'ouvre.
+   */
+  public function decor(string $id, string $fichier): CacheableResponse {
+    $c = AtooCampagne::idOk($id) ? AtooCampagne::get($id) : NULL;
+    $svg = $c ? AtooCampagne::decorSvg($c) : NULL;
+    if (!$svg || $fichier !== AtooCampagne::hash($svg) . '.svg') {
+      throw new NotFoundHttpException();
+    }
+    $response = new CacheableResponse($svg, 200, [
+      'Content-Type' => 'image/svg+xml; charset=utf-8',
+      'X-Content-Type-Options' => 'nosniff',
+      'Content-Security-Policy' => "default-src 'none'; sandbox",
+    ]);
+    $response->addCacheableDependency((new CacheableMetadata())->addCacheTags([AtooReglages::CACHE_TAG]));
     return $response;
   }
 

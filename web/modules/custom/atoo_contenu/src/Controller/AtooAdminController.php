@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\atoo_contenu\Controller;
 
+use Drupal\atoo_contenu\AtooCampagne;
 use Drupal\atoo_contenu\AtooStats;
 use Drupal\Core\Controller\ControllerBase;
 use Drupal\Core\Url;
@@ -93,6 +94,49 @@ final class AtooAdminController extends ControllerBase {
         'url' => $content('evenement'),
         'alert' => FALSE,
       ],
+    ];
+  }
+
+  /**
+   * Campagnes de l'accueil : nom, dates, état, de quoi modifier ou supprimer.
+   */
+  public function campagnes(): array {
+    $etats = [
+      'en_cours' => $this->t('En cours'),
+      'programmee' => $this->t('Programmée'),
+      'terminee' => $this->t('Terminée'),
+      'brouillon' => $this->t('Brouillon'),
+    ];
+    $date = fn (?string $d) => $d ? \Drupal::service('date.formatter')->format(strtotime($d . 'T12:00:00Z'), 'custom', 'j F Y', 'UTC') : NULL;
+    $rows = [];
+    foreach (AtooCampagne::list() as $id => $c) {
+      $du = $date($c['du']);
+      $au = $date($c['au']);
+      $couleurs = AtooCampagne::couleurs($c);
+      $etat = AtooCampagne::etat($c);
+      $rows[] = [
+        'nom' => $c['nom'] ?: (AtooCampagne::MODELES[$c['modele']][0] ?? $this->t('Campagne')),
+        'titre' => $c['titre'],
+        'periode' => match (TRUE) {
+          $du && $au => $this->t('du @du au @au', ['@du' => $du, '@au' => $au]),
+          (bool) $du => $this->t('à partir du @du', ['@du' => $du]),
+          (bool) $au => $this->t('jusqu’au @au', ['@au' => $au]),
+          default => $this->t('Dates à saisir'),
+        },
+        'etat' => $etat,
+        'etat_label' => $etats[$etat],
+        'haut' => $couleurs['haut'],
+        'bas' => $couleurs['bas'],
+        'edit' => Url::fromRoute('atoo_contenu.campagne', ['id' => $id])->toString(),
+        'delete' => Url::fromRoute('atoo_contenu.campagne_supprimer', ['id' => $id])->toString(),
+      ];
+    }
+    return [
+      '#theme' => 'atoo_campagnes',
+      '#rows' => $rows,
+      '#add' => Url::fromRoute('atoo_contenu.campagne', ['id' => 'nouvelle'])->toString(),
+      '#attached' => ['library' => ['atoo_contenu/campagnes']],
+      '#cache' => ['tags' => [\Drupal\atoo_contenu\AtooReglages::CACHE_TAG], 'max-age' => 3600],
     ];
   }
 

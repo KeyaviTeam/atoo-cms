@@ -1,0 +1,46 @@
+{#
+/**
+ * @file
+ * Campagnes de l'accueil : la liste, des plus proches aux plus lointaines.
+ *
+ * Variables : rows (nom, periode, etat, etat_label, haut, bas, edit, delete), add.
+ * Couleurs déjà vérifiées (« #RRGGBB ») ; textes échappés par Twig.
+ */
+#}
+<div class="atoo-toolbar">
+  <p class="atoo-lead">{{ 'Une seule à l’écran à la fois : celle dont les dates couvrent le jour. Les brouillons ne sont pas envoyés à l’appli.'|t }}</p>
+  <a class="atoo-add" href="{{ add }}">{{ 'Ajouter une campagne'|t }}</a>
+</div>
+<div class="atoo-panel">
+  {% if rows %}
+    <div class="atoo-table-wrap">
+      <table class="atoo-table">
+        <thead>
+          <tr>
+            <th>{{ 'Campagne'|t }}</th>
+            <th>{{ 'Dates'|t }}</th>
+            <th>{{ 'État'|t }}</th>
+            <th><span class="visually-hidden">{{ 'Actions'|t }}</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in rows %}
+            <tr>
+              <td>
+                <div class="atoo-work">
+                  <span class="atoo-campagne-swatch" style="background: linear-gradient(160deg, {{ row.haut }}, {{ row.bas }});" aria-hidden="true"></span>
+                  <span><a href="{{ row.edit }}">{{ row.nom }}</a><small>{{ row.titre }}</small></span>
+                </div>
+              </td>
+              <td>{{ row.periode }}</td>
+              <td><span class="atoo-pill atoo-pill--{{ row.etat }}">{{ row.etat_label }}</span></td>
+              <td class="atoo-campagne-actions"><a href="{{ row.edit }}">{{ 'Modifier'|t }}</a> <a href="{{ row.delete }}">{{ 'Supprimer'|t }}</a></td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p class="atoo-empty">{{ 'Aucune campagne.'|t }}</p>
+  {% endif %}
+</div>
