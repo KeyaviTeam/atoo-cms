@@ -258,20 +258,93 @@ final class AtooCampagne {
       $destination = $evenement ? 'evenement' : 'evenements';
     }
     $couleurs = self::couleurs($c);
+    // Format HomeCampaign v1 (atoo-contracts/openapi/cms.yaml) : champs
+    // regroupés par sujet. Un champ nouveau entre dans son groupe ; renommer ou
+    // retirer demande une v2 (campagnesVersion).
     return [
       'id' => $id,
-      'modele' => $c['modele'],
-      'marque' => trim((string) $c['marque']) ?: NULL,
-      'etiquette' => trim((string) $c['etiquette']) ?: NULL,
-      'titre' => trim((string) $c['titre']),
-      'texte' => trim((string) $c['texte']) ?: NULL,
-      'destination' => $destination,
-      'ville' => $ville,
-      'evenement' => $evenement,
-      'du' => $c['du'] ?: NULL,
-      'au' => $c['au'] ?: NULL,
-      'couleurs' => $couleurs + ['encrePastille' => self::encreSur($couleurs['pastille'])],
-      'decor' => self::decorPath($id, $c),
+      'kind' => $c['modele'],
+      'period' => ['from' => $c['du'] ?: NULL, 'to' => $c['au'] ?: NULL],
+      'texts' => [
+        'mark' => trim((string) $c['marque']) ?: NULL,
+        'badge' => trim((string) $c['etiquette']) ?: NULL,
+        'title' => trim((string) $c['titre']),
+        'subtitle' => trim((string) $c['texte']) ?: NULL,
+      ],
+      'target' => ['type' => $destination, 'city' => $ville, 'eventId' => $evenement],
+      'colors' => [
+        'top' => $couleurs['haut'],
+        'bottom' => $couleurs['bas'],
+        'text' => $couleurs['texte'],
+        'badge' => $couleurs['pastille'],
+        'badgeInk' => self::encreSur($couleurs['pastille']),
+      ],
+      'decorUrl' => self::decorPath($id, $c),
+    ];
+  }
+
+  /**
+   * La campagne montrée un jour donné, même règle que l'appli (pickCampaign) :
+   * parmi celles dont les dates couvrent le jour, la plus précise gagne (début
+   * le plus récent, puis fin la plus proche). Bonne année (31 déc. – 1er janv.)
+   * passe ainsi devant un Noël qui court jusqu'au 5 janvier.
+   *
+   * @param array<int, array<string, mixed>> $campagnes
+   *   Campagnes au format de l'appli.
+   */
+  public static function duJour(array $campagnes, string $jour): ?array {
+    $choisie = NULL;
+    foreach ($campagnes as $c) {
+      $du = $c['period']['from'] ?? NULL;
+      $au = $c['period']['to'] ?? NULL;
+      if (($du !== NULL && $du > $jour) || ($au !== NULL && $au < $jour)) {
+        continue;
+      }
+      if ($choisie === NULL || self::plusPrecise($c, $choisie)) {
+        $choisie = $c;
+      }
+    }
+    return $choisie;
+  }
+
+  /** Vrai si $a est plus précise que $b (début plus récent, puis fin plus proche). */
+  private static function plusPrecise(array $a, array $b): bool {
+    $duA = (string) ($a['period']['from'] ?? '');
+    $duB = (string) ($b['period']['from'] ?? '');
+    if ($duA !== $duB) {
+      return $duA > $duB;
+    }
+    // Sans fin = la moins précise.
+    $auA = $a['period']['to'] ?? '9999-12-31';
+    $auB = $b['period']['to'] ?? '9999-12-31';
+    return $auA < $auB;
+  }
+
+  /**
+   * La campagne du jour à l'ancien format (clé « campagne ») pour les applis
+   * d'avant la liste : ambiance au lieu des couleurs. À retirer quand plus
+   * aucune de ces applis ne tourne.
+   *
+   * @param array<int, array<string, mixed>> $campagnes
+   *   Les campagnes de forApp().
+   */
+  public static function ancienFormat(array $campagnes): ?array {
+    $c = self::duJour($campagnes, self::today());
+    if (!$c) {
+      return NULL;
+    }
+    $ambiance = ['noel' => 'noel', 'bonne_annee' => 'reveillon'][$c['kind']] ?? 'akwaba';
+    return [
+      'ambiance' => $ambiance,
+      'marque' => $c['texts']['mark'],
+      'etiquette' => $c['texts']['badge'],
+      'titre' => $c['texts']['title'],
+      'texte' => $c['texts']['subtitle'],
+      'destination' => $c['target']['type'],
+      'ville' => $c['target']['city'],
+      'evenement' => $c['target']['eventId'],
+      'du' => $c['period']['from'],
+      'au' => $c['period']['to'],
     ];
   }
 
@@ -391,10 +464,14 @@ final class AtooCampagne {
       return 'Campagnes déjà présentes : rien à faire.';
     }
     $ancienne = \Drupal::state()->get(self::STATE_ANCIENNE);
-    $reprise = FALSE;
+    $reprise = NULL;
     if (is_array($ancienne) && trim((string) ($ancienne['titre'] ?? '')) !== '') {
-      // L'ancienne ambiance « noel » prend le modèle Noël (rouge et or, le A en sapin).
-      $modele = ($ancienne['ambiance'] ?? '') === 'noel' ? 'noel' : 'libre';
+      // L'ancienne ambiance « noel » prend le modèle Noël (rouge et or, le A en
+      // sapin), « reveillon » celui de Bonne année ; les autres le modèle libre,
+      // avec le grand chiffre qu'elles montraient.
+      $ambiance = (string) ($ancienne['ambiance'] ?? '');
+      $modele = ['noel' => 'noel', 'reveillon' => 'bonne_annee'][$ambiance] ?? 'libre';
+      $marques = ['reveillon' => '31', 'akwaba' => 'akwaba'];
       self::save(NULL, [
         'nom' => self::MODELES[$modele][0],
         'modele' => $modele,
@@ -402,7 +479,7 @@ final class AtooCampagne {
         'du' => $ancienne['du'] ?? NULL,
         'au' => $ancienne['au'] ?? NULL,
         // Vide : le grand chiffre venait de l'ancienne ambiance ; on reprend celui du modèle.
-        'marque' => trim((string) ($ancienne['marque'] ?? '')) ?: self::MODELES[$modele][1],
+        'marque' => trim((string) ($ancienne['marque'] ?? '')) ?: ($marques[$ambiance] ?? self::MODELES[$modele][1]),
         // « Event » saisi à la main pour Noël devient « Les fêtes ».
         'etiquette' => ($modele === 'noel' && trim((string) ($ancienne['etiquette'] ?? '')) === 'Event') ? 'Les fêtes' : (string) ($ancienne['etiquette'] ?? ''),
         'titre' => (string) $ancienne['titre'],
@@ -411,11 +488,11 @@ final class AtooCampagne {
         'ville' => $ancienne['ville'] ?? NULL,
         'evenement' => $ancienne['evenement'] ?? NULL,
       ]);
-      $reprise = $modele === 'noel';
+      $reprise = $modele;
     }
     $n = 0;
     foreach (self::MODELES as $key => [$nom, $marque, $etiquette, $titre, $texte]) {
-      if ($key === 'libre' || ($key === 'noel' && $reprise)) {
+      if ($key === 'libre' || $key === $reprise) {
         continue;
       }
       self::save(NULL, compact('nom', 'marque', 'etiquette', 'titre', 'texte') + ['modele' => $key, 'active' => FALSE]);

@@ -66,7 +66,10 @@ final class AtooReglagesApiController extends ControllerBase {
       // Campagnes de l'accueil affichées et pas encore terminées, des plus
       // proches aux plus lointaines. L'appli montre celle dont les dates
       // couvrent le jour (vérifiées de son côté : la réponse est en cache).
+      'campagnesVersion' => 1,
       'campagnes' => $campagnes,
+      // Ancien format, lu par les applis d'avant la liste.
+      'campagne' => AtooCampagne::ancienFormat($campagnes),
     ]);
     $response->addCacheableDependency($cache);
     return $response;
