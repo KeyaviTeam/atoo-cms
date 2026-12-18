@@ -1,0 +1,33 @@
+/* Campagnes de l'accueil : liste, formulaire en deux colonnes, aperçu de la carte. */
+.atoo-campagne-swatch { width: 48px; height: 32px; border-radius: 9px; flex: none; box-shadow: inset 0 0 0 1px rgba(20, 24, 51, .08); }
+.atoo-pill--en_cours { background: var(--atoo-ok-soft); color: var(--atoo-ok); }
+.atoo-pill--programmee { background: var(--atoo-soft); color: var(--atoo-navy); }
+.atoo-pill--terminee, .atoo-pill--brouillon { background: #F1F2F6; color: var(--atoo-muted); }
+.atoo-campagne-actions { white-space: nowrap; text-align: right; }
+.atoo-campagne-actions a { margin-left: .75rem; font-weight: 600; }
+
+.atoo-campagne { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 1.5rem; }
+.atoo-campagne__champs { flex: 1 1 480px; min-width: 0; }
+.atoo-campagne__apercu { flex: 0 0 390px; position: sticky; top: 1rem; }
+.atoo-campagne__ligne, .atoo-campagne__couleurs { display: flex; flex-wrap: wrap; column-gap: 1.25rem; }
+.atoo-campagne__ligne > .form-item { flex: 1 1 160px; }
+.atoo-campagne__couleurs > .form-item { flex: 0 1 120px; }
+.atoo-campagne__couleurs input[type="color"] { width: 100%; height: 40px; padding: 2px; border: 1px solid var(--atoo-line); border-radius: 10px; background: #fff; }
+.atoo-compteur { display: block; margin-top: 2px; font-size: .75rem; color: var(--atoo-muted); text-align: right; }
+
+.atoo-campagne__apercu-titre { margin: 0 0 .75rem; font: 700 1rem var(--atoo-display); }
+.atoo-campagne__tel { padding: 18px 16px 26px; border-radius: 34px; background: var(--atoo-bg); box-shadow: 0 0 0 8px #fff, 0 0 0 9px var(--atoo-line), 0 18px 40px rgba(20, 24, 51, .12); }
+.atoo-campagne__recherche { display: flex; align-items: center; height: 46px; margin-bottom: 16px; padding: 0 16px; border-radius: 999px; background: #fff; box-shadow: 0 0 0 1px var(--atoo-line); color: var(--atoo-muted); font-size: .84rem; }
+.atoo-campagne__lisible { margin: .75rem 0 0; font-size: .8125rem; color: #B42318; }
+
+/* La carte de l'accueil, mêmes mesures que dans l'appli (HomeBlocks.tsx). */
+.atoo-carte { position: relative; overflow: hidden; height: 168px; border-radius: 26px; box-shadow: 0 8px 28px rgba(20, 24, 51, .14); }
+.atoo-carte__marque { position: absolute; right: -26px; bottom: -62px; font: 700 230px/230px var(--atoo-display); letter-spacing: -.052em; white-space: nowrap; opacity: .1; }
+.atoo-carte__marque--contour { color: transparent; opacity: .4; -webkit-text-stroke-width: 1.5px; transform: translate(-8px, -8px); }
+.atoo-carte__marque.is-mot { font-size: 140px; line-height: 140px; bottom: -30px; }
+.atoo-carte__marque.is-long { font-size: 96px; line-height: 96px; bottom: -14px; }
+.atoo-carte__decor { position: absolute; top: 0; right: 0; height: 100%; width: auto; max-width: none; }
+.atoo-carte__pastille { position: absolute; left: 20px; top: 18px; z-index: 2; padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; transform: rotate(-4deg); }
+.atoo-carte__textes { position: absolute; left: 20px; bottom: 18px; z-index: 2; display: flex; flex-direction: column; gap: 5px; width: 180px; }
+.atoo-carte__textes strong { font: 700 24px/28px var(--atoo-display); letter-spacing: -.5px; }
+.atoo-carte__textes span { font-size: 12.5px; font-weight: 600; opacity: .9; }

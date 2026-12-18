@@ -50,3 +50,47 @@ atoo_contenu.reglages_api:
   methods: [GET]
   requirements:
     _access: 'TRUE'
+
+# Décor d'une campagne de l'accueil (SVG nettoyé), lu par l'appli.
+atoo_contenu.campagne_decor:
+  path: '/api/atoo/campagnes/{id}/decor/{fichier}'
+  defaults:
+    _controller: '\Drupal\atoo_contenu\Controller\AtooReglagesApiController::decor'
+  methods: [GET]
+  requirements:
+    _access: 'TRUE'
+    id: '[a-f0-9]{8}'
+    fichier: '[a-f0-9]{16}\.svg'
+
+# Campagnes de l'accueil : administrateur seulement, comme les réglages.
+atoo_contenu.campagnes:
+  path: '/admin/atoo/campagnes'
+  defaults:
+    _controller: '\Drupal\atoo_contenu\Controller\AtooAdminController::campagnes'
+    _title: 'Campagnes de l’accueil'
+  requirements:
+    _permission: 'administer site configuration'
+  options:
+    _admin_route: TRUE
+
+atoo_contenu.campagne:
+  path: '/admin/atoo/campagnes/{id}'
+  defaults:
+    _form: '\Drupal\atoo_contenu\Form\AtooCampagneForm'
+    _title: 'Campagne'
+  requirements:
+    _permission: 'administer site configuration'
+    id: '[a-f0-9]{8}|nouvelle'
+  options:
+    _admin_route: TRUE
+
+atoo_contenu.campagne_supprimer:
+  path: '/admin/atoo/campagnes/{id}/supprimer'
+  defaults:
+    _form: '\Drupal\atoo_contenu\Form\AtooCampagneSupprimerForm'
+    _title: 'Supprimer la campagne'
+  requirements:
+    _permission: 'administer site configuration'
+    id: '[a-f0-9]{8}'
+  options:
+    _admin_route: TRUE

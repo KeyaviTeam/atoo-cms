@@ -11,35 +11,50 @@ use Drupal\taxonomy\Entity\Term;
 use Drupal\taxonomy\TermInterface;
 
 /**
- * Campagne de l'accueil de l'appli (ex. les fêtes de fin d'année).
+ * Campagnes de l'accueil de l'appli (Noël, Bonne année, Saint-Valentin…).
  *
- * Une carte sous la recherche : une ambiance (couleur et grand chiffre ou mot),
- * une pastille, un titre, une ligne de texte et une destination dans l'appli.
- * Elle ne dépend d'aucun hôtel : l'équipe la change ici, sans nouvelle version
- * de l'appli.
+ * Une carte sous la recherche : un fond en dégradé, un grand chiffre ou mot,
+ * un décor (le A d'Atoo habillé pour la fête), une pastille, un titre, une
+ * ligne de texte et une destination dans l'appli. L'équipe en prépare autant
+ * qu'elle veut, chacune avec ses dates ; l'appli montre celle dont les dates
+ * couvrent le jour. Rien n'est embarqué dans l'appli : couleurs et décor
+ * viennent d'ici, une nouvelle fête ne demande pas de nouvelle version.
  *
- * Comme les autres réglages (AtooReglages), elle est rangée dans le State :
- * un déploiement réimporte la config du dépôt et l'effacerait sinon.
+ * Comme les autres réglages (AtooReglages), les campagnes sont rangées dans
+ * le State : un déploiement réimporte la config du dépôt et les effacerait.
  *
- * Sécurité : l'appli affiche ces textes tels quels (texte brut, jamais du
+ * Sécurité : l'appli affiche les textes tels quels (texte brut, jamais du
  * HTML) et ne suit aucune adresse saisie ici : la destination est choisie
- * dans une liste fermée d'écrans de l'appli, ou parmi les villes et les
- * événements du CMS (listes, rien à taper).
+ * dans une liste fermée. Le décor est un SVG nettoyé (AtooSvg), servi par
+ * AtooReglagesApiController::decor. Les couleurs sont des « #RRGGBB » et le
+ * texte doit rester lisible sur le fond (contraste vérifié à l'enregistrement).
  */
 final class AtooCampagne {
 
-  /** Clé du State. */
-  private const STATE = 'atoo_contenu.campagne';
+  /** Clé du State : [identifiant => campagne]. */
+  private const STATE = 'atoo_contenu.campagnes';
+
+  /** Ancienne clé (une seule campagne), relue une fois par la mise à jour 11013. */
+  public const STATE_ANCIENNE = 'atoo_contenu.campagne';
+
+  /** Campagnes envoyées à l'appli au plus (les prochaines d'abord). */
+  private const MAX_APPLI = 12;
 
   /**
-   * Ambiances du système « Campagne des fêtes » (v2) : valeur => libellé.
-   * L'appli associe à chacune sa couleur et son grand chiffre par défaut.
+   * Modèles : de quoi préremplir une campagne (couleurs, décor du dossier
+   * « decors » du module, grand chiffre, pastille, titre, ligne).
+   * Couleurs : fond haut, fond bas, texte, pastille.
    */
-  public const AMBIANCES = [
-    'noel' => 'Noël en famille (vert, « 25 »)',
-    'reveillon' => 'Réveillon (marine nuit, « 31 »)',
-    'akwaba' => 'Vacances et visiteurs (orange, « akwaba »)',
-    'sorties' => 'Sorties en famille (sable)',
+  public const MODELES = [
+    'noel' => ['Noël', '25', 'Les fêtes', 'Noël en famille', '', ['#B3172F', '#8E0F24', '#FFFFFF', '#F2C14E']],
+    'bonne_annee' => ['Bonne année', '2027', 'Bonne année', 'Bonne année 2027', 'Fêter le passage', ['#1B2456', '#0E1330', '#FFFFFF', '#FF6900']],
+    'saint_valentin' => ['Saint-Valentin', '14', 'Saint-Valentin', 'Un week-end à deux', 'Chambres pour deux', ['#E0457B', '#7E1846', '#FFFFFF', '#FFFFFF']],
+    'paquinou' => ['Paquinou · Pâques', 'Pâques', 'Paquinou', 'Rentrer au village', 'Séjours en famille', ['#FFD978', '#EE9B1D', '#141833', '#141833']],
+    'fete_meres' => ['Fête des mères', 'Maman', 'Fête des mères', 'Un séjour pour maman', 'Offrir une nuit', ['#FFE1D4', '#F8B49C', '#141833', '#FF6900']],
+    'tabaski' => ['Tabaski', '', 'Tabaski', 'Bonne fête de Tabaski', 'Réunir la famille', ['#0F7A4E', '#0A4A30', '#FFFFFF', '#F2C14E']],
+    'korite' => ['Korité · fin du ramadan', '', 'Korité', 'Bonne fête de Korité', 'Se retrouver', ['#17617A', '#0B2C3F', '#FFFFFF', '#F2C14E']],
+    'independance' => ['Fête de l’Indépendance', '7', '7 août', 'Le 7 août, on part', 'Week-end de l’Indépendance', ['#FFFFFF', '#F3F5FA', '#141833', '#FF6900']],
+    'libre' => ['Libre, sans décor', '', '', '', '', ['#26348C', '#1B2563', '#FFFFFF', '#FF6900']],
   ];
 
   /** Écrans de l'appli où mène la carte : valeur => libellé. */
@@ -54,17 +69,25 @@ final class AtooCampagne {
 
   /** Longueurs maximales : la carte a une place fixe sur le téléphone. */
   public const MAX = [
+    'nom' => 40,
     'marque' => 8,
     'etiquette' => 20,
     'titre' => 32,
     'texte' => 60,
   ];
 
+  /** Les quatre couleurs, dans l'ordre des modèles. */
+  public const COULEURS = ['haut' => 'Fond haut', 'bas' => 'Fond bas', 'texte' => 'Texte', 'pastille' => 'Pastille'];
+
+  /** Encre posée sur la pastille : la plus lisible des deux. */
+  public const ENCRE = '#141833';
+
   private const DEFAUTS = [
+    'nom' => '',
+    'modele' => 'libre',
     'active' => FALSE,
     'du' => NULL,
     'au' => NULL,
-    'ambiance' => 'noel',
     'marque' => '',
     'etiquette' => '',
     'titre' => '',
@@ -74,27 +97,231 @@ final class AtooCampagne {
     'ville' => NULL,
     // Identifiant du contenu « Événement » (destination « evenement »).
     'evenement' => NULL,
+    // Décor déposé, déjà nettoyé (AtooSvg) ; NULL : celui du modèle.
+    'decor' => NULL,
+    'couleurs' => [],
   ];
 
   /**
-   * La campagne enregistrée, complétée par les valeurs par défaut.
+   * Toutes les campagnes, complétées par les valeurs par défaut, des plus
+   * proches aux plus lointaines (sans date de début : à la fin).
    *
-   * @return array<string, mixed>
+   * @return array<string, array<string, mixed>>
    */
-  public static function all(): array {
+  public static function list(): array {
     $saved = \Drupal::state()->get(self::STATE);
-    return is_array($saved) ? array_intersect_key($saved, self::DEFAUTS) + self::DEFAUTS : self::DEFAUTS;
+    $list = [];
+    foreach (is_array($saved) ? $saved : [] as $id => $c) {
+      if (is_array($c) && self::idOk((string) $id)) {
+        $list[(string) $id] = self::complete($c);
+      }
+    }
+    uasort($list, fn ($a, $b) => [$a['du'] ?? '9999', $a['nom']] <=> [$b['du'] ?? '9999', $b['nom']]);
+    return $list;
+  }
+
+  /** Une campagne, ou NULL. */
+  public static function get(string $id): ?array {
+    return self::list()[$id] ?? NULL;
   }
 
   /**
-   * Enregistre la campagne (clés inconnues ignorées) et vide le cache de /api/atoo/reglages.
+   * Enregistre une campagne (clés inconnues ignorées) ; identifiant NULL : nouvelle.
+   * Vide le cache de /api/atoo/reglages. Renvoie l'identifiant.
    *
    * @param array<string, mixed> $values
    */
-  public static function save(array $values): void {
-    \Drupal::state()->set(self::STATE, array_intersect_key($values, self::DEFAUTS) + self::all());
+  public static function save(?string $id, array $values): string {
+    $all = \Drupal::state()->get(self::STATE) ?: [];
+    if ($id === NULL || !self::idOk($id)) {
+      do {
+        $id = bin2hex(random_bytes(4));
+      } while (isset($all[$id]));
+    }
+    $all[$id] = array_intersect_key($values, self::DEFAUTS) + self::complete($all[$id] ?? []);
+    \Drupal::state()->set(self::STATE, $all);
+    Cache::invalidateTags([AtooReglages::CACHE_TAG]);
+    return $id;
+  }
+
+  public static function delete(string $id): void {
+    $all = \Drupal::state()->get(self::STATE) ?: [];
+    unset($all[$id]);
+    \Drupal::state()->set(self::STATE, $all);
     Cache::invalidateTags([AtooReglages::CACHE_TAG]);
   }
+
+  /** Identifiant d'une campagne : 8 caractères hexadécimaux. */
+  public static function idOk(string $id): bool {
+    return (bool) preg_match('/^[a-f0-9]{8}$/', $id);
+  }
+
+  /**
+   * Couleurs de la campagne : celles saisies, sinon celles du modèle.
+   *
+   * @return array<string, string>
+   */
+  public static function couleurs(array $c): array {
+    $modele = self::MODELES[$c['modele']] ?? self::MODELES['libre'];
+    $out = [];
+    foreach (array_keys(self::COULEURS) as $i => $key) {
+      $value = $c['couleurs'][$key] ?? NULL;
+      $out[$key] = is_string($value) && self::hexOk($value) ? strtoupper($value) : $modele[5][$i];
+    }
+    return $out;
+  }
+
+  /** Le décor (SVG nettoyé) : déposé, sinon celui du modèle ; NULL : aucun. */
+  public static function decorSvg(array $c): ?string {
+    if (is_string($c['decor']) && $c['decor'] !== '') {
+      return $c['decor'];
+    }
+    $file = self::decorModele($c['modele']);
+    return $file ? (string) file_get_contents($file) : NULL;
+  }
+
+  /** Fichier du décor d'un modèle, ou NULL. */
+  public static function decorModele(string $modele): ?string {
+    if (!isset(self::MODELES[$modele]) || !preg_match('/^[a-z_]+$/', $modele)) {
+      return NULL;
+    }
+    $file = dirname(__DIR__) . "/decors/$modele.svg";
+    return is_file($file) ? $file : NULL;
+  }
+
+  /** Adresse du décor pour l'appli (change avec le dessin), ou NULL. */
+  public static function decorPath(string $id, array $c): ?string {
+    $svg = self::decorSvg($c);
+    return $svg ? "/api/atoo/campagnes/$id/decor/" . self::hash($svg) . '.svg' : NULL;
+  }
+
+  /** Empreinte courte d'un décor : son adresse change quand il change. */
+  public static function hash(string $svg): string {
+    return substr(hash('sha256', $svg), 0, 16);
+  }
+
+  /** Jour en Côte d'Ivoire (UTC+0, sans heure d'été), « AAAA-MM-JJ ». */
+  public static function today(): string {
+    return gmdate('Y-m-d');
+  }
+
+  /** État pour la liste : en_cours, programmee, terminee ou brouillon. */
+  public static function etat(array $c, ?string $today = NULL): string {
+    $today ??= self::today();
+    if (empty($c['active']) || trim((string) $c['titre']) === '') {
+      return 'brouillon';
+    }
+    if (!empty($c['au']) && $c['au'] < $today) {
+      return 'terminee';
+    }
+    return (!empty($c['du']) && $c['du'] > $today) ? 'programmee' : 'en_cours';
+  }
+
+  /**
+   * Ce que l'appli reçoit : les campagnes affichées, pas encore terminées, des
+   * plus proches aux plus lointaines. Les dates (AAAA-MM-JJ, bornes comprises)
+   * sont transmises et vérifiées par l'appli : la réponse est mise en cache,
+   * elle ne change pas à minuit.
+   *
+   * @return array<int, array<string, mixed>>
+   */
+  public static function forApp(): array {
+    $out = [];
+    foreach (self::list() as $id => $c) {
+      $etat = self::etat($c);
+      if ($etat === 'en_cours' || $etat === 'programmee') {
+        $out[] = self::pourAppli($id, $c);
+      }
+    }
+    return array_slice($out, 0, self::MAX_APPLI);
+  }
+
+  /**
+   * Une campagne telle que l'appli la lit.
+   *
+   * @return array<string, mixed>
+   */
+  private static function pourAppli(string $id, array $c): array {
+    // Destination précise : la ville ou l'événement choisi, sinon l'écran général
+    // correspondant (le terme ou l'événement a pu être supprimé, dépublié ou passé).
+    $destination = isset(self::DESTINATIONS[$c['destination']]) ? $c['destination'] : 'decouvrir';
+    $ville = NULL;
+    $evenement = NULL;
+    if ($destination === 'ville') {
+      $term = $c['ville'] ? Term::load($c['ville']) : NULL;
+      $ville = $term instanceof TermInterface && $term->bundle() === 'ville' ? $term->label() : NULL;
+      $destination = $ville ? 'ville' : 'hotels';
+    }
+    elseif ($destination === 'evenement') {
+      $node = $c['evenement'] ? Node::load($c['evenement']) : NULL;
+      $evenement = $node instanceof NodeInterface && self::evenementOk($node) ? trim((string) $node->get('field_code')->value) : NULL;
+      $destination = $evenement ? 'evenement' : 'evenements';
+    }
+    $couleurs = self::couleurs($c);
+    return [
+      'id' => $id,
+      'modele' => $c['modele'],
+      'marque' => trim((string) $c['marque']) ?: NULL,
+      'etiquette' => trim((string) $c['etiquette']) ?: NULL,
+      'titre' => trim((string) $c['titre']),
+      'texte' => trim((string) $c['texte']) ?: NULL,
+      'destination' => $destination,
+      'ville' => $ville,
+      'evenement' => $evenement,
+      'du' => $c['du'] ?: NULL,
+      'au' => $c['au'] ?: NULL,
+      'couleurs' => $couleurs + ['encrePastille' => self::encreSur($couleurs['pastille'])],
+      'decor' => self::decorPath($id, $c),
+    ];
+  }
+
+  // ——— Couleurs ———
+
+  public static function hexOk(string $value): bool {
+    return (bool) preg_match('/^#[0-9A-Fa-f]{6}$/', $value);
+  }
+
+  /** Luminance relative (WCAG 2). */
+  private static function luminance(string $hex): float {
+    $c = array_map(function (int $i) use ($hex) {
+      $v = hexdec(substr($hex, $i, 2)) / 255;
+      return $v <= 0.03928 ? $v / 12.92 : (($v + 0.055) / 1.055) ** 2.4;
+    }, [1, 3, 5]);
+    return 0.2126 * $c[0] + 0.7152 * $c[1] + 0.0722 * $c[2];
+  }
+
+  /** Rapport de contraste entre deux couleurs « #RRGGBB ». */
+  public static function contraste(string $a, string $b): float {
+    [$x, $y] = [self::luminance($a), self::luminance($b)];
+    return (max($x, $y) + 0.05) / (min($x, $y) + 0.05);
+  }
+
+  /** Couleur à mi-chemin du dégradé. */
+  public static function milieu(string $a, string $b): string {
+    $out = '#';
+    foreach ([1, 3, 5] as $i) {
+      $out .= sprintf('%02X', (int) round((hexdec(substr($a, $i, 2)) + hexdec(substr($b, $i, 2))) / 2));
+    }
+    return $out;
+  }
+
+  /** Encre de la pastille : marine ou blanc, le plus lisible (jamais de blanc sur orange). */
+  public static function encreSur(string $fond): string {
+    return self::contraste(self::ENCRE, $fond) >= self::contraste('#FFFFFF', $fond) ? self::ENCRE : '#FFFFFF';
+  }
+
+  /**
+   * Vrai si le texte se lit sur le fond : 4,5 au milieu du dégradé (la ligne de
+   * texte est petite), 3 aux deux bouts (le titre est grand).
+   */
+  public static function lisible(array $couleurs): bool {
+    $milieu = self::milieu($couleurs['haut'], $couleurs['bas']);
+    return self::contraste($couleurs['texte'], $milieu) >= 4.5
+      && self::contraste($couleurs['texte'], $couleurs['haut']) >= 3
+      && self::contraste($couleurs['texte'], $couleurs['bas']) >= 3;
+  }
+
+  // ——— Destinations ———
 
   /**
    * Villes proposées : [identifiant du terme => nom], par ordre alphabétique.
@@ -152,46 +379,61 @@ final class AtooCampagne {
     return $fin === '' || $fin >= gmdate('Y-m-d\TH:i:s');
   }
 
+  // ——— Mise à jour depuis la campagne unique ———
+
   /**
-   * Ce que l'appli reçoit : null si la campagne est coupée ou sans titre.
-   *
-   * Les dates (AAAA-MM-JJ, bornes comprises) sont transmises et vérifiées par
-   * l'appli : la réponse est mise en cache, elle ne change pas à minuit.
-   *
-   * @return array<string, string|null>|null
+   * Reprend l'ancienne campagne unique (si elle existe) et prépare un
+   * brouillon par fête, à compléter (dates) puis afficher. Ne fait rien si
+   * des campagnes existent déjà.
    */
-  public static function forApp(): ?array {
-    $c = self::all();
-    if (empty($c['active']) || trim((string) $c['titre']) === '') {
-      return NULL;
+  public static function installer(): string {
+    if (\Drupal::state()->get(self::STATE)) {
+      return 'Campagnes déjà présentes : rien à faire.';
     }
-    // Destination précise : la ville ou l'événement choisi, sinon l'écran général
-    // correspondant (le terme ou l'événement a pu être supprimé, dépublié ou passé).
-    $destination = isset(self::DESTINATIONS[$c['destination']]) ? $c['destination'] : 'decouvrir';
-    $ville = NULL;
-    $evenement = NULL;
-    if ($destination === 'ville') {
-      $term = $c['ville'] ? Term::load($c['ville']) : NULL;
-      $ville = $term instanceof TermInterface && $term->bundle() === 'ville' ? $term->label() : NULL;
-      $destination = $ville ? 'ville' : 'hotels';
+    $ancienne = \Drupal::state()->get(self::STATE_ANCIENNE);
+    $reprise = FALSE;
+    if (is_array($ancienne) && trim((string) ($ancienne['titre'] ?? '')) !== '') {
+      // L'ancienne ambiance « noel » prend le modèle Noël (rouge et or, le A en sapin).
+      $modele = ($ancienne['ambiance'] ?? '') === 'noel' ? 'noel' : 'libre';
+      self::save(NULL, [
+        'nom' => self::MODELES[$modele][0],
+        'modele' => $modele,
+        'active' => !empty($ancienne['active']),
+        'du' => $ancienne['du'] ?? NULL,
+        'au' => $ancienne['au'] ?? NULL,
+        // Vide : le grand chiffre venait de l'ancienne ambiance ; on reprend celui du modèle.
+        'marque' => trim((string) ($ancienne['marque'] ?? '')) ?: self::MODELES[$modele][1],
+        // « Event » saisi à la main pour Noël devient « Les fêtes ».
+        'etiquette' => ($modele === 'noel' && trim((string) ($ancienne['etiquette'] ?? '')) === 'Event') ? 'Les fêtes' : (string) ($ancienne['etiquette'] ?? ''),
+        'titre' => (string) $ancienne['titre'],
+        'texte' => (string) ($ancienne['texte'] ?? ''),
+        'destination' => (string) ($ancienne['destination'] ?? 'decouvrir'),
+        'ville' => $ancienne['ville'] ?? NULL,
+        'evenement' => $ancienne['evenement'] ?? NULL,
+      ]);
+      $reprise = $modele === 'noel';
     }
-    elseif ($destination === 'evenement') {
-      $node = $c['evenement'] ? Node::load($c['evenement']) : NULL;
-      $evenement = $node instanceof NodeInterface && self::evenementOk($node) ? trim((string) $node->get('field_code')->value) : NULL;
-      $destination = $evenement ? 'evenement' : 'evenements';
+    $n = 0;
+    foreach (self::MODELES as $key => [$nom, $marque, $etiquette, $titre, $texte]) {
+      if ($key === 'libre' || ($key === 'noel' && $reprise)) {
+        continue;
+      }
+      self::save(NULL, compact('nom', 'marque', 'etiquette', 'titre', 'texte') + ['modele' => $key, 'active' => FALSE]);
+      $n++;
     }
-    return [
-      'ambiance' => isset(self::AMBIANCES[$c['ambiance']]) ? $c['ambiance'] : 'noel',
-      'marque' => trim((string) $c['marque']) ?: NULL,
-      'etiquette' => trim((string) $c['etiquette']) ?: NULL,
-      'titre' => trim((string) $c['titre']),
-      'texte' => trim((string) $c['texte']) ?: NULL,
-      'destination' => $destination,
-      'ville' => $ville,
-      'evenement' => $evenement,
-      'du' => $c['du'] ?: NULL,
-      'au' => $c['au'] ?: NULL,
-    ];
+    return ($ancienne ? 'Campagne actuelle reprise ; ' : '') . "$n brouillons préparés (une fête chacun, dates à saisir).";
+  }
+
+  /** Complète une campagne avec les valeurs par défaut. */
+  private static function complete(array $c): array {
+    $c = array_intersect_key($c, self::DEFAUTS) + self::DEFAUTS;
+    if (!isset(self::MODELES[$c['modele']])) {
+      $c['modele'] = 'libre';
+    }
+    if (!is_array($c['couleurs'])) {
+      $c['couleurs'] = [];
+    }
+    return $c;
   }
 
 }

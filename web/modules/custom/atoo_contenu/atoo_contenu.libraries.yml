@@ -5,3 +5,15 @@ apercu:
   dependencies:
     - core/drupal
     - core/once
+
+# Campagnes de l'accueil : liste, formulaire et aperçu de la carte.
+campagnes:
+  css:
+    theme:
+      css/campagnes.css: {}
+  js:
+    js/campagne.js: {}
+  dependencies:
+    - core/drupal
+    - core/drupalSettings
+    - core/once

@@ -9,6 +9,7 @@
  * par Drupal) et les permissions (accordées seulement si elles existent).
  */
 
+use Drupal\atoo_contenu\AtooCampagne;
 use Drupal\atoo_contenu\AtooReglages;
 use Drupal\Component\Serialization\Yaml;
 use Drupal\Core\Entity\Entity\EntityFormDisplay;
@@ -365,6 +366,18 @@ function atoo_contenu_update_11012(): string {
   $next = array_diff_key($values, $last) + ['pagne' => 'Pagne', 'bijou' => 'Bijou'] + $last;
   $storage->setSetting('allowed_values', $next)->save();
   return 'Places « Pagne » et « Bijou » ajoutées aux œuvres.';
+}
+
+/**
+ * Plusieurs campagnes de l'accueil au lieu d'une seule, chacune avec ses
+ * couleurs et son décor (le A habillé pour la fête), servis par le CMS.
+ *
+ * La campagne actuelle est reprise ; un brouillon est préparé pour chaque
+ * fête de l'année (Bonne année, Saint-Valentin, Paquinou, Fête des mères,
+ * Tabaski, Korité, 7 août), à dater puis afficher.
+ */
+function atoo_contenu_update_11013(): string {
+  return AtooCampagne::installer();
 }
 
 /**
