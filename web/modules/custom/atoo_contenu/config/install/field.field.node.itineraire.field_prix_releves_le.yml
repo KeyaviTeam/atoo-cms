@@ -1,0 +1,20 @@
+langcode: fr
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_prix_releves_le
+  - node.type.itineraire
+  module:
+  - datetime
+id: node.itineraire.field_prix_releves_le
+field_name: field_prix_releves_le
+entity_type: node
+bundle: itineraire
+label: "Prix relevés le"
+description: "Date du dernier contrôle des entrées, des repas et de la route. Au bout de six mois, l'appli cesse d'afficher ces montants."
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: datetime

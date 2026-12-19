@@ -1,0 +1,22 @@
+langcode: fr
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_prix_entree
+  - node.type.lieu
+id: node.lieu.field_prix_entree
+field_name: field_prix_entree
+entity_type: node
+bundle: lieu
+label: "Prix d'entrée"
+description: "Par personne, en FCFA. 0 pour une entrée libre ; laisser vide si le prix n'est pas connu. Sert au budget d'un week-end."
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings:
+  min: 0
+  max: 1000000
+  prefix: ''
+  suffix: ' FCFA'
+field_type: integer

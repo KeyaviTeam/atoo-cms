@@ -1,0 +1,20 @@
+uuid: 64b94a18-e44e-4c87-9579-8f0067e9ba1d
+langcode: fr
+status: true
+dependencies:
+  module:
+    - node
+id: node.field_repas
+field_name: field_repas
+entity_type: node
+type: integer
+settings:
+  unsigned: true
+  size: normal
+module: core
+locked: false
+cardinality: 1
+translatable: false
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

@@ -1,0 +1,20 @@
+uuid: 29c9a175-f144-47a0-988a-b85bc57ae16a
+langcode: fr
+status: true
+dependencies:
+  module:
+    - node
+id: node.field_route
+field_name: field_route
+entity_type: node
+type: integer
+settings:
+  unsigned: true
+  size: normal
+module: core
+locked: false
+cardinality: 1
+translatable: false
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

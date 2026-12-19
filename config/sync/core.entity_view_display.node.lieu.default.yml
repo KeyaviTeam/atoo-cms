@@ -8,6 +8,7 @@ dependencies:
     - field.field.node.lieu.field_galerie_photos
     - field.field.node.lieu.field_mot_atoo
     - field.field.node.lieu.field_photo
+    - field.field.node.lieu.field_prix_entree
     - field.field.node.lieu.field_resume
     - field.field.node.lieu.field_ville
     - image.style.large
@@ -46,14 +47,14 @@ content:
       image_loading:
         attribute: lazy
     third_party_settings: {  }
-    weight: 6
+    weight: 7
     region: content
   field_mot_atoo:
     type: basic_string
     label: inline
     settings: {  }
     third_party_settings: {  }
-    weight: 5
+    weight: 6
     region: content
   field_photo:
     type: media_thumbnail
@@ -63,6 +64,15 @@ content:
       image_style: large
       image_loading:
         attribute: lazy
+    third_party_settings: {  }
+    weight: 5
+    region: content
+  field_prix_entree:
+    type: number_integer
+    label: inline
+    settings:
+      thousand_separator: ''
+      prefix_suffix: true
     third_party_settings: {  }
     weight: 4
     region: content

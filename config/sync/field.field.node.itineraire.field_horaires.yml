@@ -1,0 +1,19 @@
+uuid: 028bd2c9-d81b-462b-9040-f0850a290303
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_horaires
+    - node.type.itineraire
+id: node.itineraire.field_horaires
+field_name: field_horaires
+entity_type: node
+bundle: itineraire
+label: 'Heures des étapes'
+description: 'Pour un week-end à réserver : une heure par étape, dans le même ordre. J1 = samedi, J2 = dimanche. Exemple : « J1 15:00 ». Laisser vide pour un parcours sans réservation.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

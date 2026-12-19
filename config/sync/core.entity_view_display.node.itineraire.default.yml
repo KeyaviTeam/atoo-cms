@@ -6,10 +6,16 @@ dependencies:
     - field.field.node.itineraire.field_code
     - field.field.node.itineraire.field_duree
     - field.field.node.itineraire.field_etapes
+    - field.field.node.itineraire.field_horaires
     - field.field.node.itineraire.field_longueur
+    - field.field.node.itineraire.field_prix_releves_le
+    - field.field.node.itineraire.field_repas
+    - field.field.node.itineraire.field_route
+    - field.field.node.itineraire.field_route_depuis
     - field.field.node.itineraire.field_villes
     - node.type.itineraire
   module:
+    - datetime
     - options
     - user
 id: node.itineraire.default
@@ -43,12 +49,57 @@ content:
     third_party_settings: {  }
     weight: 4
     region: content
+  field_horaires:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 5
+    region: content
   field_longueur:
     type: list_default
     label: inline
     settings: {  }
     third_party_settings: {  }
     weight: 2
+    region: content
+  field_prix_releves_le:
+    type: datetime_default
+    label: inline
+    settings:
+      timezone_override: ''
+      format_type: medium
+    third_party_settings: {  }
+    weight: 9
+    region: content
+  field_repas:
+    type: number_integer
+    label: inline
+    settings:
+      thousand_separator: ''
+      prefix_suffix: true
+    third_party_settings: {  }
+    weight: 6
+    region: content
+  field_route:
+    type: number_integer
+    label: inline
+    settings:
+      thousand_separator: ''
+      prefix_suffix: true
+    third_party_settings: {  }
+    weight: 7
+    region: content
+  field_route_depuis:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: 8
     region: content
   field_villes:
     type: entity_reference_label

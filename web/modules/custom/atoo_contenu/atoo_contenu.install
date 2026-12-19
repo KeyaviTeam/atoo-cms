@@ -27,8 +27,8 @@ function _atoo_contenu_form_order(): array {
     'node.oeuvre' => ['field_code', 'field_salle', 'field_ordre', 'field_a_la_une', 'field_nom_avec_article', 'field_peuple', 'field_region', 'field_aire_culturelle', 'field_ville', 'field_matiere', 'field_photographie_a', 'field_photo', 'field_cartel_relu'],
     'node.galerie' => ['field_code', 'field_quartier', 'field_ville', 'field_presentation', 'field_site_web', 'field_recherche_carte', 'field_motif'],
     'node.musee' => ['field_code', 'field_quartier', 'field_ville', 'field_presentation', 'field_recherche_carte', 'field_photo'],
-    'node.lieu' => ['field_code', 'field_ville', 'field_categorie_lieu', 'field_resume', 'field_photo', 'field_mot_atoo', 'field_galerie_photos'],
-    'node.itineraire' => ['field_code', 'field_duree', 'field_longueur', 'field_villes', 'field_etapes'],
+    'node.lieu' => ['field_code', 'field_ville', 'field_categorie_lieu', 'field_resume', 'field_prix_entree', 'field_photo', 'field_mot_atoo', 'field_galerie_photos'],
+    'node.itineraire' => ['field_code', 'field_duree', 'field_longueur', 'field_villes', 'field_etapes', 'field_horaires', 'field_repas', 'field_route', 'field_route_depuis', 'field_prix_releves_le'],
     'node.evenement' => ['field_code', 'field_categorie_evenement', 'field_dates', 'field_lieu_precis', 'field_ville', 'field_prix', 'field_photo', 'field_galerie_photos', 'field_presentation', 'field_partenaire', 'field_mise_en_avant'],
   ];
 }
@@ -46,7 +46,8 @@ function _atoo_contenu_widget(string $field): string {
     'field_presentation', 'field_mot_atoo' => 'string_textarea',
     'field_cartel_relu', 'field_a_la_une', 'field_partenaire' => 'boolean_checkbox',
     'field_salle' => 'options_select',
-    'field_ordre' => 'number',
+    'field_ordre', 'field_prix_entree', 'field_repas', 'field_route' => 'number',
+    'field_prix_releves_le' => 'datetime_default',
     'field_site_web' => 'link_default',
     'field_dates', 'field_mise_en_avant' => 'daterange_default',
     default => 'string_textfield',
@@ -378,6 +379,23 @@ function atoo_contenu_update_11012(): string {
  */
 function atoo_contenu_update_11013(): string {
   return AtooCampagne::installer();
+}
+
+/**
+ * Week-ends à réserver : heures des étapes, prix d'entrée et budget.
+ *
+ * Tous facultatifs : un itinéraire sans heures reste un parcours à suivre, et
+ * une appli plus ancienne ignore ces champs.
+ */
+function atoo_contenu_update_11014(): string {
+  $itineraire = ['field_horaires', 'field_repas', 'field_route', 'field_route_depuis', 'field_prix_releves_le'];
+  _atoo_contenu_create_from_yaml([
+    'field_storage_config' => array_map(fn (string $f) => "field.storage.node.$f", ['field_prix_entree', ...$itineraire]),
+    'field_config' => ['field.field.node.lieu.field_prix_entree', ...array_map(fn (string $f) => "field.field.node.itineraire.$f", $itineraire)],
+  ]);
+  _atoo_contenu_install_forms();
+  _atoo_contenu_install_view_displays();
+  return "Itinéraires : heures des étapes et budget du week-end ; lieux : prix d'entrée.";
 }
 
 /**

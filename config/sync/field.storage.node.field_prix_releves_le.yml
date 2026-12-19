@@ -1,0 +1,20 @@
+uuid: d947aed3-fc1f-4369-9ff9-ef2437b4ae33
+langcode: fr
+status: true
+dependencies:
+  module:
+    - datetime
+    - node
+id: node.field_prix_releves_le
+field_name: field_prix_releves_le
+entity_type: node
+type: datetime
+settings:
+  datetime_type: date
+module: datetime
+locked: false
+cardinality: 1
+translatable: false
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

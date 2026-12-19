@@ -1,0 +1,22 @@
+langcode: fr
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_repas
+  - node.type.itineraire
+id: node.itineraire.field_repas
+field_name: field_repas
+entity_type: node
+bundle: itineraire
+label: "Repas pour deux"
+description: "Estimation pour tout le week-end, en FCFA. Vide : la ligne ne s'affiche pas."
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings:
+  min: 0
+  max: 1000000
+  prefix: ''
+  suffix: ' FCFA'
+field_type: integer
