@@ -84,6 +84,17 @@ atoo_contenu.campagne:
   options:
     _admin_route: TRUE
 
+atoo_contenu.decor_retirer:
+  path: '/admin/atoo/campagnes/decors/{id}/retirer'
+  defaults:
+    _form: '\Drupal\atoo_contenu\Form\AtooDecorRetirerForm'
+    _title: 'Retirer un décor'
+  requirements:
+    _permission: 'administer site configuration'
+    id: '[a-f0-9]{8}'
+  options:
+    _admin_route: TRUE
+
 atoo_contenu.campagne_supprimer:
   path: '/admin/atoo/campagnes/{id}/supprimer'
   defaults:

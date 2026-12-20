@@ -1,7 +1,8 @@
 /**
  * @file
  * Formulaire d'une campagne de l'accueil : aperçu de la carte recopié à
- * chaque saisie, compteurs de caractères, modèle qui remplit les couleurs.
+ * chaque saisie, compteurs de caractères, banque de décors (le décor
+ * choisi remplit les couleurs et propose ses textes).
  *
  * Seulement du texte (textContent) et des couleurs « #rrggbb » vérifiées :
  * rien de ce qui est tapé n'est interprété comme du HTML. Le décor choisi sur
@@ -26,6 +27,8 @@
         const card = form.querySelector('[data-atoo-carte]');
         if (!card) return;
         const $ = (name) => form.querySelector(`[name="${name}"]`);
+        // Décor coché dans la banque.
+        const chosen = () => (settings.modeles || {})[(form.querySelector('[name="modele"]:checked') || {}).value];
         const part = (key) => card.parentElement.querySelector(`[data-atoo-carte-${key}]`);
         let uploaded = null;
 
@@ -54,9 +57,7 @@
           part('texte').textContent = line ? `${line} →` : '';
           part('texte').hidden = !line;
           const decor = part('decor');
-          const modele = (settings.modeles || {})[$('modele').value] || {};
-          const removeUploaded = $('decor_modele') && $('decor_modele').checked;
-          const src = uploaded || (!removeUploaded && settings.decorDepose) || modele.decor || null;
+          const src = uploaded || (chosen() || {}).decor || null;
           decor.hidden = !src;
           if (src) decor.src = src;
           const ok = contrast(c.texte, mid(c.haut, c.bas)) >= 4.5 && contrast(c.texte, c.haut) >= 3 && contrast(c.texte, c.bas) >= 3;
@@ -73,19 +74,56 @@
           sync();
         });
 
-        // Changer de modèle : ses couleurs ; ses textes là où rien n'est saisi.
-        $('modele').addEventListener('change', () => {
-          const m = (settings.modeles || {})[$('modele').value];
+        const file = $('files[fichier]');
+        const bank = form.querySelector('.atoo-banque .form-radios');
+
+        // Choisir un décor : ses couleurs ; ses textes là où rien n'est écrit, ou
+        // à la place de ceux que le décor précédent avait proposés.
+        let before = chosen() || {};
+        form.querySelectorAll('[name="modele"]').forEach((radio) => radio.addEventListener('change', () => {
+          const m = chosen();
           if (!m) return;
           Object.entries(m.couleurs).forEach(([k, v]) => { const input = $(`couleur_${k}`); if (input) input.value = v.toLowerCase(); });
-          ['marque', 'etiquette', 'titre', 'texte'].forEach((k) => { const input = $(k); if (input && !input.value.trim() && m[k]) { input.value = m[k]; input.dispatchEvent(new Event('input')); } });
+          // Un décor de l'équipe n'a pas de textes : ceux de la carte restent.
+          if (m.titre) {
+            ['nom', 'marque', 'etiquette', 'titre', 'texte'].forEach((k) => {
+              const input = $(k);
+              const typed = input.value.trim();
+              if (typed && typed !== before[k]) return;
+              input.value = m[k];
+              input.dispatchEvent(new Event('input'));
+            });
+            before = m;
+          }
+          // La vignette remplace le fichier choisi sur le poste.
+          if (file) file.value = '';
+          uploaded = null;
+          if (bank) bank.classList.remove('is-fichier');
           render();
-        });
+        }));
 
-        const file = $('files[fichier]');
+        // Filtres : on cache les vignettes des autres familles.
+        const filters = form.querySelector('[data-atoo-filtres]');
+        if (filters && bank) {
+          filters.hidden = false;
+          filters.addEventListener('click', (event) => {
+            const button = event.target.closest('[data-atoo-filtre]');
+            if (!button) return;
+            const family = button.dataset.atooFiltre;
+            filters.querySelectorAll('[data-atoo-filtre]').forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+            bank.querySelectorAll('[data-famille]').forEach((tile) => { tile.hidden = !!family && tile.dataset.famille !== family; });
+            bank.scrollTop = 0;
+          });
+          // La vignette choisie est visible à l'ouverture, sans faire défiler la page.
+          const current = form.querySelector('[name="modele"]:checked');
+          const tile = current && current.closest('[data-famille]');
+          if (tile) bank.scrollTop += tile.getBoundingClientRect().top - bank.getBoundingClientRect().top - 8;
+        }
+
         if (file) {
           file.addEventListener('change', () => {
             const f = file.files && file.files[0];
+            if (bank) bank.classList.toggle('is-fichier', !!f);
             if (!f) { uploaded = null; render(); return; }
             const reader = new FileReader();
             reader.onload = () => { uploaded = String(reader.result); render(); };
