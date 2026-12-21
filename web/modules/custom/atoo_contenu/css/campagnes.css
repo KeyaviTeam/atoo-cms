@@ -31,3 +31,25 @@
 .atoo-carte__textes { position: absolute; left: 20px; bottom: 18px; z-index: 2; display: flex; flex-direction: column; gap: 5px; width: 180px; }
 .atoo-carte__textes strong { font: 700 24px/28px var(--atoo-display); letter-spacing: -.5px; }
 .atoo-carte__textes span { font-size: 12.5px; font-weight: 600; opacity: .9; }
+
+/* Banque de décors : la carte en petit (358 × 168 à 66 %), un bouton radio par vignette. */
+.atoo-banque__filtres { display: flex; flex-wrap: wrap; gap: 8px; margin: .25rem 0 1rem; }
+.atoo-banque__filtres[hidden] { display: none; }
+.atoo-banque__filtre { min-height: 40px; padding: 0 16px; border: 1px solid var(--atoo-line); border-radius: 999px; background: #fff; color: inherit; font: inherit; font-size: .8125rem; font-weight: 700; cursor: pointer; }
+.atoo-banque__filtre span { font-weight: 600; opacity: .75; }
+.atoo-banque__filtre[aria-pressed="true"] { background: var(--atoo-navy); border-color: var(--atoo-navy); color: #fff; }
+.atoo-banque .form-radios { display: grid; grid-template-columns: repeat(auto-fill, 248px); gap: 6px; max-height: 660px; overflow-y: auto; padding: 2px; }
+.atoo-banque .atoo-banque__decor { position: relative; width: 248px; margin: 0; }
+.atoo-banque .atoo-banque__decor[hidden] { display: none; }
+.atoo-banque__decor input[type="radio"] { position: absolute; top: 12px; left: 12px; width: 1px; height: 1px; margin: 0; opacity: 0; }
+.atoo-banque .atoo-banque__decor label { display: block; width: auto; margin: 0; padding: 6px; border-radius: 24px; cursor: pointer; }
+.atoo-banque .atoo-banque__decor label:hover { background: var(--atoo-bg); }
+.atoo-banque .atoo-banque__decor input:checked ~ label { background: var(--atoo-soft); box-shadow: inset 0 0 0 2.5px var(--atoo-navy); }
+.atoo-banque .atoo-banque__decor input:focus-visible ~ label { outline: 3px solid #FF6900; outline-offset: -1px; }
+/* Un fichier vient d'être choisi sur le poste : il remplace la vignette. */
+.atoo-banque .is-fichier .atoo-banque__decor input:checked ~ label { background: none; box-shadow: none; }
+.atoo-banque__cadre { display: block; width: 236px; height: 111px; overflow: hidden; border-radius: 18px; box-shadow: 0 0 0 1px var(--atoo-line); }
+.atoo-banque__cadre .atoo-carte { display: block; width: 358px; transform: scale(.66); transform-origin: 0 0; box-shadow: none; }
+.atoo-banque__pied { display: flex; justify-content: space-between; gap: 8px; padding: 7px 6px 2px; font-size: .8125rem; line-height: 1.3; }
+.atoo-banque__nom { overflow: hidden; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+.atoo-banque__famille { color: var(--atoo-muted); font-weight: 400; }

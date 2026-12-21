@@ -54,6 +54,17 @@ final class AtooCampagne {
     'tabaski' => ['Tabaski', '', 'Tabaski', 'Bonne fête de Tabaski', 'Réunir la famille', ['#0F7A4E', '#0A4A30', '#FFFFFF', '#F2C14E']],
     'korite' => ['Korité · fin du ramadan', '', 'Korité', 'Bonne fête de Korité', 'Se retrouver', ['#17617A', '#0B2C3F', '#FFFFFF', '#F2C14E']],
     'independance' => ['Fête de l’Indépendance', '7', '7 août', 'Le 7 août, on part', 'Week-end de l’Indépendance', ['#FFFFFF', '#F3F5FA', '#141833', '#FF6900']],
+    // Carnaval : dix décors, la fête et la chambre dans la même image.
+    'carnaval_pancarte' => ['La pancarte de porte', '', 'Carnaval', 'La fête, puis la chambre', 'Réserver une chambre', ['#FF6A5C', '#F2483F', '#141833', '#FFFFFF']],
+    'carnaval_facade' => ['La fenêtre', '', 'Carnaval', 'Choisissez votre fenêtre', 'Voir les chambres', ['#FF9CCB', '#FF74B2', '#141833', '#141833']],
+    'carnaval_tete' => ['La grosse tête', '', 'Carnaval', 'Le carnaval commence', 'Voir les chambres', ['#1CC8BC', '#0FA89F', '#141833', '#FFD23F']],
+    'carnaval_nuit' => ['Le masque de nuit', '', 'Carnaval', 'Gardez le masque', 'Dormir après la parade', ['#CDBDFF', '#AE97FA', '#141833', '#141833']],
+    'carnaval_neon' => ['Nuit de parade', '', 'Carnaval', 'Danser tard, dormir à côté', 'Voir les hôtels', ['#2B0B52', '#12051F', '#FFFFFF', '#FFE14A']],
+    'carnaval_cle' => ['La clé', '', 'Carnaval', 'La clé du carnaval', 'Voir les chambres', ['#FFDD55', '#FFC81F', '#141833', '#141833']],
+    'carnaval_mosaique' => ['Mosaïque', '', 'Carnaval', 'Venez défiler, restez dormir', 'Choisir mes nuits', ['#5A32E6', '#3D1BB8', '#FFFFFF', '#FFD23F']],
+    'carnaval_valise' => ['La valise', '', 'Carnaval', 'Faites la valise', 'Où dormir', ['#6CCBFF', '#36ABEF', '#141833', '#FFD23F']],
+    'carnaval_danseur' => ['Le danseur', '', 'Carnaval', 'Place au carnaval', 'Où dormir', ['#FF7A1A', '#FF6900', '#141833', '#141833']],
+    'carnaval_loup' => ['Le loup et la coiffe', '', 'Carnaval', 'Le carnaval arrive', 'Où dormir', ['#FF7A1A', '#FF6900', '#141833', '#141833']],
     'libre' => ['Libre, sans décor', '', '', '', '', ['#26348C', '#1B2563', '#FFFFFF', '#FF6900']],
   ];
 
@@ -99,6 +110,8 @@ final class AtooCampagne {
     'evenement' => NULL,
     // Décor déposé, déjà nettoyé (AtooSvg) ; NULL : celui du modèle.
     'decor' => NULL,
+    // Décor de la banque dont ce dessin est la copie (AtooDecors) ; NULL : aucun.
+    'banque' => NULL,
     'couleurs' => [],
   ];
 
@@ -187,6 +200,15 @@ final class AtooCampagne {
     }
     $file = dirname(__DIR__) . "/decors/$modele.svg";
     return is_file($file) ? $file : NULL;
+  }
+
+  /** Famille d'un modèle dans la banque de décors : carnaval, fetes ou libre. */
+  public static function famille(string $modele): string {
+    return match (TRUE) {
+      $modele === 'libre' => 'libre',
+      str_starts_with($modele, 'carnaval_') => 'carnaval',
+      default => 'fetes',
+    };
   }
 
   /** Adresse du décor pour l'appli (change avec le dessin), ou NULL. */
@@ -492,7 +514,8 @@ final class AtooCampagne {
     }
     $n = 0;
     foreach (self::MODELES as $key => [$nom, $marque, $etiquette, $titre, $texte]) {
-      if ($key === 'libre' || $key === $reprise) {
+      // Un brouillon par fête ; le carnaval a dix décors au choix, pas dix brouillons.
+      if (self::famille($key) !== 'fetes' || $key === $reprise) {
         continue;
       }
       self::save(NULL, compact('nom', 'marque', 'etiquette', 'titre', 'texte') + ['modele' => $key, 'active' => FALSE]);

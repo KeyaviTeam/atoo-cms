@@ -10,6 +10,7 @@
  */
 
 use Drupal\atoo_contenu\AtooCampagne;
+use Drupal\atoo_contenu\AtooDecors;
 use Drupal\atoo_contenu\AtooReglages;
 use Drupal\Component\Serialization\Yaml;
 use Drupal\Core\Entity\Entity\EntityFormDisplay;
@@ -396,6 +397,15 @@ function atoo_contenu_update_11014(): string {
   _atoo_contenu_install_forms();
   _atoo_contenu_install_view_displays();
   return "Itinéraires : heures des étapes et budget du week-end ; lieux : prix d'entrée.";
+}
+
+/**
+ * Banque de décors : les SVG déposés campagne par campagne y entrent, pour
+ * être réutilisés. Les campagnes gardent leur dessin.
+ */
+function atoo_contenu_update_11015(): string {
+  $n = AtooDecors::reprendre();
+  return "Banque de décors prête ; $n décor(s) déposé(s) repris.";
 }
 
 /**

@@ -5,7 +5,9 @@ declare(strict_types=1);
 namespace Drupal\atoo_contenu\Form;
 
 use Drupal\atoo_contenu\AtooCampagne;
+use Drupal\atoo_contenu\AtooDecors;
 use Drupal\atoo_contenu\AtooSvg;
+use Drupal\Component\Render\MarkupInterface;
 use Drupal\Core\Form\FormBase;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Url;
@@ -14,8 +16,8 @@ use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /**
- * Une campagne de l'accueil : dates, modèle, textes, destination, décor,
- * couleurs, avec l'aperçu de la carte telle que l'appli la montre.
+ * Une campagne de l'accueil : dates, décor choisi dans la banque, textes,
+ * destination, couleurs, avec l'aperçu de la carte telle que l'appli la montre.
  *
  * Tout est revérifié ici, côté serveur (une requête peut être forgée) :
  * longueurs, listes fermées, dates, couleurs « #RRGGBB » lisibles entre
@@ -52,9 +54,10 @@ final class AtooCampagneForm extends FormBase {
     $form['#attributes']['class'][] = 'atoo-campagne-form';
     $form['#attached']['library'][] = 'atoo_contenu/campagnes';
     $form['#attached']['drupalSettings']['atooCampagne'] = [
-      'modeles' => $this->modelesPourApercu(),
-      // Décor déposé de cette campagne (adresse servie par le CMS), ou NULL.
-      'decorDepose' => $c && $c['decor'] && $id !== 'nouvelle' ? Url::fromUserInput(AtooCampagne::decorPath($id, $c))->toString() : NULL,
+      'modeles' => array_map(fn (array $d) => [
+        // Nom proposé pour la liste des campagnes : « Carnaval · La clé ».
+        'nom' => $d['famille'] === 'carnaval' ? 'Carnaval · ' . $d['nom'] : $d['nom'],
+      ] + array_intersect_key($d, array_flip(['marque', 'etiquette', 'titre', 'texte', 'couleurs', 'decor'])), $this->banque($c)),
       'encre' => AtooCampagne::ENCRE,
     ];
 
@@ -90,12 +93,48 @@ final class AtooCampagneForm extends FormBase {
       '#description' => $this->t('Jour compris. Vide : sans fin.'),
       '#default_value' => $c['au'] ?? '',
     ];
-    $champs['general']['modele'] = [
-      '#type' => 'select',
-      '#title' => $this->t('Modèle'),
-      '#description' => $this->t('Couleurs et décor de la fête. Changer de modèle remplace les couleurs ; les textes vides prennent ceux du modèle.'),
-      '#options' => array_map(fn ($m) => $m[0], AtooCampagne::MODELES),
-      '#default_value' => $modele,
+    $banque = $this->banque($c);
+    $choisi = $this->choisi($c, $modele);
+    $champs['banque'] = $this->section($this->t('Banque de décors'), $this->t('Un décor choisi remplit les couleurs et propose ses textes ; ce que vous avez écrit reste.'));
+    $champs['banque']['filtres'] = $this->filtres($banque);
+    $champs['banque']['modele'] = [
+      '#type' => 'radios',
+      '#title' => $this->t('Décor'),
+      '#title_display' => 'invisible',
+      '#options' => array_map(fn (array $d) => $this->vignette($d), $banque),
+      '#default_value' => $choisi,
+      '#attributes' => ['class' => ['atoo-banque']],
+    ];
+    foreach ($banque as $key => $d) {
+      $champs['banque']['modele'][$key]['#wrapper_attributes'] = ['class' => ['atoo-banque__decor'], 'data-famille' => $d['famille']];
+    }
+    $retirables = array_filter($banque, fn (array $d) => $d['retirer'] !== NULL);
+    if ($retirables) {
+      $champs['banque']['retirer'] = [
+        '#type' => 'details',
+        '#title' => $this->t('Retirer un décor ajouté'),
+        'liens' => [
+          '#theme' => 'item_list',
+          '#items' => array_values(array_map(fn (array $d) => ['#type' => 'link', '#title' => $this->t('Retirer « @nom »', ['@nom' => $d['nom']]), '#url' => $d['retirer']], $retirables)),
+        ],
+        '#weight' => 10,
+      ];
+    }
+    $champs['banque']['ajout'] = [
+      '#type' => 'details',
+      '#title' => $this->t('Ajouter un décor (SVG)'),
+    ];
+    $champs['banque']['ajout']['fichier'] = [
+      '#type' => 'file',
+      '#title' => $this->t('Fichier'),
+      '#description' => $this->t('Dessin de 358 × 168, 60 Ko au plus, tracés seulement (pas de texte, d’image ni de style). Enregistré, il sert à cette campagne et reste dans la banque.'),
+      '#attributes' => ['accept' => '.svg,image/svg+xml'],
+    ];
+    $champs['banque']['ajout']['nom_decor'] = [
+      '#type' => 'textfield',
+      '#title' => $this->t('Nom du décor'),
+      '#description' => $this->t('Vide : le nom de la campagne.'),
+      '#maxlength' => AtooDecors::MAX_NOM,
     ];
 
     $champs['textes'] = $this->section($this->t('Textes de la carte'), $this->t('Affichés tels quels, sans mise en forme.'));
@@ -134,19 +173,7 @@ final class AtooCampagneForm extends FormBase {
       '#states' => ['visible' => [':input[name="destination"]' => ['value' => 'evenement']]],
     ];
 
-    $champs['decor'] = $this->section($this->t('Décor et couleurs'), $this->t('Le décor est téléchargé par l’appli au début de la campagne, puis gardé ; il n’alourdit pas l’appli.'));
-    $champs['decor']['fichier'] = [
-      '#type' => 'file',
-      '#title' => $this->t('Décor (SVG)'),
-      '#description' => $this->t('Facultatif : sans fichier, le décor du modèle. Dessin de 358 × 168, 60 Ko au plus, tracés seulement (pas de texte, d’image ni de style).'),
-      '#attributes' => ['accept' => '.svg,image/svg+xml'],
-    ];
-    if ($c && $c['decor']) {
-      $champs['decor']['decor_modele'] = [
-        '#type' => 'checkbox',
-        '#title' => $this->t('Retirer le décor déposé et reprendre celui du modèle'),
-      ];
-    }
+    $champs['decor'] = $this->section($this->t('Couleurs'));
     $champs['decor']['couleurs'] = ['#type' => 'container', '#attributes' => ['class' => ['atoo-campagne__couleurs']]];
     foreach (AtooCampagne::COULEURS as $key => $label) {
       $champs['decor']['couleurs']["couleur_$key"] = [
@@ -157,7 +184,7 @@ final class AtooCampagneForm extends FormBase {
     }
 
     // Aperçu : la carte de l'accueil, recopiée à chaque saisie (campagne.js).
-    $decor = $c ? ($c['decor'] ? $form['#attached']['drupalSettings']['atooCampagne']['decorDepose'] : $this->decorModeleUrl($modele)) : $this->decorModeleUrl($modele);
+    $decor = $banque[$choisi]['decor'];
     $form['colonnes']['apercu'] = [
       '#type' => 'inline_template',
       '#template' => '<aside class="atoo-campagne__apercu" aria-label="{{ label }}">
@@ -213,8 +240,9 @@ final class AtooCampagneForm extends FormBase {
         $form_state->setErrorByName($key, $this->t('@max caractères au plus.', ['@max' => $max]));
       }
     }
-    if (!isset(AtooCampagne::MODELES[$v['modele'] ?? ''])) {
-      $form_state->setErrorByName('modele', $this->t('Modèle inconnu.'));
+    $id = $form_state->get('id');
+    if (!isset($this->banque($id ? AtooCampagne::get($id) : NULL)[$v['modele'] ?? ''])) {
+      $form_state->setErrorByName('modele', $this->t('Choisissez un décor de la banque.'));
     }
     if (!isset(AtooCampagne::DESTINATIONS[$v['destination'] ?? ''])) {
       $form_state->setErrorByName('destination', $this->t('Écran inconnu.'));
@@ -268,6 +296,10 @@ final class AtooCampagneForm extends FormBase {
         $form_state->setErrorByName('fichier', $this->t('Décor refusé : @raison', ['@raison' => $clean['error']]));
         return;
       }
+      if (!AtooDecors::get(AtooDecors::id($clean['svg'])) && count(AtooDecors::list()) >= AtooDecors::MAX) {
+        $form_state->setErrorByName('fichier', $this->t('La banque est pleine (@max décors) : retirez-en un avant d’en ajouter.', ['@max' => AtooDecors::MAX]));
+        return;
+      }
       $form_state->set('decor', $clean['svg']);
     }
   }
@@ -277,7 +309,6 @@ final class AtooCampagneForm extends FormBase {
     $id = $form_state->get('id');
     $values = [
       'nom' => trim((string) $v['nom']),
-      'modele' => (string) $v['modele'],
       'active' => !empty($v['active']),
       'du' => ($v['du'] ?? '') ?: NULL,
       'au' => ($v['au'] ?? '') ?: NULL,
@@ -290,12 +321,7 @@ final class AtooCampagneForm extends FormBase {
       'evenement' => ($v['destination'] === 'evenement' && !empty($v['evenement'])) ? (int) $v['evenement'] : NULL,
       'couleurs' => $form_state->get('couleurs'),
     ];
-    if ($form_state->get('decor')) {
-      $values['decor'] = $form_state->get('decor');
-    }
-    elseif (!empty($v['decor_modele'])) {
-      $values['decor'] = NULL;
-    }
+    $values += $this->decorChoisi($form_state, $id ? AtooCampagne::get($id) : NULL);
     AtooCampagne::save($id, $values);
     $this->messenger()->addStatus($this->t('Campagne enregistrée. L’appli la prend à sa prochaine ouverture.'));
     $form_state->setRedirect('atoo_contenu.campagnes');
@@ -333,17 +359,120 @@ final class AtooCampagneForm extends FormBase {
   }
 
   /**
-   * Modèles pour l'aperçu : textes, couleurs, encre de la pastille, décor.
+   * Ce qu'il faut ranger dans la campagne pour le décor choisi ou déposé.
+   *
+   * @return array<string, mixed>
+   */
+  private function decorChoisi(FormStateInterface $form_state, ?array $c): array {
+    $v = $form_state->getValues();
+    $modele = $c['modele'] ?? 'libre';
+    // Un fichier déposé l'emporte sur la vignette cochée.
+    if ($svg = $form_state->get('decor')) {
+      $nom = trim((string) ($v['nom_decor'] ?? '')) ?: (string) $v['nom'];
+      return ['modele' => $modele, 'decor' => $svg, 'banque' => AtooDecors::add($nom, $svg, $form_state->get('couleurs'))];
+    }
+    $choix = (string) $v['modele'];
+    if ($choix === 'depose') {
+      return [];
+    }
+    if (str_starts_with($choix, 'equipe_')) {
+      $banque = substr($choix, 7);
+      // Copie du dessin : la campagne ne dépend plus de la banque.
+      return ['modele' => $modele, 'decor' => AtooDecors::get($banque)['svg'] ?? NULL, 'banque' => $banque];
+    }
+    return ['modele' => $choix, 'decor' => NULL, 'banque' => NULL];
+  }
+
+  /** Vignette cochée à l'ouverture. */
+  private function choisi(?array $c, string $modele): string {
+    if (!$c || !$c['decor']) {
+      return $modele;
+    }
+    return AtooDecors::get($c['banque']) ? 'equipe_' . $c['banque'] : 'depose';
+  }
+
+  /**
+   * Tous les décors proposés : ceux du module, puis ceux de l'équipe. « depose »
+   * est le dessin d'une campagne dont le décor a été retiré de la banque.
    *
    * @return array<string, array<string, mixed>>
    */
-  private function modelesPourApercu(): array {
+  private function banque(?array $c): array {
+    $cles = array_keys(AtooCampagne::COULEURS);
     $out = [];
-    foreach (AtooCampagne::MODELES as $key => [, $marque, $etiquette, $titre, $texte, $couleurs]) {
-      $c = array_combine(array_keys(AtooCampagne::COULEURS), $couleurs);
-      $out[$key] = compact('marque', 'etiquette', 'titre', 'texte') + ['couleurs' => $c, 'decor' => $this->decorModeleUrl($key)];
+    if ($c && $this->choisi($c, $c['modele']) === 'depose') {
+      $out['depose'] = $this->decorEquipe((string) $this->t('Décor actuel'), $c['decor'], AtooCampagne::couleurs($c));
     }
-    return $out;
+    $familles = ['carnaval' => [], 'fetes' => [], 'libre' => []];
+    foreach (AtooCampagne::MODELES as $key => [$nom, $marque, $etiquette, $titre, $texte, $couleurs]) {
+      $famille = AtooCampagne::famille($key);
+      $familles[$famille][$key] = compact('nom', 'marque', 'etiquette', 'titre', 'texte', 'famille')
+        + ['couleurs' => array_combine($cles, $couleurs), 'decor' => $this->decorModeleUrl($key), 'retirer' => NULL];
+    }
+    $out += $familles['carnaval'] + $familles['fetes'];
+    foreach (AtooDecors::list() as $id => $d) {
+      $out["equipe_$id"] = $this->decorEquipe($d['nom'], $d['svg'], $d['couleurs'], Url::fromRoute('atoo_contenu.decor_retirer', ['id' => $id]));
+    }
+    return $out + $familles['libre'];
+  }
+
+  /** Décor de l'équipe au format de la banque : un dessin et des couleurs, sans texte proposé. */
+  private function decorEquipe(string $nom, string $svg, array $couleurs, ?Url $retirer = NULL): array {
+    return [
+      'nom' => $nom,
+      'marque' => '',
+      'etiquette' => '',
+      'titre' => '',
+      'texte' => '',
+      'famille' => 'equipe',
+      'couleurs' => $couleurs,
+      'decor' => AtooDecors::dataUri($svg),
+      'retirer' => $retirer,
+    ];
+  }
+
+  /** La carte en petit, avec le nom du décor : le libellé du bouton radio. */
+  private function vignette(array $d): MarkupInterface {
+    $build = [
+      '#type' => 'inline_template',
+      '#template' => '<span class="atoo-banque__cadre" aria-hidden="true"><span class="atoo-carte" style="background: linear-gradient(160deg, {{ c.haut }}, {{ c.bas }}); color: {{ c.texte }};">
+        {%- if marque %}<span class="atoo-carte__marque {{ taille }}">{{ marque }}</span><span class="atoo-carte__marque atoo-carte__marque--contour {{ taille }}" style="-webkit-text-stroke-color: {{ c.texte }};">{{ marque }}</span>{% endif -%}
+        {%- if decor %}<img class="atoo-carte__decor" alt="" loading="lazy" src="{{ decor }}">{% endif -%}
+        {%- if etiquette %}<span class="atoo-carte__pastille" style="background: {{ c.pastille }}; color: {{ encre }};">{{ etiquette }}</span>{% endif -%}
+        {%- if titre %}<span class="atoo-carte__textes"><strong>{{ titre }}</strong>{% if texte %}<span>{{ texte }} →</span>{% endif %}</span>{% endif -%}
+        </span></span><span class="atoo-banque__pied"><span class="atoo-banque__nom">{{ nom }}</span> <span class="atoo-banque__famille">{{ genre }}</span></span>',
+      '#context' => [
+        'c' => $d['couleurs'],
+        'encre' => AtooCampagne::encreSur($d['couleurs']['pastille']),
+        'taille' => match (TRUE) {
+          mb_strlen($d['marque']) > 4 => 'is-long',
+          mb_strlen($d['marque']) > 2 => 'is-mot',
+          default => '',
+        },
+        'genre' => ['carnaval' => $this->t('Carnaval'), 'fetes' => $this->t('Fête'), 'equipe' => $this->t('Ajouté')][$d['famille']] ?? '',
+      ] + array_intersect_key($d, array_flip(['nom', 'marque', 'etiquette', 'titre', 'texte', 'decor'])),
+    ];
+    return \Drupal::service('renderer')->renderInIsolation($build);
+  }
+
+  /** Filtres de la banque (campagne.js) ; sans JavaScript, tout reste visible. */
+  private function filtres(array $banque): array {
+    $n = array_count_values(array_column($banque, 'famille'));
+    return [
+      '#type' => 'inline_template',
+      '#template' => '<div class="atoo-banque__filtres" role="group" aria-label="{{ label }}" data-atoo-filtres hidden>
+        {% for f in filtres %}<button type="button" class="atoo-banque__filtre" data-atoo-filtre="{{ f.0 }}" aria-pressed="{{ loop.first ? "true" : "false" }}">{{ f.1 }} <span>{{ f.2 }}</span></button>{% endfor %}
+      </div>',
+      '#context' => [
+        'label' => $this->t('Filtrer les décors'),
+        'filtres' => [
+          ['', $this->t('Tous'), count($banque)],
+          ['carnaval', $this->t('Carnaval'), $n['carnaval'] ?? 0],
+          ['fetes', $this->t('Fêtes'), $n['fetes'] ?? 0],
+          ['equipe', $this->t('Ajoutés par l’équipe'), $n['equipe'] ?? 0],
+        ],
+      ],
+    ];
   }
 
 }
