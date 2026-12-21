@@ -1,0 +1,23 @@
+uuid: b8c21154-026c-4d93-b085-ae0314a88a33
+langcode: fr
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_route
+    - node.type.itineraire
+id: node.itineraire.field_route
+field_name: field_route
+entity_type: node
+bundle: itineraire
+label: 'Route pour deux'
+description: "Estimation aller-retour, en FCFA. Vide : la ligne ne s'affiche pas."
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: 0
+  max: 1000000
+  prefix: ''
+  suffix: ' FCFA'
+field_type: integer

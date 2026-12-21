@@ -50,12 +50,21 @@ passera au serveur.
 | Œuvre (`oeuvre`) | place dans la salle (masque / figure / intermède), ordre, à la une, nom avec article, peuple, région, aire culturelle, ville du peuple, matière, photographiée à, photo, cartel relu | `Artwork` |
 | Galerie d'art (`galerie`) | quartier, ville, présentation, site officiel, recherche carte, décor (masque / toile / statue) | `Gallery` |
 | Musée (`musee`) | quartier, ville, présentation, recherche carte, photo | `Museum` |
-| Lieu à découvrir (`lieu`) | ville, catégorie, résumé, photo, « Le mot d'Atoo », autres photos | `DiscoverPlace` |
-| Itinéraire (`itineraire`) | durée affichée, longueur (journée / week-end), villes (ordonnées), étapes (lieux, ordonnés) | `Itinerary` |
+| Lieu à découvrir (`lieu`) | ville, catégorie, résumé, prix d'entrée, photo, « Le mot d'Atoo », autres photos | `DiscoverPlace` |
+| Itinéraire (`itineraire`) | durée affichée, longueur (journée / week-end), villes (ordonnées), étapes (lieux, ordonnés) ; pour un week-end à réserver : heures des étapes, repas, route, ville de départ, prix relevés le | `Itinerary` |
 | Événement (`evenement`) | catégorie, début et fin, lieu, ville, prix, photo, texte de l'organisateur | `DiscoverEvent` |
 
 Le titre Drupal sert de `name` / `title`. Les textes sont en **texte brut**
 (pas de HTML) : l'appli les affiche tels quels.
+
+### Week-end à réserver
+
+Un itinéraire « week-end » d'une seule ville, avec une heure par étape
+(`J1 15:00`, `J2 10:00`), devient réservable dans l'appli : elle y ajoute les
+hôtels libres de la ville et le budget. Sans heures, il reste un parcours à
+suivre. Le prix d'entrée se saisit sur chaque lieu (0 = entrée libre) ; un
+montant vide n'est pas affiché. Six mois après « Prix relevés le », l'appli
+cesse de montrer les entrées, les repas et la route.
 
 ### Photos
 

@@ -24,10 +24,20 @@ const ATOO_CONTENU_TYPES = ['oeuvre', 'galerie', 'musee', 'lieu', 'itineraire', 
  * L'identifiant (`field_code`) est ce que l'appli garde en mémoire : œuvres
  * déjà vues, étapes d'un itinéraire, liens partagés. Il doit donc être unique
  * dans son type et rester lisible (minuscules, chiffres, tirets).
+ *
+ * Les heures d'un week-end ont une forme fixe (« J1 15:00 ») : l'appli les lit.
  */
 function atoo_contenu_entity_bundle_field_info_alter(array &$fields, EntityTypeInterface $entity_type, string $bundle): void {
   if ($entity_type->id() !== 'node' || !in_array($bundle, ATOO_CONTENU_TYPES, TRUE) || !isset($fields['field_code'])) {
     return;
+  }
+  if (isset($fields['field_horaires'])) {
+    $fields['field_horaires']->addPropertyConstraints('value', [
+      'Regex' => [
+        'pattern' => '/^J[12] ([01]\d|2[0-3]):[0-5]\d$/',
+        'message' => "Une heure s'écrit « J1 15:00 » : J1 pour le samedi, J2 pour le dimanche.",
+      ],
+    ]);
   }
   $fields['field_code']->addConstraint('UniqueField');
   $fields['field_code']->addPropertyConstraints('value', [
@@ -157,6 +167,10 @@ function atoo_contenu_form_node_form_alter(array &$form, FormStateInterface $for
     $form['#validate'][] = '_atoo_contenu_validate_partenaire';
     return;
   }
+  if ($node instanceof NodeInterface && $node->bundle() === 'itineraire') {
+    $form['#validate'][] = '_atoo_contenu_validate_weekend';
+    return;
+  }
   if (!$node instanceof NodeInterface || $node->bundle() !== 'oeuvre') {
     return;
   }
@@ -230,6 +244,42 @@ function _atoo_contenu_validate_partenaire(array &$form, FormStateInterface $for
   $range = $form_state->getValue(['field_mise_en_avant', 0]) ?? [];
   if (empty($range['value']) || empty($range['end_value'])) {
     $form_state->setErrorByName('field_mise_en_avant', t('Un partenaire a besoin de ses dates de mise en avant (début et fin).'));
+  }
+}
+
+/**
+ * Week-end à réserver : une heure par étape, dans l'ordre, et une seule ville.
+ *
+ * Sans cela, l'appli garde l'ancien écran du parcours : on le dit à la saisie.
+ * Un montant estimé demande aussi sa date, sinon l'appli ne l'affiche pas.
+ */
+function _atoo_contenu_validate_weekend(array &$form, FormStateInterface $form_state): void {
+  $filled = fn (string $field, string $key): array => array_values(array_filter(
+    array_column(array_filter((array) $form_state->getValue($field), 'is_array'), $key),
+    fn ($v) => $v !== NULL && $v !== '',
+  ));
+  $hours = $filled('field_horaires', 'value');
+  if ($hours) {
+    $stops = $filled('field_etapes', 'target_id');
+    if (count($hours) !== count($stops)) {
+      $form_state->setErrorByName('field_horaires', t('@h heure(s) pour @s étape(s) : il en faut une par étape, dans le même ordre.', ['@h' => count($hours), '@s' => count($stops)]));
+    }
+    // « J1 15:00 » se range comme du texte : l'ordre alphabétique est l'ordre du temps.
+    $sorted = $hours;
+    sort($sorted);
+    if ($sorted !== $hours) {
+      $form_state->setErrorByName('field_horaires', t('Les heures doivent se suivre, de la première étape à la dernière.'));
+    }
+    if (count($filled('field_villes', 'target_id')) !== 1) {
+      $form_state->setErrorByName('field_villes', t("Un week-end à réserver se passe dans une seule ville : l'appli y cherche les hôtels."));
+    }
+    if ($form_state->getValue(['field_longueur', 0, 'value']) !== 'weekend') {
+      $form_state->setErrorByName('field_longueur', t('Un parcours avec des heures est un week-end.'));
+    }
+  }
+  $estimates = [...$filled('field_repas', 'value'), ...$filled('field_route', 'value')];
+  if ($estimates && empty($form_state->getValue(['field_prix_releves_le', 0, 'value']))) {
+    $form_state->setErrorByName('field_prix_releves_le', t('Indiquez quand ces montants ont été relevés.'));
   }
 }
 

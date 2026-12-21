@@ -1,0 +1,18 @@
+langcode: fr
+status: true
+dependencies:
+  config:
+  - field.storage.node.field_route_depuis
+  - node.type.itineraire
+id: node.itineraire.field_route_depuis
+field_name: field_route_depuis
+entity_type: node
+bundle: itineraire
+label: "Route depuis"
+description: "Ville de départ de cette estimation. Exemple : « Abidjan »."
+required: false
+translatable: false
+default_value: []
+default_value_callback: ''
+settings: {}
+field_type: string
